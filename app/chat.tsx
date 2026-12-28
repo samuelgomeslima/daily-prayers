@@ -13,9 +13,11 @@ import {
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
 import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
+import { SignInPrompt } from '@/components/sign-in-prompt';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
+import { useAuth } from '@/contexts/auth-context';
 import { useModelSettings } from '@/contexts/model-settings-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { resolveChatEndpoint } from '@/utils/chat-endpoint';
@@ -35,8 +37,6 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
-const SYSTEM_PROMPT = `Você é um assistente católico chamado "Companheiro de Fé". Responda sempre com fidelidade ao magistério da Igreja, cite referências litúrgicas quando possível e ofereça sugestões de orações, novenas, terços e estudos de aprofundamento. Traga indicações pastorais com tom acolhedor e respeitoso.`;
-
 export default function ChatScreen() {
   const colorScheme = useColorScheme() ?? 'light';
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
@@ -47,6 +47,7 @@ export default function ChatScreen() {
 
   const palette = Colors[colorScheme];
   const { chatModel } = useModelSettings();
+  const { token, signOut } = useAuth();
   const chatEndpoint = useMemo(
     () => resolveChatEndpoint({ env: { ...process.env, EXPO_OS: Platform.OS } }),
     []
@@ -55,7 +56,7 @@ export default function ChatScreen() {
   const sendMessage = useCallback(async () => {
     const trimmed = input.trim();
 
-    if (!trimmed) {
+    if (!trimmed || !token) {
       return;
     }
 
@@ -102,7 +103,6 @@ export default function ChatScreen() {
 
     try {
       const payloadMessages = [
-        { role: 'system', content: SYSTEM_PROMPT },
         ...messages.map((message) => ({ role: message.role, content: message.content })),
         { role: 'user', content: trimmed },
       ];
@@ -111,13 +111,17 @@ export default function ChatScreen() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'X-Session-Token': token,
         },
         body: JSON.stringify({
           messages: payloadMessages,
-          temperature: 0.6,
           model: chatModel,
         }),
       });
+
+      if (response.status === 401) {
+        await signOut();
+      }
 
       if (!response.ok) {
         const errorPayload = await response.json().catch(() => null);
@@ -174,7 +178,7 @@ export default function ChatScreen() {
     } finally {
       setIsSending(false);
     }
-  }, [chatEndpoint, chatModel, input, messages]);
+  }, [chatEndpoint, chatModel, input, messages, signOut, token]);
 
   const renderMessage = useCallback(
     ({ item }: { item: ChatMessage }) => {
@@ -239,36 +243,42 @@ export default function ChatScreen() {
                 backgroundColor: palette.background,
               },
             ]}>
-            <TextInput
-              value={input}
-              onChangeText={setInput}
-              placeholder="Escreva sua pergunta ou pedido de oração..."
-              placeholderTextColor={colorScheme === 'dark' ? '#8C96D1' : '#7D84B8'}
-              style={[
-                styles.textInput,
-                {
-                  borderColor: `${palette.border}A6`,
-                  backgroundColor: palette.surface,
-                  color: palette.text,
-                },
-              ]}
-              multiline
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Enviar mensagem"
-              accessibilityHint="Toque duas vezes para enviar sua mensagem."
-              onPress={sendMessage}
-              disabled={isSending}
-              style={({ pressed }) => [
-                styles.sendButton,
-                {
-                  backgroundColor: isSending ? `${palette.tint}66` : palette.tint,
-                  opacity: pressed ? 0.9 : 1,
-                },
-              ]}>
-              <MaterialIcons name="arrow-forward" size={24} color="#fff" />
-            </Pressable>
+            {token ? (
+              <>
+                <TextInput
+                  value={input}
+                  onChangeText={setInput}
+                  placeholder="Escreva sua pergunta ou pedido de oração..."
+                  placeholderTextColor={colorScheme === 'dark' ? '#8C96D1' : '#7D84B8'}
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor: `${palette.border}A6`,
+                      backgroundColor: palette.surface,
+                      color: palette.text,
+                    },
+                  ]}
+                  multiline
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Enviar mensagem"
+                  accessibilityHint="Toque duas vezes para enviar sua mensagem."
+                  onPress={sendMessage}
+                  disabled={isSending}
+                  style={({ pressed }) => [
+                    styles.sendButton,
+                    {
+                      backgroundColor: isSending ? `${palette.tint}66` : palette.tint,
+                      opacity: pressed ? 0.9 : 1,
+                    },
+                  ]}>
+                  <MaterialIcons name="arrow-forward" size={24} color="#fff" />
+                </Pressable>
+              </>
+            ) : (
+              <SignInPrompt />
+            )}
           </View>
         </ThemedView>
       </KeyboardAvoidingView>

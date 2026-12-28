@@ -9,7 +9,8 @@ const SUPABASE_PUBLISHABLE_KEY =
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
   'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
 
-const SESSION_STORAGE_KEY = 'daily-prayers-session';
+// The library's own default, spelled out so that readSavedUser() can find it.
+const SESSION_STORAGE_KEY = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
 
 let client: SupabaseClient | null = null;
 
