@@ -30,7 +30,7 @@ export function AssistantSwitch({ current }: { current: (typeof OPTIONS)[number]
       {OPTIONS.map(({ id, label, href }) => {
         const isCurrent = id === current;
         return (
-          <Link key={id} href={href} replace asChild>
+          <Link key={id} href={href} asChild>
             <Pressable
               aria-current={isCurrent ? 'page' : undefined}
               style={StyleSheet.flatten([
