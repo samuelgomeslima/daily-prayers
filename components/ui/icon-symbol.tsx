@@ -21,6 +21,7 @@ const MAPPING = {
   'circle.grid.3x3.fill': 'apps',
   'bubble.left.and.bubble.right.fill': 'forum',
   'book.fill': 'menu-book',
+  'building.columns.fill': 'church',
   'hands.sparkles.fill': 'self-improvement',
   'square.and.pencil': 'note-alt',
   'gearshape.fill': 'settings',

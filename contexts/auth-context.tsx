@@ -2,7 +2,7 @@ import { isAuthRetryableFetchError, type AuthError, type Session } from '@supaba
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
-import { getSupabase } from '@/utils/supabase';
+import { getSupabase, readSavedUser } from '@/utils/supabase';
 
 export type AuthenticatedUser = {
   id: string;
@@ -14,8 +14,9 @@ export type SignUpResult = 'signed-in' | 'confirm-email';
 
 export type AuthContextValue = {
   user: AuthenticatedUser | null;
-  /** Supabase access token, renewed automatically. */
+  /** Supabase access token, renewed automatically. Null while it expired and we are offline. */
   token: string | null;
+  /** True until the saved session was checked. `user` may already be known before that. */
   isInitializing: boolean;
   isAuthenticated: boolean;
   signIn: (email: string, password: string) => Promise<void>;
@@ -55,15 +56,31 @@ type AuthProviderProps = {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [session, setSession] = useState<Session | null>(null);
+  const [savedUser, setSavedUser] = useState<AuthenticatedUser | null>(null);
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
     const { auth } = getSupabase();
 
+    let isSettled = false;
+
+    // An expired session takes a while to renew, or cannot be renewed offline. Meanwhile the
+    // app already knows whose data is on this device.
+    void readSavedUser().then((saved) => {
+      if (saved && !isSettled) {
+        setSavedUser({ id: saved.id, email: saved.email ?? '' });
+      }
+    });
+
     // Fires first with the session saved on the device, then on every change.
-    const { data } = auth.onAuthStateChange((_event, nextSession) => {
+    const { data } = auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession);
       setIsInitializing(false);
+
+      if (nextSession || event === 'SIGNED_OUT') {
+        isSettled = true;
+        setSavedUser(null);
+      }
     });
 
     // Browsers pause the renewal by themselves; on phones the app has to do it.
@@ -79,6 +96,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
           });
 
     return () => {
+      isSettled = true;
       data.subscription.unsubscribe();
       appState?.remove();
     };
@@ -118,8 +136,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   // Token renewals must not look like a new user to the screens, hence the primitive values.
-  const userId = session?.user.id ?? null;
-  const email = session?.user.email ?? '';
+  const userId = session?.user.id ?? savedUser?.id ?? null;
+  const email = session?.user.email ?? savedUser?.email ?? '';
   const token = session?.access_token ?? null;
   const user = useMemo(() => (userId ? { id: userId, email } : null), [email, userId]);
 

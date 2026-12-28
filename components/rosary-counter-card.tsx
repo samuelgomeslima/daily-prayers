@@ -14,7 +14,7 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
   const [isBusy, setIsBusy] = useState(false);
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
-  const { stats, pendingCount } = counter;
+  const { stats } = counter;
 
   const perform = async (action: () => Promise<void>) => {
     setIsBusy(true);
@@ -26,9 +26,7 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
     }
   };
 
-  // Rosaries still waiting for the internet already count on this device.
-  const show = (value: number | undefined) =>
-    value === undefined ? '–' : String(value + pendingCount);
+  const show = (value: number | undefined) => (value === undefined ? '–' : String(value));
 
   return (
     <ThemedView
@@ -39,7 +37,7 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
         Meus terços
       </ThemedText>
 
-      {isInitializing ? null : !counter.isSignedIn ? (
+      {isInitializing && !counter.isSignedIn ? null : !counter.isSignedIn ? (
         <>
           <ThemedText style={styles.text}>
             Entre na sua conta para guardar cada terço rezado e acompanhar o seu total.
@@ -63,7 +61,7 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
           {counter.hasError ? (
             <View style={styles.row}>
               <ThemedText accessibilityRole="alert" style={[styles.text, styles.flex]}>
-                {pendingCount > 0
+                {counter.hasPending
                   ? 'Sem conexão. Seus terços estão guardados neste aparelho e serão enviados depois.'
                   : 'Não foi possível atualizar o contador.'}
               </ThemedText>

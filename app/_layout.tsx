@@ -61,6 +61,7 @@ function RootLayoutProviders() {
             <Stack.Screen name="chat" options={{ title: 'IA Católica' }} />
             <Stack.Screen name="confession" options={{ title: 'Confissão' }} />
             <Stack.Screen name="life-plan" options={{ title: 'Plano de Vida', headerShown: false }} />
+            <Stack.Screen name="mass-times" options={{ title: 'Missas e Confissões' }} />
             <Stack.Screen name="notes" options={{ title: 'Anotações' }} />
             <Stack.Screen name="settings" options={{ title: 'Configurações' }} />
             <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
