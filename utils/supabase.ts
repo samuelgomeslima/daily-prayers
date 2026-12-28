@@ -9,6 +9,8 @@ const SUPABASE_PUBLISHABLE_KEY =
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
   'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
 
+const SESSION_STORAGE_KEY = 'daily-prayers-session';
+
 let client: SupabaseClient | null = null;
 
 /**
@@ -19,6 +21,7 @@ export function getSupabase() {
   client ??= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
       storage: AsyncStorage,
+      storageKey: SESSION_STORAGE_KEY,
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,
@@ -26,4 +29,17 @@ export function getSupabase() {
   });
 
   return client;
+}
+
+/**
+ * The person whose session is saved on this device, even when it expired and there is no
+ * internet to renew it. It says whose data to show and queue; the database still decides access.
+ */
+export async function readSavedUser(): Promise<{ id: string; email?: string } | null> {
+  try {
+    const raw = await AsyncStorage.getItem(SESSION_STORAGE_KEY);
+    return raw ? (JSON.parse(raw)?.user ?? null) : null;
+  } catch {
+    return null;
+  }
 }

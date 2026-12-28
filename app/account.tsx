@@ -37,7 +37,7 @@ export default function AccountScreen() {
       style={styles.flex}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {isInitializing ? (
+        {isInitializing && !user ? (
           <ActivityIndicator size="large" color={accentColor} />
         ) : user ? (
           <ThemedView
