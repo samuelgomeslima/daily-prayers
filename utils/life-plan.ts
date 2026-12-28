@@ -14,8 +14,8 @@ export type Practice = {
   weekdays: number[];
   /** "HH:MM" or null. */
   time_of_day: string | null;
-  /** A "mass" practice reads and writes the Mass calendar instead of its own marks. */
-  tracker: 'mass' | null;
+  /** These read and write the Mass calendar or the confession dates, not marks of their own. */
+  tracker: 'mass' | 'confession' | null;
   created_at: string;
 };
 

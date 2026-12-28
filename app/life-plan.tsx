@@ -1,6 +1,6 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DayStrip } from '@/components/day-strip';
@@ -33,11 +33,19 @@ export default function LifePlanScreen() {
   const palette = Colors[useColorScheme() ?? 'light'];
   const router = useRouter();
   const devotion = useDevotion();
-  const { isReady, today, practices, marksByPractice, massDays } = devotion;
+  const { isReady, today, practices, marksByPractice, massDays, confessionDays, refresh } =
+    devotion;
   // Null follows today, also when the day turns with the app open.
   const [pastDay, setPastDay] = useState<string | null>(null);
   const [editing, setEditing] = useState<Practice | 'new' | null>(null);
   const day = pastDay ?? today;
+
+  // The confession screen writes its dates straight to the account; bring them when coming back.
+  useFocusEffect(
+    useCallback(() => {
+      void refresh();
+    }, [refresh]),
+  );
 
   if (!isReady) {
     return (
@@ -49,7 +57,11 @@ export default function LifePlanScreen() {
 
   const sorted = [...practices].sort(comparePractices);
   const doneDays = (practice: Practice) =>
-    practice.tracker === 'mass' ? massDays : (marksByPractice[practice.id] ?? []);
+    practice.tracker === 'mass'
+      ? massDays
+      : practice.tracker === 'confession'
+        ? confessionDays
+        : (marksByPractice[practice.id] ?? []);
   const marksOf = (practice: Practice, on: string) => marksInPeriod(practice, on, doneDays(practice));
 
   const dueToday = sorted.filter((practice) => !isFlexible(practice) && isDueOn(practice, day));
@@ -66,12 +78,14 @@ export default function LifePlanScreen() {
   const toggle = (practice: Practice) => {
     const marks = marksOf(practice, day);
 
-    if (practice.tracker === 'mass') {
-      // Only the day on screen: the other Masses of the week are facts of the calendar.
+    if (practice.tracker) {
+      const isMass = practice.tracker === 'mass';
+
+      // Only the day on screen: the other days are facts of their own calendar.
       if (marks.length > 0 && !marks.includes(day)) {
-        router.push('/mass');
+        router.push(isMass ? '/mass' : '/confession');
       } else {
-        void devotion.setMass(day, marks.length === 0);
+        void (isMass ? devotion.setMass : devotion.setConfession)(day, marks.length === 0);
       }
     } else if (marks.length > 0) {
       void devotion.setPracticeMarks(practice.id, marks, false);

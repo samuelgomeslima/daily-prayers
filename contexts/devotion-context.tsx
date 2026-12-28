@@ -266,6 +266,7 @@ function useDevotionState() {
   const data = loaded && loaded.owner === owner ? loaded.data : null;
   const rows = useMemo(() => (data ? currentRows(data) : emptySnapshot()), [data]);
   const massDays = useMemo(() => Object.keys(rows.mass_attendances).sort(), [rows]);
+  const confessionDays = useMemo(() => Object.keys(rows.confessions).sort(), [rows]);
 
   const marksByPractice = useMemo(() => {
     const result: Record<string, string[]> = {};
@@ -293,6 +294,14 @@ function useDevotionState() {
     (day: string, attended: boolean) =>
       save([
         { id: createId(), table: 'mass_attendances', row: { attended_on: day }, remove: !attended },
+      ]),
+    [save],
+  );
+
+  const setConfession = useCallback(
+    (day: string, confessed: boolean) =>
+      save([
+        { id: createId(), table: 'confessions', row: { confessed_on: day }, remove: !confessed },
       ]),
     [save],
   );
@@ -335,7 +344,7 @@ function useDevotionState() {
     [save],
   );
 
-  const retry = useCallback(() => sync(true), [sync]);
+  const refresh = useCallback(() => sync(true), [sync]);
 
   return {
     /** False until the marks on the device are read, and always while rendering on the server. */
@@ -344,15 +353,17 @@ function useDevotionState() {
     problem,
     today,
     massDays,
+    confessionDays,
     prayersByDay,
     practices,
     marksByPractice,
     setMass,
+    setConfession,
     setPrayer,
     setPracticeMarks,
     savePractice,
     removePractice,
-    retry,
+    refresh,
   };
 }
 

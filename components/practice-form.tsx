@@ -63,7 +63,7 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
       description: values.description.trim(),
       weekdays: values.frequency === 'weekly' ? [...values.weekdays].sort() : [],
       time_of_day: timeOfDay,
-      // The link with the Mass calendar only makes sense for a sacrament.
+      // The calendars of Masses and confessions only make sense for a sacrament.
       tracker: values.category === 'sacrament' ? values.tracker : null,
     });
   };
@@ -121,12 +121,22 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
               ))}
             </View>
             {values.category === 'sacrament' ? (
-              <Chip
-                label="É a Santa Missa: usar o calendário de missas"
-                role="checkbox"
-                selected={values.tracker === 'mass'}
-                onPress={() => change({ tracker: values.tracker === 'mass' ? null : 'mass' })}
-              />
+              <>
+                <Chip
+                  label="É a Santa Missa: usar o calendário de missas"
+                  role="checkbox"
+                  selected={values.tracker === 'mass'}
+                  onPress={() => change({ tracker: values.tracker === 'mass' ? null : 'mass' })}
+                />
+                <Chip
+                  label="É a confissão: usar as minhas datas"
+                  role="checkbox"
+                  selected={values.tracker === 'confession'}
+                  onPress={() =>
+                    change({ tracker: values.tracker === 'confession' ? null : 'confession' })
+                  }
+                />
+              </>
             ) : null}
 
             <ThemedText style={styles.label}>Quando</ThemedText>

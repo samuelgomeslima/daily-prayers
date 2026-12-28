@@ -56,14 +56,15 @@ export async function readLegacyLifePlan(): Promise<Change[]> {
   }
 
   return practices.flatMap((practice): Change[] => {
-    const isMass = practice.id === 'holy-mass';
+    const tracker =
+      practice.id === 'holy-mass' ? 'mass' : practice.id === 'confession' ? 'confession' : null;
     const id = createId();
     const frequency: PracticeFrequency =
       practice.frequency === 'weekly' || practice.frequency === 'monthly'
         ? practice.frequency
         : 'daily';
-    // The old weekly mark of the Mass did not say the day, so it cannot go to the calendar.
-    const days = isMass ? [] : (practice.completedPeriods ?? []).map(periodToDay);
+    // These old marks only told the week or the month, so they cannot go to a calendar.
+    const days = tracker ? [] : (practice.completedPeriods ?? []).map(periodToDay);
 
     return [
       {
@@ -74,12 +75,12 @@ export async function readLegacyLifePlan(): Promise<Change[]> {
           id,
           title: practice.title?.trim().slice(0, 120) || 'Prática sem título',
           description: practice.description?.slice(0, 500) ?? '',
-          // The form only keeps the link with the Mass calendar for sacraments.
-          category: isMass ? 'sacrament' : 'other',
+          // The form only keeps the link with a calendar for sacraments.
+          category: tracker ? 'sacrament' : 'other',
           frequency,
           weekdays: [],
           time_of_day: null,
-          tracker: isMass ? 'mass' : null,
+          tracker,
           created_at: new Date().toISOString(),
         },
       },

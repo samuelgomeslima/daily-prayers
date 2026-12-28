@@ -10,6 +10,7 @@ export type Rows = {
   life_plan_practices: Practice;
   life_plan_marks: { practice_id: string; done_on: string };
   mass_attendances: { attended_on: string };
+  confessions: { confessed_on: string };
   prayer_marks: { prayed_on: string; prayer_id: string };
 };
 
@@ -30,6 +31,7 @@ const PRIMARY_KEYS: { [T in TableName]: (keyof Rows[T] & string)[] } = {
   life_plan_practices: ['id'],
   life_plan_marks: ['practice_id', 'done_on'],
   mass_attendances: ['attended_on'],
+  confessions: ['confessed_on'],
   prayer_marks: ['prayed_on', 'prayer_id'],
 };
 
@@ -40,6 +42,7 @@ export const emptySnapshot = (): Snapshot => ({
   life_plan_practices: {},
   life_plan_marks: {},
   mass_attendances: {},
+  confessions: {},
   prayer_marks: {},
 });
 
@@ -75,6 +78,7 @@ function applyChanges(rows: Snapshot, changes: Change[]): Snapshot {
     life_plan_practices: { ...rows.life_plan_practices },
     life_plan_marks: { ...rows.life_plan_marks },
     mass_attendances: { ...rows.mass_attendances },
+    confessions: { ...rows.confessions },
     prayer_marks: { ...rows.prayer_marks },
   };
 
@@ -234,16 +238,17 @@ async function fetchTable<T extends TableName>(
   }
 }
 
-/** All Masses, and the marks since the given day, which is as far as the screens go back. */
+/** All Masses and confessions, and the marks since the given day, which is as far as the screens go back. */
 export async function fetchSnapshot(
   supabase: SupabaseClient,
   userId: string,
   marksSince: string,
 ): Promise<Snapshot> {
-  const [practices, marks, masses, prayers] = await Promise.all([
+  const [practices, marks, masses, confessions, prayers] = await Promise.all([
     fetchTable(supabase, userId, 'life_plan_practices'),
     fetchTable(supabase, userId, 'life_plan_marks', { column: 'done_on', day: marksSince }),
     fetchTable(supabase, userId, 'mass_attendances'),
+    fetchTable(supabase, userId, 'confessions'),
     fetchTable(supabase, userId, 'prayer_marks', { column: 'prayed_on', day: marksSince }),
   ]);
 
@@ -251,6 +256,7 @@ export async function fetchSnapshot(
     life_plan_practices: practices,
     life_plan_marks: marks,
     mass_attendances: masses,
+    confessions,
     prayer_marks: prayers,
   };
 }

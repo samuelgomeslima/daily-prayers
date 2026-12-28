@@ -30,6 +30,7 @@ const MAPPING = {
   'info.circle.fill': 'info',
   'xmark.circle.fill': 'close',
   calendar: 'calendar-month',
+  'heart.fill': 'favorite',
   sparkles: 'auto-fix-high',
   'arrow.up.right': 'arrow-outward',
   'chevron.up.circle.fill': 'arrow-circle-up',

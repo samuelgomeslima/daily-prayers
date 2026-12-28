@@ -9,7 +9,7 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 
 /** Says where the marks are being saved when it is not in the person's account. */
 export function DevotionNotice() {
-  const { isReady, isSignedIn, problem, retry } = useDevotion();
+  const { isReady, isSignedIn, problem, refresh } = useDevotion();
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
 
@@ -34,7 +34,7 @@ export function DevotionNotice() {
           <ThemedText style={[styles.link, { color: accentColor }]}>Entrar ou criar conta</ThemedText>
         </Link>
       ) : problem === 'offline' ? (
-        <Pressable accessibilityRole="button" onPress={() => void retry()}>
+        <Pressable accessibilityRole="button" onPress={() => void refresh()}>
           <ThemedText style={[styles.link, { color: accentColor }]}>Tentar de novo</ThemedText>
         </Pressable>
       ) : null}

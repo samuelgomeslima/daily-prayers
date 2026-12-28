@@ -44,6 +44,12 @@ export const SUGGESTED_PRACTICES: PracticeValues[] = [
   },
   { ...EMPTY_PRACTICE, title: 'Adoração ao Santíssimo', frequency: 'weekly' },
   { ...EMPTY_PRACTICE, title: 'Obra de misericórdia', category: 'other', frequency: 'weekly' },
-  { ...EMPTY_PRACTICE, title: 'Confissão', category: 'sacrament', frequency: 'monthly' },
+  {
+    ...EMPTY_PRACTICE,
+    title: 'Confissão',
+    category: 'sacrament',
+    frequency: 'monthly',
+    tracker: 'confession',
+  },
   { ...EMPTY_PRACTICE, title: 'Direção espiritual', category: 'other', frequency: 'monthly' },
 ];
