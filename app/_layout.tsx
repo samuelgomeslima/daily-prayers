@@ -1,9 +1,11 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import type { ReactNode } from 'react';
 import 'react-native-reanimated';
 
 import { AuthProvider } from '@/contexts/auth-context';
+import { DevotionProvider } from '@/contexts/devotion-context';
 import { ModelSettingsProvider } from '@/contexts/model-settings-context';
 import { ThemeSettingsProvider } from '@/contexts/theme-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -18,6 +20,15 @@ export default function RootLayout() {
     <ThemeSettingsProvider>
       <RootLayoutProviders />
     </ThemeSettingsProvider>
+  );
+}
+
+/** The person and what is saved in their account. */
+function AccountProviders({ children }: { children: ReactNode }) {
+  return (
+    <AuthProvider>
+      <DevotionProvider>{children}</DevotionProvider>
+    </AuthProvider>
   );
 }
 
@@ -52,15 +63,16 @@ function RootLayoutProviders() {
   const statusBarStyle = colorScheme === 'dark' ? 'light' : 'dark';
 
   return (
-    <AuthProvider>
+    <AccountProviders>
       <ModelSettingsProvider>
         <ThemeProvider value={navigationTheme}>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="account" options={{ title: 'Minha conta' }} />
             <Stack.Screen name="chat" options={{ title: 'IA Católica' }} />
+            <Stack.Screen name="life-plan" options={{ title: 'Plano de Vida' }} />
+            <Stack.Screen name="mass" options={{ title: 'Minhas missas' }} />
             <Stack.Screen name="confession" options={{ title: 'Confissão' }} />
-            <Stack.Screen name="life-plan" options={{ title: 'Plano de Vida', headerShown: false }} />
             <Stack.Screen name="mass-times" options={{ title: 'Missas e Confissões' }} />
             <Stack.Screen name="notes" options={{ title: 'Anotações' }} />
             <Stack.Screen name="settings" options={{ title: 'Configurações' }} />
@@ -69,6 +81,6 @@ function RootLayoutProviders() {
           <StatusBar style={statusBarStyle} backgroundColor={navigationTheme.colors.background} />
         </ThemeProvider>
       </ModelSettingsProvider>
-    </AuthProvider>
+    </AccountProviders>
   );
 }
