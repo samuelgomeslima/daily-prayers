@@ -1,0 +1,64 @@
+// Public values, the same ones the app ships in utils/supabase.ts.
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://chzlmjsqkfjywnwoakzh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
+
+const TIMEOUT_MS = 10000;
+
+function deny(status, code, message) {
+  return { status, jsonBody: { error: { code, message } } };
+}
+
+const signInRequired = () =>
+  deny(401, 'unauthorized', 'Entre na sua conta para usar os assistentes de IA.');
+
+/**
+ * Checks the session and counts one request against the daily limits, which live in the
+ * database. Returns null to go on, or the response that must be sent instead. Call it last,
+ * right before the paid request. Fails closed: when in doubt, nobody reaches OpenAI.
+ *
+ * The session comes in X-Session-Token because Azure Static Web Apps replaces the
+ * Authorization header on its way to the managed functions.
+ */
+async function authorizeAiRequest(request, context) {
+  const token = request.headers.get('x-session-token');
+
+  if (!token) {
+    return signInRequired();
+  }
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/consume_ai_quota`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      return signInRequired();
+    }
+
+    const allowed = response.ok ? await response.json() : null;
+
+    if (allowed === true) {
+      return null;
+    }
+
+    if (allowed === false) {
+      return deny(429, 'daily_limit', 'O limite diário de perguntas foi atingido. Tente novamente amanhã.');
+    }
+
+    context.error('Unexpected answer from consume_ai_quota.', response.status);
+  } catch (error) {
+    context.error('Failed to check the session and the daily quota.', error);
+  }
+
+  return deny(503, 'auth_unavailable', 'Não foi possível verificar sua conta agora. Tente novamente em instantes.');
+}
+
+module.exports = { authorizeAiRequest };

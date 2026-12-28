@@ -20,8 +20,8 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 import { resolveChatEndpoint } from '@/utils/chat-endpoint';
 
 const MODEL_LABELS = {
-  'gpt-5-mini': 'GPT-5 Mini',
-  'gpt-4o-mini': 'GPT-4o Mini',
+  'gpt-6-luna': 'GPT-6 Luna',
+  'gpt-6.1-terra': 'GPT-6.1 Terra',
 } as const;
 
 type ModelKey = keyof typeof MODEL_LABELS;
@@ -121,15 +121,9 @@ export default function SettingsScreen() {
     }
 
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: '{}',
-      });
+      const response = await fetch(endpoint);
 
-      if (response.ok || response.status === 400) {
+      if (response.ok) {
         safeSetAvailability({ status: 'available' });
         return;
       }

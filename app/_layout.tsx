@@ -57,6 +57,7 @@ function RootLayoutProviders() {
         <ThemeProvider value={navigationTheme}>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="account" options={{ title: 'Minha conta' }} />
             <Stack.Screen name="chat" options={{ title: 'IA Católica' }} />
             <Stack.Screen name="life-plan" options={{ title: 'Plano de Vida', headerShown: false }} />
             <Stack.Screen name="mass-times" options={{ title: 'Missas e Confissões' }} />

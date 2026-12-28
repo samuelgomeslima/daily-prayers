@@ -18,6 +18,12 @@ type MoreOption = {
 
 const OPTIONS: MoreOption[] = [
   {
+    title: 'Minha conta',
+    description: 'Entre para salvar seus terços e suas anotações.',
+    icon: 'person.crop.circle.fill',
+    href: '/account',
+  },
+  {
     title: 'Missas e Confissões',
     description: 'Veja os horários por bairro em Belo Horizonte.',
     icon: 'building.columns.fill',

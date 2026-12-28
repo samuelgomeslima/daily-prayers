@@ -4,9 +4,12 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import {
   PrayerBeadTracker,
+  type PrayerBead,
   type PrayerBeadTrackerState,
+  type PrayerSection,
   type PrayerSequence,
 } from '@/components/prayer-bead-tracker';
+import { RosaryCounterCard } from '@/components/rosary-counter-card';
 import { RosaryMysteryTracker } from '@/components/rosary-mystery-tracker';
 import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
@@ -16,8 +19,9 @@ import { ROSARY_MYSTERY_SETS, type MysterySet } from '@/constants/rosary';
 import { spacing } from '@/constants/spacing';
 import { Colors, Fonts } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useRosaryCounter } from '@/hooks/use-rosary-counter';
 
-const createOpeningSection = (prefix: string) => ({
+const createOpeningSection = (prefix: string): PrayerSection => ({
   title: 'Abertura — Método de São Luís Maria Grignion de Montfort',
   description:
     'Inicie com o Sinal da Cruz, invoque o Espírito Santo, ofereça o Rosário e reze o Credo, um Pai-Nosso e as três Ave-Marias pelas virtudes da fé, esperança e caridade.',
@@ -34,7 +38,7 @@ const createOpeningSection = (prefix: string) => ({
   ],
 });
 
-const createClosingSection = (prefix: string) => ({
+const createClosingSection = (prefix: string): PrayerSection => ({
   title: 'Conclusão — Consagração final de Montfort',
   description:
     'Finalize com a Salve Rainha, a oração de oferecimento recomendada por São Luís Maria e, se possível, a ladainha ou consagração final proposta por ele.',
@@ -45,10 +49,10 @@ const createClosingSection = (prefix: string) => ({
   ],
 });
 
-const createDecadeBeads = (baseId: string) => [
+const createDecadeBeads = (baseId: string): PrayerBead[] => [
   { id: `${baseId}-meditation`, label: 'Meditação Montfort', type: 'marker' },
   { id: `${baseId}-our-father`, label: 'Pai-Nosso', type: 'large' },
-  ...Array.from({ length: 10 }, (_, beadIndex) => ({
+  ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
     id: `${baseId}-hail-${beadIndex + 1}`,
     label: `Ave-Maria ${beadIndex + 1}`,
     type: 'small',
@@ -110,7 +114,7 @@ const mercySequence: PrayerSequence = {
         { id: 'mercy-opening-creed', label: 'Creio', type: 'large' },
       ],
     },
-    ...Array.from({ length: 5 }, (_, index) => {
+    ...Array.from({ length: 5 }, (_, index): PrayerSection => {
       const decadeNumber = index + 1;
       return {
         title: `Dezena ${decadeNumber}`,
@@ -122,7 +126,7 @@ const mercySequence: PrayerSequence = {
             label: 'Eterno Pai',
             type: 'large',
           },
-          ...Array.from({ length: 10 }, (_, beadIndex) => ({
+          ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
             id: `mercy-decade-${decadeNumber}-passion-${beadIndex + 1}`,
             label: `Paixão ${beadIndex + 1}`,
             type: 'small',
@@ -158,7 +162,7 @@ const saintJosephSequence: PrayerSequence = {
         { id: 'joseph-opening-our-father', label: 'Pai-Nosso', type: 'large' },
       ],
     },
-    ...Array.from({ length: 5 }, (_, index) => {
+    ...Array.from({ length: 5 }, (_, index): PrayerSection => {
       const decadeNumber = index + 1;
       return {
         title: `Dezena ${decadeNumber}`,
@@ -170,7 +174,7 @@ const saintJosephSequence: PrayerSequence = {
             label: 'Pai-Nosso',
             type: 'large',
           },
-          ...Array.from({ length: 10 }, (_, beadIndex) => ({
+          ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
             id: `joseph-decade-${decadeNumber}-hail-${beadIndex + 1}`,
             label: `São José ${beadIndex + 1}`,
             type: 'small',
@@ -209,7 +213,7 @@ const immaculateHeartSequence: PrayerSequence = {
         { id: 'immaculate-opening-our-father', label: 'Pai-Nosso', type: 'large' },
       ],
     },
-    ...Array.from({ length: 5 }, (_, index) => {
+    ...Array.from({ length: 5 }, (_, index): PrayerSection => {
       const decadeNumber = index + 1;
       return {
         title: `Dezena ${decadeNumber}`,
@@ -221,7 +225,7 @@ const immaculateHeartSequence: PrayerSequence = {
             label: 'Pai-Nosso',
             type: 'large',
           },
-          ...Array.from({ length: 10 }, (_, beadIndex) => ({
+          ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
             id: `immaculate-decade-${decadeNumber}-invocation-${beadIndex + 1}`,
             label: `Intercedei ${beadIndex + 1}`,
             type: 'small',
@@ -259,14 +263,14 @@ const byzantineSequence: PrayerSequence = {
         { id: 'byzantine-opening-trisagion', label: 'Triságion', type: 'large' },
       ],
     },
-    ...Array.from({ length: 4 }, (_, segmentIndex) => {
+    ...Array.from({ length: 4 }, (_, segmentIndex): PrayerSection => {
       const segmentNumber = segmentIndex + 1;
       return {
         title: `Série ${segmentNumber}`,
         description:
           'Repita a Oração de Jesus em cada nó, mantendo o ritmo de respiração e a atenção no Nome.',
         beads: [
-          ...Array.from({ length: 25 }, (_, beadIndex) => ({
+          ...Array.from({ length: 25 }, (_, beadIndex): PrayerBead => ({
             id: `byzantine-series-${segmentNumber}-jesus-prayer-${beadIndex + 1}`,
             label: `Oração de Jesus ${beadIndex + 1}`,
             type: 'small',
@@ -306,7 +310,7 @@ const missionarySequence: PrayerSequence = {
       { continent: 'Europa', color: 'branco' },
       { continent: 'Oceania', color: 'azul' },
       { continent: 'Ásia', color: 'amarelo' },
-    ].map(({ continent, color }, index) => ({
+    ].map(({ continent, color }, index): PrayerSection => ({
       title: `Dezena ${index + 1} — ${continent}`,
       description: `Ofereça pelas missões na ${continent}, lembrando o significado da cor ${color}.`,
       beads: [
@@ -315,7 +319,7 @@ const missionarySequence: PrayerSequence = {
           label: 'Pai-Nosso',
           type: 'large',
         },
-        ...Array.from({ length: 10 }, (_, beadIndex) => ({
+        ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
           id: `missionary-decade-${index + 1}-hail-${beadIndex + 1}`,
           label: `Ave-Maria ${beadIndex + 1}`,
           type: 'small',
@@ -350,6 +354,7 @@ const sequences: PrayerSequence[] = [
 export default function RosariesScreen() {
   const colorScheme = useColorScheme();
   const palette = Colors[colorScheme ?? 'light'];
+  const counter = useRosaryCounter();
   const [activeModalSequence, setActiveModalSequence] = useState<PrayerSequence | null>(null);
   const [trackerStates, setTrackerStates] = useState<Record<string, PrayerBeadTrackerState>>({});
 
@@ -378,6 +383,8 @@ export default function RosariesScreen() {
           com contadores interativos sempre ao seu alcance.
         </ThemedText>
       </ThemedView>
+
+      <RosaryCounterCard counter={counter} />
 
       <ThemedView style={styles.section}>
         <ThemedText type="subtitle" style={[styles.sectionTitle, { fontFamily: Fonts.serif }]}>
@@ -481,6 +488,12 @@ export default function RosariesScreen() {
                       ...current,
                       [activeModalSequence.id]: state,
                     }));
+                  }}
+                  onRoundCompleted={() => {
+                    // The full Rosary covers the four sets of mysteries.
+                    const quantity =
+                      activeModalSequence.id === rosarySequence.id ? ROSARY_MYSTERY_SETS.length : 1;
+                    void counter.record(activeModalSequence.id, quantity);
                   }}
                   variant="flat"
                 />
