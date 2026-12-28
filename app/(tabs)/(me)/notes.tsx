@@ -12,12 +12,11 @@ import {
 } from 'react-native';
 
 import { AuthForm } from '@/components/auth-form';
-import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { CONTENT_WIDTH } from '@/constants/spacing';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { getSupabase } from '@/utils/supabase';
@@ -83,7 +82,6 @@ function sortNotes(notes: Note[]) {
 export default function NotesScreen() {
   const { user, isInitializing } = useAuth();
   const userId = user?.id ?? null;
-  const colorScheme = useColorScheme() ?? 'light';
 
   const [notes, setNotes] = useState<Note[]>([]);
   const [title, setTitle] = useState('');
@@ -237,7 +235,6 @@ export default function NotesScreen() {
             {
               backgroundColor: surface,
               borderColor: isActive ? accentColor : `${borderColor}A6`,
-              shadowColor: `${palette.tint}24`,
             },
             pressed && styles.noteCardPressed,
             isActive && styles.noteCardActive,
@@ -263,7 +260,7 @@ export default function NotesScreen() {
               style={({ pressed }) => [
                 styles.deleteButton,
                 {
-                  borderColor: colorScheme === 'dark' ? '#8F3A5C' : '#F7B7C6',
+                  borderColor: `${palette.danger}66`,
                   backgroundColor: overlayColor,
                 },
                 pressed && styles.deleteButtonPressed,
@@ -283,7 +280,7 @@ export default function NotesScreen() {
         </Pressable>
       );
     },
-    [accentColor, borderColor, colorScheme, editingNoteId, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
+    [accentColor, borderColor, editingNoteId, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
   );
 
   if (isInitializing && !user) {
@@ -301,8 +298,6 @@ export default function NotesScreen() {
         style={styles.flex}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
         <ThemedView style={[styles.container, styles.centered, styles.authContainer]}>
-          <HolySpiritSymbol size={200} opacity={0.12} style={styles.symbolTop} pointerEvents="none" />
-          <HolySpiritSymbol size={160} opacity={0.1} style={styles.symbolBottom} pointerEvents="none" />
           <AuthForm
             title="Acesse suas anotações"
             description="Entre na sua conta para salvar anotações e vê-las em qualquer aparelho."
@@ -318,8 +313,6 @@ export default function NotesScreen() {
       style={styles.flex}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
       <ThemedView style={styles.container}>
-        <HolySpiritSymbol size={200} opacity={0.12} style={styles.symbolTop} pointerEvents="none" />
-        <HolySpiritSymbol size={160} opacity={0.1} style={styles.symbolBottom} pointerEvents="none" />
         <FlatList
           data={filteredNotes}
           keyExtractor={(item) => item.id}
@@ -335,10 +328,7 @@ export default function NotesScreen() {
           }
           ListHeaderComponent={
             <View style={styles.header}>
-              <ThemedText type="title" style={styles.screenTitle}>
-                Anotações
-              </ThemedText>
-              <ThemedText style={[styles.lead, { color: mutedText }]}>Salve insights, lembretes de oração e pesquisas rápidas para retomar depois.</ThemedText>
+              <ThemedText style={[styles.lead, { color: mutedText }]}>Guarde reflexões e intenções de oração para retomar depois.</ThemedText>
               {notesError ? (
                 <ThemedView style={[styles.errorBanner, { borderColor: `${palette.tint}40` }]}
                   lightColor={Colors.light.surface}
@@ -361,7 +351,7 @@ export default function NotesScreen() {
                 returnKeyType="search"
               />
               <ThemedView
-                style={styles.formCard}
+                style={[styles.formCard, { borderColor }]}
                 lightColor={Colors.light.surface}
                 darkColor={Colors.dark.surface}>
                 <ThemedText type="subtitle" style={styles.formTitle}>
@@ -467,6 +457,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   listContent: {
+    width: '100%',
+    maxWidth: CONTENT_WIDTH,
+    alignSelf: 'center',
     paddingHorizontal: 20,
     paddingTop: 24,
     paddingBottom: 56,
@@ -474,19 +467,6 @@ const styles = StyleSheet.create({
   },
   header: {
     gap: 16,
-  },
-  symbolTop: {
-    position: 'absolute',
-    top: -60,
-    right: -40,
-  },
-  symbolBottom: {
-    position: 'absolute',
-    bottom: -70,
-    left: -30,
-    transform: [{ scaleX: -1 }],
-  },
-  screenTitle: {
   },
   lead: {
     lineHeight: 20,
@@ -507,13 +487,10 @@ const styles = StyleSheet.create({
     minHeight: 140,
   },
   formCard: {
+    borderWidth: 1,
     borderRadius: 18,
     padding: 20,
     gap: 16,
-    shadowOpacity: 0.18,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 2,
   },
   formTitle: {
   },
@@ -557,17 +534,12 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 8,
     borderWidth: 1,
-    shadowOpacity: 0.16,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 10 },
-    elevation: 1,
   },
   noteCardPressed: {
     opacity: 0.85,
   },
   noteCardActive: {
-    shadowOpacity: 0.25,
-    elevation: 2,
+    borderWidth: 2,
   },
   noteCardHeader: {
     flexDirection: 'row',
@@ -617,9 +589,6 @@ const styles = StyleSheet.create({
     gap: 8,
     borderRadius: 18,
     paddingHorizontal: 24,
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
   },
   emptyStateTitle: {
     fontSize: 18,

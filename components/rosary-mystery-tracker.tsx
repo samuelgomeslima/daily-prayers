@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getTodayMysterySetId, type MysterySet } from '@/constants/rosary';
@@ -18,7 +18,9 @@ export function RosaryMysteryTracker({ sets, onSelectSet }: RosaryMysteryTracker
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
 
-  const todaySetId = useMemo(() => getTodayMysterySetId(sets), [sets]);
+  // The page is built on another day, so the day only counts after it opens.
+  const [todaySetId, setTodaySetId] = useState<string>();
+  useEffect(() => setTodaySetId(getTodayMysterySetId(sets)), [sets]);
 
   if (sets.length === 0) {
     return null;

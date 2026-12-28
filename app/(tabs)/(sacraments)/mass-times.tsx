@@ -13,6 +13,7 @@ import {
 import { ExternalLink } from '@/components/external-link';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
 import { usePalette } from '@/hooks/use-palette';
 import { buildApiUrl } from '@/utils/api-endpoint';
@@ -100,7 +101,7 @@ export default function MassTimesScreen() {
         {error ? (
           <>
             <ThemedText style={styles.centeredText}>{error}</ThemedText>
-            <Chip label="Tentar de novo" selected onPress={load} />
+            <Button label="Tentar de novo" onPress={load} />
             <ExternalLink href={SOURCE_URL}>
               <ThemedText type="link">Abrir missadiariabh.com</ThemedText>
             </ExternalLink>
