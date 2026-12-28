@@ -31,9 +31,15 @@ const OPTIONS: MoreOption[] = [
   },
   {
     title: 'Plano de Vida',
-    description: 'Defina práticas espirituais e acompanhe seu progresso.',
-    icon: 'hands.sparkles.fill',
+    description: 'Programe orações, leituras e sacramentos e marque o que cumpriu.',
+    icon: 'checkmark.circle.fill',
     href: '/life-plan',
+  },
+  {
+    title: 'Minhas missas',
+    description: 'Marque no calendário os dias em que você foi à missa.',
+    icon: 'calendar',
+    href: '/mass',
   },
   {
     title: 'Anotações',

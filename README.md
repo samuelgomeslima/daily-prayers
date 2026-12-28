@@ -54,6 +54,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabase](https://supabase.com/dashboard/project/chzlmjsqkfjywnwoakzh). O app fala direto com o Supabase, sem passar pelas Azure Functions, e as políticas de RLS garantem que cada pessoa só acesse o que é dela.
 
+- O plano de vida, as orações marcadas e as missas passam por [`contexts/devotion-context.tsx`](contexts/devotion-context.tsx): cada marcação é gravada primeiro no aparelho e depois enviada ao Supabase. Sem login, ela fica só no aparelho e vai para a primeira conta que entrar.
 - As tabelas e funções estão em [`supabase/migrations`](supabase/migrations). Toda mudança no banco deve entrar como uma nova migração.
 - A URL e a chave publicável já estão em [`utils/supabase.ts`](utils/supabase.ts); elas são públicas por natureza. Para usar outro projeto, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - O envio de e-mails padrão do Supabase só entrega para membros da organização. Por isso, em **Authentication → Sign In / Providers → Email**, a opção **Confirm email** precisa ficar desligada, ou é preciso configurar um servidor SMTP próprio.
