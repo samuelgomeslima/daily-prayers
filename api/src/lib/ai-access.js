@@ -1,71 +1,64 @@
-const { query } = require('./neon-client');
-const { getUserFromRequest } = require('./auth-utils');
+// Public values, the same ones the app ships in utils/supabase.ts.
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://chzlmjsqkfjywnwoakzh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
 
-const DEFAULT_USER_DAILY_LIMIT = 50;
-const DEFAULT_GLOBAL_DAILY_LIMIT = 500;
-
-function readLimit(name, fallback) {
-  const parsed = Number.parseInt(process.env[name] ?? '', 10);
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
-}
+const TIMEOUT_MS = 10000;
 
 function deny(status, code, message) {
   return { status, jsonBody: { error: { code, message } } };
 }
 
-// Counts one request, unless the user or the whole app already reached today's limit.
-// Refused requests are not counted, so one user cannot use up everyone's allowance.
-async function consumeDailyQuota(userId) {
-  const { rows } = await query(
-    `INSERT INTO ai_usage AS usage (user_id, usage_date, request_count)
-     SELECT $1::uuid, CURRENT_DATE, 1
-     WHERE $2::int > 0
-       AND (SELECT COALESCE(SUM(request_count), 0) FROM ai_usage WHERE usage_date = CURRENT_DATE) < $3::int
-     ON CONFLICT (user_id, usage_date)
-     DO UPDATE SET request_count = usage.request_count + 1
-     WHERE usage.request_count < $2::int
-     RETURNING request_count`,
-    [
-      userId,
-      readLimit('AI_USER_DAILY_LIMIT', DEFAULT_USER_DAILY_LIMIT),
-      readLimit('AI_GLOBAL_DAILY_LIMIT', DEFAULT_GLOBAL_DAILY_LIMIT),
-    ]
-  );
-
-  return rows.length > 0;
-}
+const signInRequired = () =>
+  deny(401, 'unauthorized', 'Entre na sua conta para usar os assistentes de IA.');
 
 /**
- * Identifies the signed-in user. Returns `{ user }`, or `{ response }` when the request
- * must stop. Fails closed: without a working database, nobody reaches the AI provider.
+ * Checks the session and counts one request against the daily limits, which live in the
+ * database. Returns null to go on, or the response that must be sent instead. Call it last,
+ * right before the paid request. Fails closed: when in doubt, nobody reaches OpenAI.
+ *
+ * The session comes in X-Session-Token because Azure Static Web Apps replaces the
+ * Authorization header on its way to the managed functions.
  */
-async function requireUser(request, context) {
-  try {
-    const user = await getUserFromRequest(request);
+async function authorizeAiRequest(request, context) {
+  const token = request.headers.get('x-session-token');
 
-    return user
-      ? { user }
-      : { response: deny(401, 'unauthorized', 'Entre na sua conta para usar os assistentes de IA.') };
-  } catch (error) {
-    context.error('Failed to verify the session for an AI request.', error);
-    return {
-      response: deny(503, 'auth_unavailable', 'Não foi possível verificar sua conta agora. Tente novamente em instantes.'),
-    };
+  if (!token) {
+    return signInRequired();
   }
-}
 
-/** Counts the request. Returns a response when it must stop, or null to go on. */
-async function enforceDailyQuota(user, context) {
   try {
-    if (await consumeDailyQuota(user.id)) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/consume_ai_quota`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      return signInRequired();
+    }
+
+    const allowed = response.ok ? await response.json() : null;
+
+    if (allowed === true) {
       return null;
     }
 
-    return deny(429, 'daily_limit', 'O limite diário de perguntas foi atingido. Tente novamente amanhã.');
+    if (allowed === false) {
+      return deny(429, 'daily_limit', 'O limite diário de perguntas foi atingido. Tente novamente amanhã.');
+    }
+
+    context.error('Unexpected answer from consume_ai_quota.', response.status);
   } catch (error) {
-    context.error('Failed to record AI usage.', error);
-    return deny(503, 'quota_unavailable', 'Não foi possível processar sua pergunta agora. Tente novamente em instantes.');
+    context.error('Failed to check the session and the daily quota.', error);
   }
+
+  return deny(503, 'auth_unavailable', 'Não foi possível verificar sua conta agora. Tente novamente em instantes.');
 }
 
-module.exports = { requireUser, enforceDailyQuota };
+module.exports = { authorizeAiRequest };

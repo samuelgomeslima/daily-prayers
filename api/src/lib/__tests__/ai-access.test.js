@@ -1,82 +1,64 @@
 const { describe, it, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 
-const neonClient = require('../neon-client');
-
-let handleQuery;
-neonClient.query = (...args) => handleQuery(...args);
-
-const { createSessionToken } = require('../crypto');
-const { requireUser, enforceDailyQuota } = require('../ai-access');
+const { authorizeAiRequest } = require('../ai-access');
 const { SYSTEM_PROMPT, prepareChatMessages } = require('../chat-messages');
 const { resolveModel } = require('../models');
 
 const context = { error() {}, warn() {} };
 const requestWith = (headers) => ({ headers: new Headers(headers) });
 
-describe('requireUser', () => {
-  const session = createSessionToken();
+describe('authorizeAiRequest', () => {
+  const originalFetch = global.fetch;
+  let calls;
 
-  beforeEach(() => {
-    handleQuery = async (_sql, [tokenId]) => ({
-      rows:
-        tokenId === session.tokenId
-          ? [{ id: 'user-1', email: 'a@b.co', session_token_hash: session.hash }]
-          : [],
+  const databaseAnswers = (status, body) => {
+    calls = [];
+    global.fetch = async (url, options) => {
+      calls.push({ url, options });
+      return new Response(JSON.stringify(body), { status });
+    };
+  };
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  it('refuses a request without a session and never reaches the database', async () => {
+    databaseAnswers(200, true);
+    // Azure fills Authorization with its own token, so it must not count as a session.
+    const refusal = await authorizeAiRequest(requestWith({ Authorization: 'Bearer azure' }), context);
+    assert.equal(refusal.status, 401);
+    assert.equal(calls.length, 0);
+  });
+
+  it('counts the request as the signed-in user', async () => {
+    databaseAnswers(200, true);
+    assert.equal(await authorizeAiRequest(requestWith({ 'X-Session-Token': 'jwt' }), context), null);
+    assert.match(calls[0].url, /\/rest\/v1\/rpc\/consume_ai_quota$/);
+    assert.equal(calls[0].options.headers.Authorization, 'Bearer jwt');
+  });
+
+  for (const [status, body, expected] of [
+    [401, { message: 'JWT expired' }, 401],
+    [403, { code: '42501' }, 401],
+    [200, false, 429],
+    [200, null, 503],
+    [500, {}, 503],
+  ]) {
+    it(`answers ${expected} when the database says ${status} ${JSON.stringify(body)}`, async () => {
+      databaseAnswers(status, body);
+      const refusal = await authorizeAiRequest(requestWith({ 'X-Session-Token': 'jwt' }), context);
+      assert.equal(refusal.status, expected);
     });
-  });
+  }
 
-  it('rejects a request without a session', async () => {
-    const { user, response } = await requireUser(requestWith({}), context);
-    assert.equal(user, undefined);
-    assert.equal(response.status, 401);
-  });
-
-  it('prefers X-Session-Token over the Authorization header that Azure rewrites', async () => {
-    const { user } = await requireUser(
-      requestWith({ 'X-Session-Token': session.token, Authorization: 'Bearer azure.internal' }),
-      context
-    );
-    assert.equal(user.id, 'user-1');
-  });
-
-  it('rejects a session with the wrong secret', async () => {
-    const { response } = await requireUser(
-      requestWith({ 'X-Session-Token': `${session.tokenId}.wrong` }),
-      context
-    );
-    assert.equal(response.status, 401);
-  });
-
-  it('fails closed when the database is unavailable', async () => {
-    handleQuery = async () => {
-      throw new Error('database down');
+  it('fails closed when the database is unreachable', async () => {
+    global.fetch = async () => {
+      throw new TypeError('fetch failed');
     };
-    const { user, response } = await requireUser(
-      requestWith({ 'X-Session-Token': session.token }),
-      context
-    );
-    assert.equal(user, undefined);
-    assert.equal(response.status, 503);
-  });
-});
-
-describe('enforceDailyQuota', () => {
-  it('lets the request through when it was counted', async () => {
-    handleQuery = async () => ({ rows: [{ request_count: 1 }] });
-    assert.equal(await enforceDailyQuota({ id: 'user-1' }, context), null);
-  });
-
-  it('refuses the request when the limit was reached', async () => {
-    handleQuery = async () => ({ rows: [] });
-    assert.equal((await enforceDailyQuota({ id: 'user-1' }, context)).status, 429);
-  });
-
-  it('fails closed when usage cannot be recorded', async () => {
-    handleQuery = async () => {
-      throw new Error('database down');
-    };
-    assert.equal((await enforceDailyQuota({ id: 'user-1' }, context)).status, 503);
+    const refusal = await authorizeAiRequest(requestWith({ 'X-Session-Token': 'jwt' }), context);
+    assert.equal(refusal.status, 503);
   });
 });
 

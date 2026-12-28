@@ -1,7 +1,7 @@
 const { app } = require('@azure/functions');
 const { Agent, Runner, fileSearchTool } = require('@openai/agents');
 
-const { requireUser, enforceDailyQuota } = require('../lib/ai-access');
+const { authorizeAiRequest } = require('../lib/ai-access');
 const { REASONING_EFFORT, resolveModel } = require('../lib/models');
 
 const WORKFLOW_ID = process.env.OPENAI_CATECHIST_AGENT_ID ?? null;
@@ -356,12 +356,6 @@ app.http('catechistAgent', {
   authLevel: 'anonymous',
   route: 'catechist-agent',
   handler: async (request, context) => {
-    const { user, response: refusal } = await requireUser(request, context);
-
-    if (refusal) {
-      return refusal;
-    }
-
     let body;
 
     try {
@@ -412,10 +406,10 @@ app.http('catechistAgent', {
       };
     }
 
-    const quotaRefusal = await enforceDailyQuota(user, context);
+    const refusal = await authorizeAiRequest(request, context);
 
-    if (quotaRefusal) {
-      return quotaRefusal;
+    if (refusal) {
+      return refusal;
     }
 
     try {

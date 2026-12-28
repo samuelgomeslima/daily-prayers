@@ -49,36 +49,16 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    - `FILE_SEARCH_TOOL` (optional) – ID of a configured file search tool for the catechist agent.
    - `OPENAI_TRANSCRIBE_MODEL` (optional) – defaults to `gpt-transcribe`.
    - `OPENAI_ALLOWED_MODELS` (optional) – comma-separated models that the app may request; defaults to `gpt-6-luna,gpt-6.1-terra`. Any other request uses the default model. To switch models without a new app version, set this, `OPENAI_CHAT_MODEL` and `OPENAI_CATECHIST_MODEL` to the new model.
-   - `AI_USER_DAILY_LIMIT` (optional) – AI requests per user per day (UTC); defaults to `50`.
-   - `AI_GLOBAL_DAILY_LIMIT` (optional) – AI requests per day for the whole app; defaults to `500`.
-   - `NEON_DATABASE_URL` (**required for accounts, notes and the AI assistants**) – Postgres connection string provided by Neon (e.g. `postgres://USER:PASSWORD@ep-restful-12345.us-east-1.aws.neon.tech/neondb`).
+   - `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (optional) – only needed to check sessions against another Supabase project.
 
-   > These Neon variables belong in `api/local.settings.json` (and your production environment configuration). They are included in `.env.example` as a reference checklist but are not read by the Expo client.
+### Contas, terços e anotações (Supabase)
 
-   The API expects the connection string to include user, password, host and database. Neon already enforces TLS; keep the `sslmode=require` suffix if it is present in the generated URL.
+O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabase](https://supabase.com/dashboard/project/chzlmjsqkfjywnwoakzh). O app fala direto com o Supabase, sem passar pelas Azure Functions, e as políticas de RLS garantem que cada pessoa só acesse o que é dela.
 
-### Conectar ao banco de dados Neon
-
-1. Crie um projeto no [Neon](https://neon.tech/) e copie a **connection string** em formato `postgres://` (abra a aba **Connection Details** → **PSQL**).
-2. Execute o script [`api/sql/schema.sql`](api/sql/schema.sql) no banco recém-criado para gerar as tabelas necessárias:
-
-   ```bash
-   psql "$NEON_DATABASE_URL" -f api/sql/schema.sql
-   ```
-
-   > Se preferir usar o console online da Neon, cole o conteúdo do arquivo `schema.sql` diretamente no editor SQL e execute o script.
-
-3. Defina a variável `NEON_DATABASE_URL` no ambiente das Azure Functions (localmente em `api/local.settings.json` e no portal do Azure/Static Web Apps para produção).
-4. Configure `EXPO_PUBLIC_API_BASE_URL` apontando para a URL pública do aplicativo (a mesma utilizada para o chat). Se múltiplas variáveis forem definidas, o aplicativo usará, nesta ordem, `EXPO_PUBLIC_CHAT_BASE_URL`, depois `EXPO_PUBLIC_API_BASE_URL` e, por fim, `EXPO_PUBLIC_SITE_URL`. A aplicação móvel consumirá os endpoints REST abaixo:
-
-   - `POST /api/users/register` – cria usuários e retorna o token de sessão;
-   - `POST /api/users/login` – autentica e renova o token;
-   - `GET /api/notes` – lista apenas as anotações do usuário autenticado;
-   - `POST /api/notes` – cria novas anotações;
-   - `PUT /api/notes/{id}` – atualiza uma anotação existente pertencente ao usuário;
-   - `DELETE /api/notes/{id}` – remove anotações do próprio usuário.
-
-Somente usuários autenticados podem criar, editar ou visualizar anotações. O token retornado pelos endpoints de cadastro/login deve ser enviado no cabeçalho `X-Session-Token` nas operações de notas e nos assistentes de IA. O Azure Static Web Apps substitui o cabeçalho `Authorization` antes de chamar as funções, por isso ele não é usado.
+- As tabelas e funções estão em [`supabase/migrations`](supabase/migrations). Toda mudança no banco deve entrar como uma nova migração.
+- A URL e a chave publicável já estão em [`utils/supabase.ts`](utils/supabase.ts); elas são públicas por natureza. Para usar outro projeto, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- O envio de e-mails padrão do Supabase só entrega para membros da organização. Por isso, em **Authentication → Sign In / Providers → Email**, a opção **Confirm email** precisa ficar desligada, ou é preciso configurar um servidor SMTP próprio.
+- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.

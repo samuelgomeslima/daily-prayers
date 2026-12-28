@@ -47,7 +47,7 @@ export default function ChatScreen() {
 
   const palette = Colors[colorScheme];
   const { chatModel } = useModelSettings();
-  const { token, signOut } = useAuth();
+  const { token, isInitializing, signOut } = useAuth();
   const chatEndpoint = useMemo(
     () => resolveChatEndpoint({ env: { ...process.env, EXPO_OS: Platform.OS } }),
     []
@@ -276,7 +276,7 @@ export default function ChatScreen() {
                   <MaterialIcons name="arrow-forward" size={24} color="#fff" />
                 </Pressable>
               </>
-            ) : (
+            ) : isInitializing ? null : (
               <SignInPrompt />
             )}
           </View>

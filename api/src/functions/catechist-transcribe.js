@@ -1,6 +1,6 @@
 const { app } = require('@azure/functions');
 
-const { requireUser, enforceDailyQuota } = require('../lib/ai-access');
+const { authorizeAiRequest } = require('../lib/ai-access');
 const { resolveTranscribeModel } = require('../lib/models');
 
 const OPENAI_URL = 'https://api.openai.com/v1/audio/transcriptions';
@@ -22,12 +22,6 @@ app.http('catechistTranscribe', {
       return errorResponse(503, 'A IA não está configurada no servidor.');
     }
 
-    const { user, response: refusal } = await requireUser(request, context);
-
-    if (refusal) {
-      return refusal;
-    }
-
     let audio;
 
     try {
@@ -44,10 +38,10 @@ app.http('catechistTranscribe', {
       return errorResponse(413, 'O áudio deve ter no máximo 10 MB.');
     }
 
-    const quotaRefusal = await enforceDailyQuota(user, context);
+    const refusal = await authorizeAiRequest(request, context);
 
-    if (quotaRefusal) {
-      return quotaRefusal;
+    if (refusal) {
+      return refusal;
     }
 
     // Rebuild the form so the client cannot choose the model or other paid options.

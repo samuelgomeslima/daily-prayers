@@ -10,9 +10,6 @@
     "OPENAI_CATECHIST_MAX_TOKENS": "8192",
     "FILE_SEARCH_TOOL": "",
     "OPENAI_TRANSCRIBE_MODEL": "gpt-transcribe",
-    "NEON_DATABASE_URL": "postgres://USER:PASSWORD@HOST/dbname",
-    "OPENAI_ALLOWED_MODELS": "gpt-6-luna,gpt-6.1-terra",
-    "AI_USER_DAILY_LIMIT": "50",
-    "AI_GLOBAL_DAILY_LIMIT": "500"
+    "OPENAI_ALLOWED_MODELS": "gpt-6-luna,gpt-6.1-terra"
   }
 }

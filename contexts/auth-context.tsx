@@ -1,120 +1,52 @@
+import { isAuthRetryableFetchError, type AuthError, type Session } from '@supabase/supabase-js';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Platform } from 'react-native';
-import {
-  deleteAsync,
-  documentDirectory,
-  getInfoAsync,
-  readAsStringAsync,
-  writeAsStringAsync,
-} from 'expo-file-system/legacy';
+import { AppState, Platform } from 'react-native';
 
-import { buildApiUrl, resolveApiBaseUrl } from '@/utils/api-endpoint';
+import { getSupabase } from '@/utils/supabase';
 
 export type AuthenticatedUser = {
   id: string;
   email: string;
 };
 
+/** `confirm-email` means the account exists but only opens after the link sent by e-mail. */
+export type SignUpResult = 'signed-in' | 'confirm-email';
+
 export type AuthContextValue = {
   user: AuthenticatedUser | null;
+  /** Supabase access token, renewed automatically. */
   token: string | null;
   isInitializing: boolean;
   isAuthenticated: boolean;
-  apiBaseUrl: string | null;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string) => Promise<SignUpResult>;
   signOut: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const AUTH_STORAGE_KEY = '@daily-prayers/auth';
-const AUTH_STORAGE_FILE = 'auth-state.json';
-
-type PersistedAuthState = {
-  token: string;
-  user: AuthenticatedUser;
+const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  invalid_credentials: 'E-mail ou senha incorretos.',
+  email_not_confirmed: 'Confirme seu e-mail pelo link que enviamos antes de entrar.',
+  user_already_exists: 'Já existe uma conta com este e-mail.',
+  email_exists: 'Já existe uma conta com este e-mail.',
+  email_address_invalid: 'Informe um e-mail válido.',
+  validation_failed: 'Informe um e-mail válido.',
+  email_address_not_authorized: 'Ainda não é possível criar contas com este e-mail.',
+  weak_password: 'Escolha uma senha mais forte.',
+  signup_disabled: 'A criação de contas está desativada no momento.',
+  over_email_send_rate_limit: 'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
+  over_request_rate_limit: 'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
 };
 
-function getStorageUri() {
-  if (Platform.OS === 'web') {
-    return null;
+function toAuthError(error: AuthError) {
+  if (isAuthRetryableFetchError(error)) {
+    return new Error('Sem conexão com o servidor. Verifique sua internet e tente novamente.');
   }
 
-  if (!documentDirectory) {
-    return null;
-  }
-
-  return `${documentDirectory}${AUTH_STORAGE_FILE}`;
-}
-
-async function readPersistedState(): Promise<PersistedAuthState | null> {
-  try {
-    if (Platform.OS === 'web') {
-      if (typeof window === 'undefined') {
-        return null;
-      }
-
-      const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as PersistedAuthState) : null;
-    }
-
-    const storageUri = getStorageUri();
-
-    if (!storageUri) {
-      return null;
-    }
-
-    const info = await getInfoAsync(storageUri);
-
-    if (!info.exists) {
-      return null;
-    }
-
-    const content = await readAsStringAsync(storageUri);
-
-    if (!content) {
-      return null;
-    }
-
-    return JSON.parse(content) as PersistedAuthState;
-  } catch (error) {
-    console.warn('Não foi possível carregar o estado de autenticação persistido.', error);
-    return null;
-  }
-}
-
-async function persistState(payload: PersistedAuthState | null) {
-  try {
-    if (Platform.OS === 'web') {
-      if (typeof window === 'undefined') {
-        return;
-      }
-
-      if (!payload) {
-        window.localStorage.removeItem(AUTH_STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(payload));
-      }
-
-      return;
-    }
-
-    const storageUri = getStorageUri();
-
-    if (!storageUri) {
-      return;
-    }
-
-    if (!payload) {
-      await deleteAsync(storageUri, { idempotent: true });
-      return;
-    }
-
-    await writeAsStringAsync(storageUri, JSON.stringify(payload));
-  } catch (error) {
-    console.warn('Não foi possível salvar o estado de autenticação.', error);
-  }
+  return new Error(
+    AUTH_ERROR_MESSAGES[error.code ?? ''] ?? 'Não foi possível concluir a operação. Tente novamente.',
+  );
 }
 
 type AuthProviderProps = {
@@ -122,115 +54,86 @@ type AuthProviderProps = {
 };
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<AuthenticatedUser | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [isInitializing, setIsInitializing] = useState(true);
-  const apiBaseUrl = useMemo(() => resolveApiBaseUrl(), []);
 
   useEffect(() => {
-    let isMounted = true;
+    const { auth } = getSupabase();
 
-    (async () => {
-      const persisted = await readPersistedState();
-
-      if (!isMounted) {
-        return;
-      }
-
-      if (persisted?.token && persisted?.user) {
-        setToken(persisted.token);
-        setUser(persisted.user);
-      }
-
+    // Fires first with the session saved on the device, then on every change.
+    const { data } = auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
       setIsInitializing(false);
-    })();
+    });
+
+    // Browsers pause the renewal by themselves; on phones the app has to do it.
+    const appState =
+      Platform.OS === 'web'
+        ? null
+        : AppState.addEventListener('change', (state) => {
+            if (state === 'active') {
+              void auth.startAutoRefresh();
+            } else {
+              void auth.stopAutoRefresh();
+            }
+          });
 
     return () => {
-      isMounted = false;
+      data.subscription.unsubscribe();
+      appState?.remove();
     };
   }, []);
 
-  const updateAuthState = useCallback(async (nextUser: AuthenticatedUser | null, nextToken: string | null) => {
-    setUser(nextUser);
-    setToken(nextToken);
+  const signIn = useCallback(async (email: string, password: string) => {
+    const { error } = await getSupabase().auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
 
-    if (nextUser && nextToken) {
-      await persistState({ user: nextUser, token: nextToken });
-    } else {
-      await persistState(null);
+    if (error) {
+      throw toAuthError(error);
     }
   }, []);
 
-  const authenticate = useCallback(
-    async (endpointPath: string, email: string, password: string) => {
-      const endpoint = buildApiUrl(endpointPath, apiBaseUrl);
+  const signUp = useCallback(async (email: string, password: string): Promise<SignUpResult> => {
+    const { data, error } = await getSupabase().auth.signUp({
+      email: email.trim().toLowerCase(),
+      password,
+    });
 
-      if (!endpoint) {
-        throw new Error(
-          'O endpoint da API não está configurado. Defina EXPO_PUBLIC_API_BASE_URL ou EXPO_PUBLIC_CHAT_BASE_URL.',
-        );
-      }
+    if (error) {
+      throw toAuthError(error);
+    }
 
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
-      });
-
-      let data: { user?: AuthenticatedUser; token?: string; message?: string } | null = null;
-
-      try {
-        data = await response.json();
-      } catch (error) {
-        // ignore parse errors; handled below
-      }
-
-      if (!response.ok) {
-        const message = data?.message ?? 'Não foi possível concluir a operação.';
-        throw new Error(message);
-      }
-
-      if (!data?.user || !data?.token) {
-        throw new Error('A resposta da API não contém os dados esperados.');
-      }
-
-      await updateAuthState(data.user, data.token);
-    },
-    [apiBaseUrl, updateAuthState],
-  );
-
-  const signIn = useCallback(
-    async (email: string, password: string) => {
-      await authenticate('/users/login', email.trim().toLowerCase(), password);
-    },
-    [authenticate],
-  );
-
-  const signUp = useCallback(
-    async (email: string, password: string) => {
-      await authenticate('/users/register', email.trim().toLowerCase(), password);
-    },
-    [authenticate],
-  );
+    return data.session ? 'signed-in' : 'confirm-email';
+  }, []);
 
   const signOut = useCallback(async () => {
-    await updateAuthState(null, null);
-  }, [updateAuthState]);
+    // "local" ends the session on this device only.
+    const { error } = await getSupabase().auth.signOut({ scope: 'local' });
+
+    if (error) {
+      throw toAuthError(error);
+    }
+  }, []);
+
+  // Token renewals must not look like a new user to the screens, hence the primitive values.
+  const userId = session?.user.id ?? null;
+  const email = session?.user.email ?? '';
+  const token = session?.access_token ?? null;
+  const user = useMemo(() => (userId ? { id: userId, email } : null), [email, userId]);
 
   const value = useMemo(
     () => ({
       user,
       token,
       isInitializing,
-      isAuthenticated: Boolean(user && token),
-      apiBaseUrl,
+      isAuthenticated: Boolean(user),
       signIn,
       signUp,
       signOut,
     }),
-    [apiBaseUrl, isInitializing, signIn, signOut, signUp, token, user],
+    [isInitializing, signIn, signOut, signUp, token, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -310,7 +310,7 @@ export default function CatechistScreen() {
 
   const palette = Colors[colorScheme];
   const { catechistModel } = useModelSettings();
-  const { token, signOut } = useAuth();
+  const { token, isInitializing, signOut } = useAuth();
 
   const sendMessageFromText = useCallback(
     async (rawText: string) => {
@@ -606,7 +606,7 @@ export default function CatechistScreen() {
                   <MaterialIcons name="arrow-forward" size={24} color="#fff" />
                 </Pressable>
               </>
-            ) : (
+            ) : isInitializing ? null : (
               <SignInPrompt />
             )}
           </View>

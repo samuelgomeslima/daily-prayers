@@ -1,6 +1,6 @@
 const { app } = require('@azure/functions');
 
-const { requireUser, enforceDailyQuota } = require('../lib/ai-access');
+const { authorizeAiRequest } = require('../lib/ai-access');
 const { REASONING_EFFORT, resolveModel } = require('../lib/models');
 const { MAX_USER_MESSAGE_LENGTH, prepareChatMessages } = require('../lib/chat-messages');
 
@@ -27,12 +27,6 @@ app.http('chat', {
       return { status: 200, jsonBody: { ok: true } };
     }
 
-    const { user, response: refusal } = await requireUser(request, context);
-
-    if (refusal) {
-      return refusal;
-    }
-
     let body;
 
     try {
@@ -51,10 +45,10 @@ app.http('chat', {
       );
     }
 
-    const quotaRefusal = await enforceDailyQuota(user, context);
+    const refusal = await authorizeAiRequest(request, context);
 
-    if (quotaRefusal) {
-      return quotaRefusal;
+    if (refusal) {
+      return refusal;
     }
 
     try {
