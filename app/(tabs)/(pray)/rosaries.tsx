@@ -1,369 +1,30 @@
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import ParallaxScrollView from '@/components/parallax-scroll-view';
-import {
-  PrayerBeadTracker,
-  type PrayerBead,
-  type PrayerBeadTrackerState,
-  type PrayerSection,
-  type PrayerSequence,
-} from '@/components/prayer-bead-tracker';
 import { RosaryCounterCard } from '@/components/rosary-counter-card';
 import { RosaryMysteryTracker } from '@/components/rosary-mystery-tracker';
+import { NEW_ROSARY, RosaryPrayer, type RosaryProgress } from '@/components/rosary-prayer';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { getTodayMysterySet, ROSARY_MYSTERY_SETS, type MysterySet } from '@/constants/rosary';
+import { RowGroup } from '@/components/ui/link-row';
+import { getTodayMysterySet, ROSARY_MYSTERY_SETS } from '@/constants/rosary';
+import {
+  CHAPLETS,
+  createMysterySetSequence,
+  rosarySequence,
+  type PrayerSequence,
+} from '@/constants/rosary-sequences';
 import { spacing } from '@/constants/spacing';
-import { Colors } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-palette';
 import { useRosaryCounter } from '@/hooks/use-rosary-counter';
-
-const createOpeningSection = (prefix: string): PrayerSection => ({
-  title: 'Abertura — Método de São Luís Maria Grignion de Montfort',
-  description:
-    'Inicie com o Sinal da Cruz, invoque o Espírito Santo, ofereça o Rosário e reze o Credo, um Pai-Nosso e as três Ave-Marias pelas virtudes da fé, esperança e caridade.',
-  beads: [
-    { id: `${prefix}-opening-cross`, label: 'Sinal da Cruz', type: 'marker' },
-    { id: `${prefix}-opening-come-holy-spirit`, label: 'Vinde, Espírito Santo', type: 'marker' },
-    { id: `${prefix}-opening-offering`, label: 'Oferecimento do Rosário', type: 'marker' },
-    { id: `${prefix}-opening-creed`, label: 'Credo dos Apóstolos', type: 'large' },
-    { id: `${prefix}-opening-our-father`, label: 'Pai-Nosso', type: 'large' },
-    { id: `${prefix}-opening-hail-faith`, label: 'Ave-Maria (Fé)', type: 'small' },
-    { id: `${prefix}-opening-hail-hope`, label: 'Ave-Maria (Esperança)', type: 'small' },
-    { id: `${prefix}-opening-hail-charity`, label: 'Ave-Maria (Caridade)', type: 'small' },
-    { id: `${prefix}-opening-glory`, label: 'Glória ao Pai', type: 'marker' },
-  ],
-});
-
-const createClosingSection = (prefix: string): PrayerSection => ({
-  title: 'Conclusão — Consagração final de Montfort',
-  description:
-    'Finalize com a Salve Rainha, a oração de oferecimento recomendada por São Luís Maria e, se possível, a ladainha ou consagração final proposta por ele.',
-  beads: [
-    { id: `${prefix}-closing-hail-holy-queen`, label: 'Salve Rainha', type: 'marker' },
-    { id: `${prefix}-closing-final-offering`, label: 'Oração de oferecimento final', type: 'marker' },
-    { id: `${prefix}-closing-final-prayers`, label: 'Orações complementares', type: 'marker' },
-  ],
-});
-
-const createDecadeBeads = (baseId: string): PrayerBead[] => [
-  { id: `${baseId}-meditation`, label: 'Meditação Montfort', type: 'marker' },
-  { id: `${baseId}-our-father`, label: 'Pai-Nosso', type: 'large' },
-  ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
-    id: `${baseId}-hail-${beadIndex + 1}`,
-    label: `Ave-Maria ${beadIndex + 1}`,
-    type: 'small',
-  })),
-  { id: `${baseId}-glory`, label: 'Glória ao Pai', type: 'marker' },
-];
-
-const createMysterySections = (set: MysterySet, prefix: string) =>
-  set.mysteries.map((mystery, index) => {
-    const orderNumber = index + 1;
-    const description = [
-      mystery.title,
-      `Meditação Montfort: ${mystery.meditation}`,
-      `Oferecimento: ${mystery.offering}`,
-      `Fruto espiritual: ${mystery.fruit}`,
-    ].join('\n\n');
-    return {
-      title: `${set.title} — Mistério ${orderNumber}`,
-      description,
-      beads: createDecadeBeads(`${prefix}-${set.id}-mystery-${orderNumber}`),
-    };
-  });
-
-const rosarySequence: PrayerSequence = {
-  id: 'dominican-rosary',
-  name: 'Santo Rosário',
-  description:
-    'Reze o rosário dominicano segundo o método de São Luís Maria Grignion de Montfort, com as meditações e oferecimentos próprios de cada mistério.',
-  sections: [
-    createOpeningSection('rosary'),
-    ...ROSARY_MYSTERY_SETS.flatMap((set) => createMysterySections(set, 'rosary')),
-    createClosingSection('rosary'),
-  ],
-};
-
-const createMysterySetSequence = (set: MysterySet): PrayerSequence => ({
-  id: `rosary-${set.id}`,
-  name: `Santo Terço — ${set.title}`,
-  description: `Reze o terço com os ${set.title}, propostos para ${set.days}, seguindo o método de São Luís Maria Grignion de Montfort.`,
-  sections: [
-    createOpeningSection(`rosary-${set.id}`),
-    ...createMysterySections(set, `set-${set.id}`),
-    createClosingSection(`rosary-${set.id}`),
-  ],
-});
-
-const mercySequence: PrayerSequence = {
-  id: 'divine-mercy-chaplet',
-  name: 'Terço da Misericórdia',
-  description: 'Use as contas do rosário para acompanhar as invocações da Divina Misericórdia.',
-  sections: [
-    {
-      title: 'Abertura',
-      description: 'Sinal da Cruz seguido de um Pai-Nosso, uma Ave-Maria e o Credo.',
-      beads: [
-        { id: 'mercy-opening-cross', label: 'Sinal da Cruz', type: 'marker' },
-        { id: 'mercy-opening-our-father', label: 'Pai-Nosso', type: 'large' },
-        { id: 'mercy-opening-hail-mary', label: 'Ave-Maria', type: 'small' },
-        { id: 'mercy-opening-creed', label: 'Creio', type: 'large' },
-      ],
-    },
-    ...Array.from({ length: 5 }, (_, index): PrayerSection => {
-      const decadeNumber = index + 1;
-      return {
-        title: `Dezena ${decadeNumber}`,
-        description:
-          'No Pai-Nosso reze “Eterno Pai...” e nas dez contas pequenas repita “Pela sua dolorosa Paixão...”.',
-        beads: [
-          {
-            id: `mercy-decade-${decadeNumber}-eternal-father`,
-            label: 'Eterno Pai',
-            type: 'large',
-          },
-          ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
-            id: `mercy-decade-${decadeNumber}-passion-${beadIndex + 1}`,
-            label: `Paixão ${beadIndex + 1}`,
-            type: 'small',
-          })),
-        ],
-      };
-    }),
-    {
-      title: 'Conclusão',
-      description: 'Finalize com “Santo Deus” (três vezes) e as orações opcionais.',
-      beads: [
-        { id: 'mercy-closing-holy-god-1', label: 'Santo Deus 1', type: 'marker' },
-        { id: 'mercy-closing-holy-god-2', label: 'Santo Deus 2', type: 'marker' },
-        { id: 'mercy-closing-holy-god-3', label: 'Santo Deus 3', type: 'marker' },
-        { id: 'mercy-closing-final-prayer', label: 'Oração final', type: 'marker' },
-      ],
-    },
-  ],
-};
-
-const saintJosephSequence: PrayerSequence = {
-  id: 'saint-joseph-chaplet',
-  name: 'Terço de São José',
-  description:
-    'Recorde as virtudes do patrono da Igreja, pedindo sua intercessão paternal em cada conta.',
-  sections: [
-    {
-      title: 'Abertura',
-      description: 'Sinal da Cruz seguido de uma oração a São José e um Pai-Nosso.',
-      beads: [
-        { id: 'joseph-opening-cross', label: 'Sinal da Cruz', type: 'marker' },
-        { id: 'joseph-opening-prayer', label: 'Oração a São José', type: 'large' },
-        { id: 'joseph-opening-our-father', label: 'Pai-Nosso', type: 'large' },
-      ],
-    },
-    ...Array.from({ length: 5 }, (_, index): PrayerSection => {
-      const decadeNumber = index + 1;
-      return {
-        title: `Dezena ${decadeNumber}`,
-        description:
-          'No Pai-Nosso medite em São José e nas contas menores repita “São José, valei-nos!”.',
-        beads: [
-          {
-            id: `joseph-decade-${decadeNumber}-our-father`,
-            label: 'Pai-Nosso',
-            type: 'large',
-          },
-          ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
-            id: `joseph-decade-${decadeNumber}-hail-${beadIndex + 1}`,
-            label: `São José ${beadIndex + 1}`,
-            type: 'small',
-          })),
-          {
-            id: `joseph-decade-${decadeNumber}-glory`,
-            label: 'Glória ao Pai',
-            type: 'marker',
-          },
-        ],
-      };
-    }),
-    {
-      title: 'Conclusão',
-      description: 'Reze o Lembrai-vos de São José e agradeça pela proteção recebida.',
-      beads: [
-        { id: 'joseph-closing-remember', label: 'Lembrai-vos', type: 'marker' },
-        { id: 'joseph-closing-final-prayer', label: 'Agradecimento final', type: 'marker' },
-      ],
-    },
-  ],
-};
-
-const immaculateHeartSequence: PrayerSequence = {
-  id: 'immaculate-heart-chaplet',
-  name: 'Terço do Imaculado Coração de Maria',
-  description:
-    'Consagre-se ao Imaculado Coração meditando sobre sua ternura materna e pedidos de reparação.',
-  sections: [
-    {
-      title: 'Abertura',
-      description: 'Inicie com o Sinal da Cruz, ato de consagração e um Pai-Nosso.',
-      beads: [
-        { id: 'immaculate-opening-cross', label: 'Sinal da Cruz', type: 'marker' },
-        { id: 'immaculate-opening-consecration', label: 'Ato de Consagração', type: 'large' },
-        { id: 'immaculate-opening-our-father', label: 'Pai-Nosso', type: 'large' },
-      ],
-    },
-    ...Array.from({ length: 5 }, (_, index): PrayerSection => {
-      const decadeNumber = index + 1;
-      return {
-        title: `Dezena ${decadeNumber}`,
-        description:
-          'Ofereça cada dezena em reparação ao Imaculado Coração rezando “Coração de Maria, intercedei por nós”.',
-        beads: [
-          {
-            id: `immaculate-decade-${decadeNumber}-our-father`,
-            label: 'Pai-Nosso',
-            type: 'large',
-          },
-          ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
-            id: `immaculate-decade-${decadeNumber}-invocation-${beadIndex + 1}`,
-            label: `Intercedei ${beadIndex + 1}`,
-            type: 'small',
-          })),
-          {
-            id: `immaculate-decade-${decadeNumber}-glory`,
-            label: 'Glória ao Pai',
-            type: 'marker',
-          },
-        ],
-      };
-    }),
-    {
-      title: 'Conclusão',
-      description: 'Finalize com o Magnificat e a oração do Ângelus opcional.',
-      beads: [
-        { id: 'immaculate-closing-magnificat', label: 'Magnificat', type: 'marker' },
-        { id: 'immaculate-closing-angelus', label: 'Ângelus', type: 'marker' },
-      ],
-    },
-  ],
-};
-
-const byzantineSequence: PrayerSequence = {
-  id: 'byzantine-chaplet',
-  name: 'Terço Bizantino (Chotki)',
-  description:
-    'Percorra a corda de oração com a Oração de Jesus, marcando cada invocação compassada.',
-  sections: [
-    {
-      title: 'Início',
-      description: 'Sinal da Cruz oriental e invocações à Santíssima Trindade.',
-      beads: [
-        { id: 'byzantine-opening-cross', label: 'Sinal da Cruz', type: 'marker' },
-        { id: 'byzantine-opening-trisagion', label: 'Triságion', type: 'large' },
-      ],
-    },
-    ...Array.from({ length: 4 }, (_, segmentIndex): PrayerSection => {
-      const segmentNumber = segmentIndex + 1;
-      return {
-        title: `Série ${segmentNumber}`,
-        description:
-          'Repita a Oração de Jesus em cada nó, mantendo o ritmo de respiração e a atenção no Nome.',
-        beads: [
-          ...Array.from({ length: 25 }, (_, beadIndex): PrayerBead => ({
-            id: `byzantine-series-${segmentNumber}-jesus-prayer-${beadIndex + 1}`,
-            label: `Oração de Jesus ${beadIndex + 1}`,
-            type: 'small',
-          })),
-        ],
-      };
-    }),
-    {
-      title: 'Conclusão',
-      description: 'Agradeça em silêncio e encerre com o Pai-Nosso e o Hino à Mãe de Deus.',
-      beads: [
-        { id: 'byzantine-closing-our-father', label: 'Pai-Nosso', type: 'large' },
-        { id: 'byzantine-closing-theotokos', label: 'Hino à Mãe de Deus', type: 'marker' },
-      ],
-    },
-  ],
-};
-
-const missionarySequence: PrayerSequence = {
-  id: 'missionary-chaplet',
-  name: 'Terço Missionário',
-  description:
-    'Reze pelos cinco continentes oferecendo cada dezena por uma intenção missionária específica.',
-  sections: [
-    {
-      title: 'Abertura',
-      description: 'Sinal da Cruz, oração do Espírito Santo e um Pai-Nosso.',
-      beads: [
-        { id: 'missionary-opening-cross', label: 'Sinal da Cruz', type: 'marker' },
-        { id: 'missionary-opening-holy-spirit', label: 'Vinde Espírito Santo', type: 'large' },
-        { id: 'missionary-opening-our-father', label: 'Pai-Nosso', type: 'large' },
-      ],
-    },
-    ...[
-      { continent: 'África', color: 'verde' },
-      { continent: 'Américas', color: 'vermelho' },
-      { continent: 'Europa', color: 'branco' },
-      { continent: 'Oceania', color: 'azul' },
-      { continent: 'Ásia', color: 'amarelo' },
-    ].map(({ continent, color }, index): PrayerSection => ({
-      title: `Dezena ${index + 1} — ${continent}`,
-      description: `Ofereça pelas missões na ${continent}, lembrando o significado da cor ${color}.`,
-      beads: [
-        {
-          id: `missionary-decade-${index + 1}-our-father`,
-          label: 'Pai-Nosso',
-          type: 'large',
-        },
-        ...Array.from({ length: 10 }, (_, beadIndex): PrayerBead => ({
-          id: `missionary-decade-${index + 1}-hail-${beadIndex + 1}`,
-          label: `Ave-Maria ${beadIndex + 1}`,
-          type: 'small',
-        })),
-        {
-          id: `missionary-decade-${index + 1}-glory`,
-          label: 'Glória ao Pai',
-          type: 'marker',
-        },
-      ],
-    })),
-    {
-      title: 'Conclusão',
-      description: 'Reze a oração do Anjo Missionário e a bênção final.',
-      beads: [
-        { id: 'missionary-closing-prayer', label: 'Oração Missionária', type: 'marker' },
-        { id: 'missionary-closing-blessing', label: 'Bênção final', type: 'marker' },
-      ],
-    },
-  ],
-};
-
-const sequences: PrayerSequence[] = [
-  rosarySequence,
-  mercySequence,
-  saintJosephSequence,
-  immaculateHeartSequence,
-  byzantineSequence,
-  missionarySequence,
-];
 
 export default function RosariesScreen() {
   const palette = usePalette();
   const counter = useRosaryCounter();
-  const [activeModalSequence, setActiveModalSequence] = useState<PrayerSequence | null>(null);
-  const [trackerStates, setTrackerStates] = useState<Record<string, PrayerBeadTrackerState>>({});
-
-  const openSequenceModal = (sequence: PrayerSequence) => {
-    setActiveModalSequence(sequence);
-  };
-
-  const handleMysterySetPress = (set: MysterySet) => {
-    openSequenceModal(createMysterySetSequence(set));
-  };
+  const [sequence, setSequence] = useState<PrayerSequence | null>(null);
+  const [progress, setProgress] = useState<Record<string, RosaryProgress>>({});
 
   // The links to pray today's rosary open it straight away.
   const { open } = useLocalSearchParams<{ open?: string }>();
@@ -373,217 +34,67 @@ export default function RosariesScreen() {
     const set = open === 'today' ? getTodayMysterySet(ROSARY_MYSTERY_SETS) : undefined;
 
     if (set) {
-      setActiveModalSequence(createMysterySetSequence(set));
+      setSequence(createMysterySetSequence(set));
       navigation.setParams({ open: undefined } as never);
     }
   }, [open, navigation]);
 
-  const closeModal = () => {
-    setActiveModalSequence(null);
-  };
-
   return (
     <>
       <ParallaxScrollView>
-      <RosaryCounterCard counter={counter} />
+        <View style={styles.group}>
+          <ThemedText type="subtitle" accessibilityRole="header">
+            Santo Terço
+          </ThemedText>
+          <RosaryMysteryTracker
+            sets={ROSARY_MYSTERY_SETS}
+            onSelectSet={(set) => setSequence(createMysterySetSequence(set))}
+          />
+        </View>
 
-      <ThemedView style={styles.section}>
-        <ThemedText type="subtitle" style={styles.sectionTitle}>
-          Mistérios do Santo Terço por dia
-        </ThemedText>
-        <ThemedText style={styles.sectionDescription}>
-          O conjunto correspondente ao dia em São Paulo fica automaticamente em destaque. Toque no
-          mistério desejado para abrir o terço correspondente em modal.
-        </ThemedText>
+        <RosaryCounterCard counter={counter} />
 
-        <RosaryMysteryTracker
-          sets={ROSARY_MYSTERY_SETS}
-          onSelectSet={handleMysterySetPress}
-        />
-      </ThemedView>
-
-      <ThemedView style={styles.section}>
-        <ThemedText type="subtitle" style={styles.sectionTitle}>
-          Contadores interativos
-        </ThemedText>
-        <ThemedText style={styles.sectionDescription}>
-          Abra apenas o terço desejado para visualizar o contador completo e manter o foco na oração
-          atual.
-        </ThemedText>
-
-        {sequences.map((sequence) => (
-          <ThemedView
-            key={sequence.id}
-            style={[
-              styles.sequenceCard,
-              {
-                borderColor: `${palette.border}99`,
-                shadowColor: `${palette.tint}1A`,
-              },
-            ]}
-            lightColor={Colors.light.surface}
-            darkColor={Colors.dark.surface}
-          >
+        <RowGroup title="Rosário e outros terços">
+          {CHAPLETS.map((chaplet) => (
             <Pressable
-              onPress={() => openSequenceModal(sequence)}
+              key={chaplet.id}
               accessibilityRole="button"
-              accessibilityLabel={`Abrir o ${sequence.name} em modal`}
-              style={({ pressed }) => [
-                styles.sequenceHeader,
-                pressed && { opacity: 0.7 },
-              ]}
-            >
-              <View style={styles.sequenceHeaderText}>
-                <ThemedText
-                  type="subtitle"
-                  style={styles.sequenceTitle}
-                >
-                  {sequence.name}
-                </ThemedText>
-                <ThemedText
-                  style={styles.sequenceHint}
-                  tone="textMuted"
-                >
-                  Toque para abrir o contador em modal.
+              accessibilityLabel={`Abrir o ${chaplet.name}`}
+              onPress={() => setSequence(chaplet)}
+              style={styles.row}>
+              <View style={styles.rowText}>
+                <ThemedText style={styles.rowTitle}>{chaplet.name}</ThemedText>
+                <ThemedText tone="textMuted" style={styles.rowDescription}>
+                  {chaplet.description}
                 </ThemedText>
               </View>
-              <IconSymbol name="chevron.right.circle" size={28} color={palette.tint} />
+              <IconSymbol name="chevron.right" size={20} color={palette.textMuted} />
             </Pressable>
-            <ThemedText style={styles.sequenceDescription}>{sequence.description}</ThemedText>
-          </ThemedView>
-        ))}
-      </ThemedView>
+          ))}
+        </RowGroup>
       </ParallaxScrollView>
 
-      <Modal
-        animationType="slide"
-        transparent
-        visible={activeModalSequence !== null}
-        onRequestClose={closeModal}
-      >
-        <View style={styles.modalOverlay}>
-          <ThemedView
-            style={styles.modalContainer}
-            lightColor={Colors.light.surface}
-            darkColor={Colors.dark.surface}
-          >
-            <View style={styles.modalHeader}>
-              <Pressable
-                onPress={closeModal}
-                accessibilityRole="button"
-                accessibilityLabel="Fechar contador do terço"
-                style={({ pressed }) => [styles.modalCloseButton, pressed && { opacity: 0.7 }]}
-              >
-                <IconSymbol name="xmark.circle.fill" size={24} color={palette.tint} />
-              </Pressable>
-            </View>
-            <ScrollView contentContainerStyle={styles.modalContent}>
-              {activeModalSequence ? (
-                <PrayerBeadTracker
-                  key={activeModalSequence.id}
-                  sequence={activeModalSequence}
-                  initialState={trackerStates[activeModalSequence.id]}
-                  onStateChange={(state) => {
-                    setTrackerStates((current) => ({
-                      ...current,
-                      [activeModalSequence.id]: state,
-                    }));
-                  }}
-                  onRoundCompleted={() => {
-                    // The full Rosary covers the four sets of mysteries.
-                    const quantity =
-                      activeModalSequence.id === rosarySequence.id ? ROSARY_MYSTERY_SETS.length : 1;
-                    void counter.record(activeModalSequence.id, quantity);
-                  }}
-                  variant="flat"
-                />
-              ) : null}
-            </ScrollView>
-          </ThemedView>
-        </View>
-      </Modal>
+      {sequence ? (
+        <RosaryPrayer
+          sequence={sequence}
+          progress={progress[sequence.id] ?? NEW_ROSARY}
+          onChange={(next) => setProgress((current) => ({ ...current, [sequence.id]: next }))}
+          onRoundCompleted={() => {
+            // The full Rosary covers the four sets of mysteries.
+            const quantity = sequence.id === rosarySequence.id ? ROSARY_MYSTERY_SETS.length : 1;
+            void counter.record(sequence.id, quantity);
+          }}
+          onClose={() => setSequence(null)}
+        />
+      ) : null}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    gap: spacing.md,
-    marginBottom: spacing.xl,
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  titleSymbol: {
-    position: 'absolute',
-    right: -20,
-    top: -16,
-  },
-  title: {
-  },
-  lead: {
-    lineHeight: 22,
-  },
-  section: {
-    marginTop: spacing.xxl,
-    gap: spacing.md,
-  },
-  sectionTitle: {
-    fontSize: 22,
-  },
-  sectionDescription: {
-    lineHeight: 22,
-  },
-  sequenceCard: {
-    marginTop: spacing.sm,
-    borderWidth: 1,
-    borderRadius: 18,
-    padding: spacing.lg,
-    gap: spacing.md,
-    shadowOffset: { width: 0, height: 8 },
-    shadowRadius: 24,
-    shadowOpacity: 0.08,
-  },
-  sequenceHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.md,
-  },
-  sequenceHeaderText: {
-    flex: 1,
-    gap: spacing.sm,
-  },
-  sequenceTitle: {
-    fontSize: 20,
-  },
-  sequenceDescription: {
-    lineHeight: 22,
-  },
-  sequenceHint: {
-    fontSize: 13,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: '#00000066',
-    justifyContent: 'center',
-    padding: spacing.xl,
-  },
-  modalContainer: {
-    borderRadius: 24,
-    padding: spacing.xl,
-    gap: spacing.lg,
-    maxHeight: '90%',
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    gap: spacing.lg,
-  },
-  modalCloseButton: {
-    padding: spacing.xs,
-  },
-  modalContent: {
-    paddingBottom: spacing.xl,
-  },
+  group: { gap: spacing.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
+  rowText: { flex: 1, gap: 2 },
+  rowTitle: { fontWeight: '800', lineHeight: 22 },
+  rowDescription: { fontSize: 14, lineHeight: 20 },
 });

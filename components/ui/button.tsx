@@ -9,6 +9,8 @@ type ButtonProps = {
   /** For a screen reader, when the label alone does not say enough. */
   accessibilityLabel?: string;
   variant?: 'filled' | 'outline';
+  /** Large for the one action that is pressed over and over. */
+  size?: 'default' | 'large';
   /** The screen is in another area: opens it over the first screen there, to have a way back. */
   leavesArea?: boolean;
 } & ({ href: Href; onPress?: never } | { href?: never; onPress: () => void });
@@ -17,6 +19,7 @@ export function Button({
   label,
   accessibilityLabel,
   variant = 'filled',
+  size = 'default',
   leavesArea,
   href,
   onPress,
@@ -31,6 +34,7 @@ export function Button({
       onPress={onPress}
       style={StyleSheet.flatten([
         styles.button,
+        size === 'large' && styles.large,
         { borderColor: palette.tint, backgroundColor: isFilled ? palette.tint : 'transparent' },
       ])}>
       <ThemedText tone={isFilled ? 'onTint' : 'tint'} style={styles.label}>
@@ -57,5 +61,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  large: { minHeight: 56, borderRadius: 28 },
   label: { fontSize: 15, lineHeight: 20, fontWeight: '800' },
 });

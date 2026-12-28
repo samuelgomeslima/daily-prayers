@@ -1,11 +1,13 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { DayStrip } from '@/components/day-strip';
 import { DevotionNotice } from '@/components/devotion-notice';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { Button } from '@/components/ui/button';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { ReadingSheet } from '@/components/ui/reading-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { bilingualPrayers, type BilingualPrayer } from '@/constants/bilingual-prayers';
@@ -174,42 +176,13 @@ export default function PrayersScreen() {
           })}
         </View>
       )}
-      <Modal
-        animationType="slide"
+      <ReadingSheet
         visible={selectedPrayer !== null}
-        transparent
-        onRequestClose={() => setSelectedPrayer(null)}
-      >
-        <View style={styles.modalOverlay}>
-          <ThemedView
-            style={styles.modalContainer}
-            lightColor={Colors.light.surface}
-            darkColor={Colors.dark.surface}
-          >
-            <View style={styles.modalHeader}>
-              <ThemedText
-                type="subtitle"
-                style={styles.modalTitle}
-              >
-                {selectedPrayer?.title}
-              </ThemedText>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Fechar oração"
-                onPress={() => setSelectedPrayer(null)}
-                style={({ pressed }) => [
-                  styles.iconButton,
-                  pressed && { opacity: 0.7 },
-                ]}
-              >
-                <IconSymbol
-                  name="xmark.circle.fill"
-                  size={24}
-                  color={palette.tint}
-                />
-              </Pressable>
-            </View>
-            <View style={styles.languageToggleContainer}>
+        title={selectedPrayer?.title ?? ''}
+        closeLabel="Fechar oração"
+        onClose={() => setSelectedPrayer(null)}
+        header={
+          <View style={styles.languageToggleContainer}>
               {(['portuguese', 'latin'] as const).map((language) => (
                 <Pressable
                   key={language}
@@ -222,11 +195,8 @@ export default function PrayersScreen() {
                     styles.languageToggleButton,
                     {
                       backgroundColor:
-                        modalLanguage === language ? palette.tint : 'transparent',
-                      borderColor:
-                        modalLanguage === language
-                          ? palette.tint
-                          : `${palette.border}80`,
+                        modalLanguage === language ? palette.headerSelected : 'transparent',
+                      borderColor: palette.headerSelected,
                     },
                     pressed && styles.languageToggleButtonPressed,
                   ]}
@@ -236,7 +206,7 @@ export default function PrayersScreen() {
                       styles.languageToggleText,
                       {
                         color:
-                          modalLanguage === language ? palette.onTint : palette.text,
+                          modalLanguage === language ? palette.onHeaderSelected : palette.onHeader,
                       },
                     ]}
                   >
@@ -244,57 +214,31 @@ export default function PrayersScreen() {
                   </ThemedText>
                 </Pressable>
               ))}
-            </View>
-            <ScrollView style={styles.modalScroll} contentContainerStyle={styles.modalContent}>
-              <ThemedText style={styles.prayerText}>
-                {modalLanguage === 'portuguese'
-                  ? selectedPrayer?.portuguese
-                  : selectedPrayer?.latin}
-              </ThemedText>
-            </ScrollView>
-            {selectedPrayer && isReady ? (
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => void setPrayer(day, selectedPrayer.id, !isSelectedPrayed)}
-                style={({ pressed }) => [
-                  styles.markButton,
-                  { borderColor: palette.tint },
-                  !isSelectedPrayed && { backgroundColor: palette.tint },
-                  pressed && { opacity: 0.7 },
-                ]}
-              >
-                <ThemedText
-                  style={[
-                    styles.markButtonLabel,
-                    { color: isSelectedPrayed ? palette.tint : palette.onTint },
-                  ]}
-                >
-                  {isSelectedPrayed ? 'Desmarcar' : 'Marcar como rezada'}
-                  {day === today ? '' : ` em ${formatDay(day)}`}
-                </ThemedText>
-              </Pressable>
-            ) : null}
-          </ThemedView>
-        </View>
-      </Modal>
+          </View>
+        }
+        footer={
+          selectedPrayer && isReady ? (
+            <Button
+              size="large"
+              variant={isSelectedPrayed ? 'outline' : 'filled'}
+              label={`${isSelectedPrayed ? 'Desmarcar' : 'Marcar como rezada'}${
+                day === today ? '' : ` em ${formatDay(day)}`
+              }`}
+              onPress={() => void setPrayer(day, selectedPrayer.id, !isSelectedPrayed)}
+            />
+          ) : null
+        }>
+        <ScrollView contentContainerStyle={styles.modalContent}>
+          <ThemedText style={styles.prayerText}>
+            {modalLanguage === 'portuguese' ? selectedPrayer?.portuguese : selectedPrayer?.latin}
+          </ThemedText>
+        </ScrollView>
+      </ReadingSheet>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    gap: spacing.md,
-    marginBottom: spacing.xl,
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  titleSymbol: {
-    position: 'absolute',
-    right: -20,
-    top: -16,
-  },
-  title: {
-  },
   lead: {
     lineHeight: 22,
   },
@@ -323,16 +267,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
-  markButton: {
-    borderRadius: 12,
-    borderWidth: 1,
-    paddingVertical: spacing.md,
-    alignItems: 'center',
-    marginBottom: spacing.md,
-  },
-  markButtonLabel: {
-    fontWeight: '600',
-  },
   prayerPressablePressed: {
     transform: [{ scale: 0.99 }],
   },
@@ -350,15 +284,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   prayerText: {
-    fontSize: 19,
-    lineHeight: 28,
+    fontSize: 22,
+    lineHeight: 33,
     fontFamily: Fonts.prayer,
   },
   languageToggleContainer: {
     flexDirection: 'row',
     gap: spacing.md,
-    marginBottom: spacing.md,
-    paddingHorizontal: spacing.xs,
   },
   languageToggleButton: {
     flex: 1,
@@ -373,10 +305,6 @@ const styles = StyleSheet.create({
   },
   languageToggleText: {
     fontSize: 14,
-  },
-  iconButton: {
-    padding: spacing.sm,
-    borderRadius: 999,
   },
   searchContainer: {
     borderRadius: 16,
@@ -398,39 +326,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 22,
   },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
-    justifyContent: 'center',
-    padding: spacing.xxl,
-  },
-  modalContainer: {
-    borderRadius: 24,
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.xl,
-    paddingBottom: spacing.md,
-    maxHeight: '85%',
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowOffset: { width: 0, height: 12 },
-    shadowRadius: 32,
-    elevation: 12,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: spacing.md,
-    gap: spacing.md,
-  },
-  modalTitle: {
-    fontSize: 20,
-    flex: 1,
-  },
-  modalScroll: {
-    flexShrink: 1,
-  },
   modalContent: {
-    paddingBottom: spacing.lg,
+    padding: spacing.xl,
   },
 });
