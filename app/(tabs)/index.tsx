@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -43,12 +44,9 @@ export default function HomeScreen() {
 
         <FeatureCard title="Horários de Missas e Confissões">
           <View style={styles.actions}>
-            <ExternalLink href="https://www.missadiariabh.com/missadiaria">
-              <ThemedText type="link">Missas – missadiariabh.com</ThemedText>
-            </ExternalLink>
-            <ExternalLink href="https://www.missadiariabh.com/confissoes">
-              <ThemedText type="link">Confissões – missadiariabh.com</ThemedText>
-            </ExternalLink>
+            <Link href="/mass-times">
+              <ThemedText type="link">Ver horários por bairro em Belo Horizonte</ThemedText>
+            </Link>
           </View>
         </FeatureCard>
 

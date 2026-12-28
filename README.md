@@ -126,10 +126,12 @@ You can start developing by editing the files inside the **app** directory. This
 - Dados carregados de portais autorizados (ex.: [Canção Nova](https://santo.cancaonova.com/)) e armazenados por 24 horas. Após esse período, uma nova requisição é realizada e os créditos são mantidos visíveis no card do santo.
 - Implementamos fallback para quando não há conteúdo atualizado, exibindo mensagem amigável e link direto para a fonte.
 
-### Cadastro manual de horários de missa
+### Horários de missa e confissões
 
-- Como não existe API nacional, adotamos formulários de envio no aplicativo. As entradas ficam associadas à paróquia e são revisadas antes da publicação.
-- Também oferecemos deep links para os guias oficiais da Arquidiocese de Belo Horizonte, com horários publicados em [missadiariabh.com/missadiaria](https://www.missadiariabh.com/missadiaria) e as agendas de confissões em [missadiariabh.com/confissoes](https://www.missadiariabh.com/confissoes) para complementar a busca do usuário.
+- A tela **Missas e Confissões** lê `GET /api/mass-times`, que obtém os horários de [missadiariabh.com](https://www.missadiariabh.com/missadiaria), mantido por Bárbara Drummond e colaboradores. A cobertura é Belo Horizonte, com algumas igrejas de Nova Lima.
+- A função consulta o site no máximo duas vezes por dia por instância e guarda o resultado em memória. Se o site falhar, ela continua servindo a última cópia válida; sem cópia, responde 502 e a tela mostra o link do site.
+- O site não tem API. O leitor em `api/src/lib/mass-times.js` depende do formato das páginas e recusa o resultado quando encontra horários de menos, em vez de mostrar uma lista incompleta.
+- O crédito e a data de atualização da fonte aparecem no topo da tela.
 
 ## Get a fresh project
 
