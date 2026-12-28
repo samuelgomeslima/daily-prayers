@@ -10,7 +10,7 @@ function deny(status, code, message) {
 }
 
 const signInRequired = () =>
-  deny(401, 'unauthorized', 'Entre na sua conta para usar os assistentes de IA.');
+  deny(401, 'unauthorized', 'Entre na sua conta para usar os recursos de IA.');
 
 /**
  * Checks the session and counts one request against the daily limits, which live in the
