@@ -113,6 +113,12 @@ describe('parseWeekdays', () => {
   });
 });
 
+describe('booking deadlines', () => {
+  it('are not confession days', () => {
+    assert.deepEqual([...parseWeekdays('ligar até quinta-feira para agendar para sexta-feira')], [5]);
+  });
+});
+
 describe('createMassTimesLoader', () => {
   const respond = (body, ok = true) => ({ ok, status: ok ? 200 : 500, text: async () => body });
   const goodFetch = async (url) => respond(url.includes('confissoes') ? fullConfessionPage : fullMassPage);

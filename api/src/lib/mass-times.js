@@ -240,8 +240,11 @@ function removeRepeated(masses) {
 
 /** Weekdays mentioned in a schedule line, expanding ranges such as "terça a sexta-feira". */
 function parseWeekdays(line) {
-  const text = normalizeKey(line).replace(/ feiras?\b/g, '');
   const names = '(domingo|segunda|terca|quarta|quinta|sexta|sabado)s?';
+  const text = normalizeKey(line)
+    .replace(/ feiras?\b/g, '')
+    // "ligar até quinta-feira para agendar" is a booking deadline, not a confession day.
+    .replace(new RegExp(`\\b(?:ligar|agendar|marcar) ate (?:o |a )?${names}\\b`, 'g'), '');
   const days = new Set();
 
   for (const match of text.matchAll(new RegExp(`\\b${names}\\b`, 'g'))) {
