@@ -24,6 +24,12 @@ const OPTIONS: MoreOption[] = [
     href: '/account',
   },
   {
+    title: 'Missas e Confissões',
+    description: 'Veja os horários por bairro em Belo Horizonte.',
+    icon: 'building.columns.fill',
+    href: '/mass-times',
+  },
+  {
     title: 'IA Católica',
     description: 'Converse com a assistente e receba orientações pastorais.',
     icon: 'bubble.left.and.bubble.right.fill',
