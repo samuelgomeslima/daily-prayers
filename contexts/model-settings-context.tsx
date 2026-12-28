@@ -14,7 +14,7 @@ import {
   getInfoAsync,
   readAsStringAsync,
   writeAsStringAsync,
-} from 'expo-file-system';
+} from 'expo-file-system/legacy';
 
 const STORAGE_KEY = '@daily-prayers/model-settings';
 const STORAGE_FILE = 'model-settings.json';

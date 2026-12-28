@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { AuthForm } from '@/components/auth-form';
 import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -18,15 +19,17 @@ import { Colors, Fonts } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useThemeColor } from '@/hooks/use-theme-color';
-import { buildApiUrl } from '@/utils/api-endpoint';
+import { getSupabase } from '@/utils/supabase';
 
-type NoteApiPayload = {
+type NoteRow = {
   id: string;
-  title?: string;
-  content?: string;
-  created_at?: string;
-  updated_at?: string;
+  title: string;
+  content: string;
+  created_at: string;
+  updated_at: string;
 };
+
+const NOTE_COLUMNS = 'id, title, content, created_at, updated_at';
 
 type Note = {
   id: string;
@@ -36,13 +39,13 @@ type Note = {
   updatedAt: string;
 };
 
-function normalizeNote(payload: NoteApiPayload): Note {
+function toNote(row: NoteRow): Note {
   return {
-    id: payload.id,
-    title: typeof payload.title === 'string' ? payload.title : '',
-    content: typeof payload.content === 'string' ? payload.content : '',
-    createdAt: typeof payload.created_at === 'string' ? payload.created_at : new Date().toISOString(),
-    updatedAt: typeof payload.updated_at === 'string' ? payload.updated_at : new Date().toISOString(),
+    id: row.id,
+    title: row.title,
+    content: row.content,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
   };
 }
 
@@ -77,7 +80,8 @@ function sortNotes(notes: Note[]) {
 }
 
 export default function NotesScreen() {
-  const { user, token, isInitializing, signIn, signUp, signOut, apiBaseUrl } = useAuth();
+  const { user, isInitializing } = useAuth();
+  const userId = user?.id ?? null;
   const colorScheme = useColorScheme() ?? 'light';
 
   const [notes, setNotes] = useState<Note[]>([]);
@@ -89,11 +93,6 @@ export default function NotesScreen() {
   const [isFetching, setIsFetching] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [notesError, setNotesError] = useState<string | null>(null);
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
-  const [authEmail, setAuthEmail] = useState('');
-  const [authPassword, setAuthPassword] = useState('');
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [isAuthSubmitting, setIsAuthSubmitting] = useState(false);
 
   const palette = Colors[colorScheme];
   const surface = useThemeColor({}, 'surface');
@@ -105,8 +104,6 @@ export default function NotesScreen() {
   const mutedText = useThemeColor({ light: '#646C9F', dark: '#A0A8D6' }, 'icon');
   const overlayColor = useThemeColor({}, 'overlay');
 
-  const notesEndpoint = useMemo(() => buildApiUrl('/notes', apiBaseUrl), [apiBaseUrl]);
-
   const resetForm = useCallback(() => {
     setTitle('');
     setContent('');
@@ -114,128 +111,73 @@ export default function NotesScreen() {
   }, []);
 
   const fetchNotes = useCallback(async () => {
-    if (!token) {
-      setNotes([]);
-      return;
-    }
-
-    if (!notesEndpoint) {
-      setNotesError(
-        'Configure EXPO_PUBLIC_API_BASE_URL (ou reutilize EXPO_PUBLIC_CHAT_BASE_URL) para carregar as anotações do servidor.',
-      );
+    if (!userId) {
       return;
     }
 
     setNotesError(null);
     setIsFetching(true);
 
-    try {
-      const response = await fetch(notesEndpoint, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+    const { data, error } = await getSupabase()
+      .from('notes')
+      .select(NOTE_COLUMNS)
+      .order('updated_at', { ascending: false });
 
-      const data: { notes?: NoteApiPayload[]; message?: string } | null = await response
-        .json()
-        .catch(() => null);
-
-      if (!response.ok) {
-        throw new Error(data?.message ?? 'Não foi possível carregar as anotações.');
-      }
-
-      const normalized = Array.isArray(data?.notes)
-        ? sortNotes(data.notes.map((item) => normalizeNote(item)))
-        : [];
-
-      setNotes(normalized);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Erro inesperado ao buscar as anotações.';
-      setNotesError(message);
-    } finally {
-      setIsFetching(false);
-    }
-  }, [notesEndpoint, token]);
-
-  useEffect(() => {
-    if (token) {
-      fetchNotes();
+    if (error) {
+      console.warn('Falha ao carregar as anotações.', error);
+      setNotesError('Não foi possível carregar as anotações. Tente novamente.');
     } else {
-      setNotes([]);
+      setNotes(data.map(toNote));
     }
-  }, [fetchNotes, token]);
+
+    setIsFetching(false);
+  }, [userId]);
+
+  // Another account (or none) must never see the previous one's notes or draft.
+  useEffect(() => {
+    setNotes([]);
+    resetForm();
+    void fetchNotes();
+  }, [fetchNotes, resetForm]);
 
   const handleRefresh = useCallback(async () => {
-    if (!token) {
-      return;
-    }
-
     setIsRefreshing(true);
     await fetchNotes();
     setIsRefreshing(false);
-  }, [fetchNotes, token]);
+  }, [fetchNotes]);
 
   const handleSaveNote = useCallback(async () => {
-    const normalizedTitle = title.trim();
-    const normalizedContent = content.trim();
+    const values = { title: title.trim(), content: content.trim() };
 
-    if (!normalizedTitle && !normalizedContent) {
-      return;
-    }
-
-    if (!token) {
-      setNotesError('Faça login para salvar suas anotações.');
-      return;
-    }
-
-    if (!notesEndpoint) {
-      setNotesError(
-        'O endpoint de anotações não está configurado. Defina EXPO_PUBLIC_API_BASE_URL para continuar.',
-      );
+    if (!values.title && !values.content) {
       return;
     }
 
     setNotesError(null);
     setIsSaving(true);
 
-    try {
-      const isEditing = Boolean(editingNoteId);
-      const targetUrl = isEditing
-        ? `${notesEndpoint}/${encodeURIComponent(editingNoteId!)}`
-        : notesEndpoint;
+    const table = getSupabase().from('notes');
+    const { data, error } = await (editingNoteId
+      ? table.update(values).eq('id', editingNoteId)
+      : table.insert(values)
+    )
+      .select(NOTE_COLUMNS)
+      .single();
 
-      const response = await fetch(targetUrl, {
-        method: isEditing ? 'PUT' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ title: normalizedTitle, content: normalizedContent }),
-      });
+    if (error) {
+      console.warn('Falha ao salvar a anotação.', error);
+      setNotesError('Não foi possível salvar a anotação. Tente novamente.');
+    } else {
+      const savedNote = toNote(data);
 
-      const data: { note?: NoteApiPayload; message?: string } = await response.json();
-
-      if (!response.ok || !data.note) {
-        throw new Error(data?.message ?? 'Não foi possível salvar a anotação.');
-      }
-
-      const savedNote = normalizeNote(data.note);
-
-      setNotes((current) => {
-        const next = isEditing
-          ? current.map((note) => (note.id === savedNote.id ? savedNote : note))
-          : [savedNote, ...current];
-        return sortNotes(next);
-      });
-
+      setNotes((current) =>
+        sortNotes([savedNote, ...current.filter((note) => note.id !== savedNote.id)]),
+      );
       resetForm();
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Erro inesperado ao salvar a anotação.';
-      setNotesError(message);
-    } finally {
-      setIsSaving(false);
     }
-  }, [content, editingNoteId, notesEndpoint, resetForm, title, token]);
+
+    setIsSaving(false);
+  }, [content, editingNoteId, resetForm, title]);
 
   const handleSelectNote = useCallback((note: Note) => {
     setEditingNoteId(note.id);
@@ -245,52 +187,23 @@ export default function NotesScreen() {
 
   const handleDeleteNote = useCallback(
     async (id: string) => {
-      if (!token) {
-        setNotesError('Faça login para remover anotações.');
+      setNotesError(null);
+
+      const { error } = await getSupabase().from('notes').delete().eq('id', id);
+
+      if (error) {
+        console.warn('Falha ao remover a anotação.', error);
+        setNotesError('Não foi possível remover a anotação. Tente novamente.');
         return;
       }
 
-      if (!notesEndpoint) {
-        setNotesError('O endpoint de anotações não está configurado.');
-        return;
-      }
+      setNotes((current) => current.filter((note) => note.id !== id));
 
-      try {
-        setNotesError(null);
-        const response = await fetch(`${notesEndpoint}/${encodeURIComponent(id)}`, {
-          method: 'DELETE',
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (response.status === 204) {
-          setNotes((current) => current.filter((note) => note.id !== id));
-
-          if (editingNoteId === id) {
-            resetForm();
-          }
-
-          return;
-        }
-
-        const data: { message?: string } = await response.json().catch(() => ({ message: undefined }));
-
-        if (response.status === 404) {
-          setNotes((current) => current.filter((note) => note.id !== id));
-          if (editingNoteId === id) {
-            resetForm();
-          }
-          return;
-        }
-
-        throw new Error(data?.message ?? 'Não foi possível remover a anotação.');
-      } catch (error) {
-        const message = error instanceof Error ? error.message : 'Erro inesperado ao remover a anotação.';
-        setNotesError(message);
+      if (editingNoteId === id) {
+        resetForm();
       }
     },
-    [editingNoteId, notesEndpoint, resetForm, token],
+    [editingNoteId, resetForm],
   );
 
   const filteredNotes = useMemo(() => {
@@ -372,46 +285,6 @@ export default function NotesScreen() {
     [accentColor, borderColor, colorScheme, editingNoteId, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
   );
 
-  const handleToggleAuthMode = useCallback(() => {
-    setAuthMode((current) => (current === 'login' ? 'register' : 'login'));
-    setAuthError(null);
-  }, []);
-
-  const handleAuthSubmit = useCallback(async () => {
-    const normalizedEmail = authEmail.trim().toLowerCase();
-    const normalizedPassword = authPassword.trim();
-
-    if (!normalizedEmail || !normalizedPassword) {
-      setAuthError('Informe e-mail e senha para continuar.');
-      return;
-    }
-
-    setIsAuthSubmitting(true);
-    setAuthError(null);
-
-    try {
-      if (authMode === 'login') {
-        await signIn(normalizedEmail, normalizedPassword);
-      } else {
-        await signUp(normalizedEmail, normalizedPassword);
-      }
-
-      setAuthEmail('');
-      setAuthPassword('');
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Não foi possível concluir a operação.';
-      setAuthError(message);
-    } finally {
-      setIsAuthSubmitting(false);
-    }
-  }, [authEmail, authMode, authPassword, signIn, signUp]);
-
-  const handleSignOut = useCallback(async () => {
-    await signOut();
-    resetForm();
-    setNotes([]);
-  }, [resetForm, signOut]);
-
   if (isInitializing) {
     return (
       <View style={[styles.flex, styles.centered]}>
@@ -426,68 +299,13 @@ export default function NotesScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.flex}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
-        <ThemedView style={[styles.container, styles.centered]}>
+        <ThemedView style={[styles.container, styles.centered, styles.authContainer]}>
           <HolySpiritSymbol size={200} opacity={0.12} style={styles.symbolTop} pointerEvents="none" />
           <HolySpiritSymbol size={160} opacity={0.1} style={styles.symbolBottom} pointerEvents="none" />
-          <ThemedView
-            style={[styles.authCard, { borderColor: `${borderColor}80` }]}
-            lightColor={Colors.light.surface}
-            darkColor={Colors.dark.surface}>
-            <ThemedText type="title" style={styles.screenTitle}>
-              {authMode === 'login' ? 'Acesse suas anotações' : 'Crie sua conta gratuita'}
-            </ThemedText>
-            <ThemedText style={[styles.lead, { color: mutedText }]}>Somente usuários autenticados podem salvar anotações no servidor seguro.</ThemedText>
-            <TextInput
-              value={authEmail}
-              onChangeText={setAuthEmail}
-              placeholder="Seu e-mail"
-              placeholderTextColor={placeholderColor}
-              style={[
-                styles.input,
-                { backgroundColor: surface, borderColor, color: inputText },
-              ]}
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="email-address"
-              textContentType="emailAddress"
-            />
-            <TextInput
-              value={authPassword}
-              onChangeText={setAuthPassword}
-              placeholder="Senha"
-              placeholderTextColor={placeholderColor}
-              style={[
-                styles.input,
-                { backgroundColor: surface, borderColor, color: inputText },
-              ]}
-              secureTextEntry
-              textContentType="password"
-            />
-            {authError ? (
-              <ThemedText style={styles.errorMessage}>{authError}</ThemedText>
-            ) : null}
-            <Pressable
-              accessibilityRole="button"
-              onPress={handleAuthSubmit}
-              disabled={isAuthSubmitting}
-              style={({ pressed }) => [
-                styles.primaryButton,
-                { backgroundColor: accentColor },
-                pressed && !isAuthSubmitting && styles.primaryButtonPressed,
-                isAuthSubmitting && styles.primaryButtonDisabled,
-              ]}>
-              <ThemedText style={styles.primaryButtonLabel}>
-                {authMode === 'login' ? 'Entrar' : 'Cadastrar'}
-              </ThemedText>
-            </Pressable>
-            <Pressable accessibilityRole="button" onPress={handleToggleAuthMode}>
-              <ThemedText style={[styles.switchAuthMode, { color: accentColor }]}>
-                {authMode === 'login'
-                  ? 'Quero criar uma conta agora'
-                  : 'Já tenho conta, voltar ao login'}
-              </ThemedText>
-            </Pressable>
-          </ThemedView>
+          <AuthForm
+            title="Acesse suas anotações"
+            description="Entre na sua conta para salvar anotações e vê-las em qualquer aparelho."
+          />
         </ThemedView>
       </KeyboardAvoidingView>
     );
@@ -606,11 +424,6 @@ export default function NotesScreen() {
                   </Pressable>
                 </View>
               </ThemedView>
-              <Pressable accessibilityRole="button" onPress={handleSignOut}>
-                <ThemedText style={[styles.signOutLink, { color: accentColor }]}>
-                  Encerrar sessão
-                </ThemedText>
-              </Pressable>
             </View>
           }
           ListEmptyComponent={
@@ -819,36 +632,18 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     maxWidth: 280,
   },
-  authCard: {
-    width: '88%',
-    maxWidth: 420,
-    borderRadius: 24,
-    padding: 24,
-    gap: 16,
-    borderWidth: 1,
-    shadowOpacity: 0.2,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 12 },
+  authContainer: {
+    padding: 20,
   },
   errorMessage: {
     color: '#D6456A',
     textAlign: 'center',
     fontSize: 14,
   },
-  switchAuthMode: {
-    marginTop: 8,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
   errorBanner: {
     borderWidth: 1,
     borderRadius: 14,
     padding: 12,
     gap: 4,
-  },
-  signOutLink: {
-    fontSize: 14,
-    fontWeight: '600',
-    alignSelf: 'flex-end',
   },
 });

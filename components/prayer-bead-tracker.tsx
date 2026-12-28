@@ -39,6 +39,7 @@ type PrayerBeadTrackerProps = {
   sequence: PrayerSequence;
   initialState?: PrayerBeadTrackerState;
   onStateChange?: (state: PrayerBeadTrackerState) => void;
+  onRoundCompleted?: () => void;
   variant?: 'card' | 'flat';
 };
 
@@ -46,6 +47,7 @@ export function PrayerBeadTracker({
   sequence,
   initialState,
   onStateChange,
+  onRoundCompleted,
   variant = 'card',
 }: PrayerBeadTrackerProps) {
   const colorScheme = useColorScheme() ?? 'light';
@@ -179,6 +181,7 @@ export function PrayerBeadTracker({
   };
 
   const completeCurrentRound = () => {
+    onRoundCompleted?.();
     setMarkedBeads(new Set());
     setRoundsCompleted((current) => {
       const updated = current + 1;
@@ -217,7 +220,7 @@ export function PrayerBeadTracker({
         <ThemedText style={styles.description}>{sequence.description}</ThemedText>
         <View style={styles.roundSummary}>
           <View style={styles.roundCounter}>
-            <ThemedText style={styles.roundCounterLabel}>Terços rezados</ThemedText>
+            <ThemedText style={styles.roundCounterLabel}>Rezados nesta sessão</ThemedText>
             <ThemedText style={[styles.roundCounterValue, { color: accentColor }]}>
               {roundsCompleted}
             </ThemedText>
