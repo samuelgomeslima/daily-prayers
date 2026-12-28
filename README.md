@@ -33,22 +33,13 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    - `EXPO_PUBLIC_SITE_URL` (optional) – secondary fallback used in development builds.
 
    The runtime now resolves these endpoints in a strict order: **chat first, then API, then site**. If you define multiple values, the app always uses `EXPO_PUBLIC_CHAT_BASE_URL` when present. When that value is missing, it falls back to `EXPO_PUBLIC_API_BASE_URL`, and only uses `EXPO_PUBLIC_SITE_URL` if both other variables are absent.
-   - `EXPO_PUBLIC_CATECHIST_BASE_URL` (optional) – dedicated endpoint for the catechist agent; defaults to the chat base URL when omitted.
 
-   If you plan to run the Azure Functions locally, copy the API template and provide the required credentials.
+   If you plan to run the Azure Functions locally, copy the API template.
 
    ```bash
    cp api/local.settings.example.json api/local.settings.json
    ```
 
-   - `OPENAI_API_KEY` (**required**) – server-side key used by every OpenAI call.
-   - `OPENAI_CHAT_MODEL` (optional) – defaults to `gpt-6-luna`.
-   - `OPENAI_CATECHIST_AGENT_ID` (**required for the catechist assistant**) – ID of the workflow created in OpenAI.
-   - `OPENAI_CATECHIST_MODEL` (optional) – defaults to `gpt-6-luna`.
-   - `OPENAI_CATECHIST_MAX_TOKENS` (optional) – defaults to `8192`.
-   - `FILE_SEARCH_TOOL` (optional) – ID of a configured file search tool for the catechist agent.
-   - `OPENAI_TRANSCRIBE_MODEL` (optional) – defaults to `gpt-transcribe`.
-   - `OPENAI_ALLOWED_MODELS` (optional) – comma-separated models that the app may request; defaults to `gpt-6-luna,gpt-6.1-terra`. Any other request uses the default model. To switch models without a new app version, set this, `OPENAI_CHAT_MODEL` and `OPENAI_CATECHIST_MODEL` to the new model.
    - `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (optional) – only needed to check sessions against another Supabase project.
 
 ### Contas, terços e anotações (Supabase)
@@ -60,7 +51,7 @@ O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabas
 - A URL e a chave publicável já estão em [`utils/supabase.ts`](utils/supabase.ts); elas são públicas por natureza. Para usar outro projeto, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - O envio de e-mails padrão do Supabase só entrega para membros da organização. Por isso, em **Authentication → Sign In / Providers → Email**, a opção **Confirm email** precisa ficar desligada, ou é preciso configurar um servidor SMTP próprio.
 - Da tela de confissão, só as datas e a opção do lembrete vão para o banco. As marcações do exame de consciência ficam apenas no aparelho e não devem ser enviadas ao Supabase nem à IA.
-- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
+- O app não tem nenhuma IA no momento. O controle de acesso ficou pronto para uma próxima, em [`api/src/lib/ai-access.js`](api/src/lib/ai-access.js): `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.
@@ -82,16 +73,9 @@ You can start developing by editing the files inside the **app** directory. This
 
 ## Guia de implementação
 
-### Configuração do Assistente Catequista
-
-1. No portal do OpenAI, copie o **ID do agente** que você criou (Assistants → seu agente → "Agent ID").
-2. No Azure Static Web Apps (ou no ambiente onde as funções estão rodando), defina as variáveis **OPENAI_API_KEY** e **OPENAI_CATECHIST_AGENT_ID** com os valores correspondentes.
-3. Se quiser testar em dispositivos físicos, exponha o endpoint configurando **EXPO_PUBLIC_CATECHIST_BASE_URL** (ou reutilize **EXPO_PUBLIC_CHAT_BASE_URL**) apontando para a URL pública da Static Web App.
-4. Publique as alterações. Depois que as funções forem atualizadas, abra a aba do assistente e envie uma mensagem para validar se o agente está respondendo conforme o esperado.
-
 ### Layout, navegação e cores litúrgicas
 
-- O app tem cinco áreas, cada uma em um grupo de `app/(tabs)`: Hoje, Rezar, Sacramentos, Catequista e Meu espaço. Os grupos não aparecem no endereço, então `/prayers` ou `/life-plan` continuam valendo. A barra fica embaixo no celular e vira menu lateral a partir de 900 px ([`components/navigation/app-tab-bar.tsx`](components/navigation/app-tab-bar.tsx)).
+- O app tem quatro áreas, cada uma em um grupo de `app/(tabs)`: Hoje, Rezar, Sacramentos e Meu espaço. Os grupos não aparecem no endereço, então `/prayers` ou `/life-plan` continuam valendo. A barra fica embaixo no celular e vira menu lateral a partir de 900 px ([`components/navigation/app-tab-bar.tsx`](components/navigation/app-tab-bar.tsx)).
 - Um link para uma tela de outra área precisa de `withAnchor` (ou `leavesArea`, em `Button` e `LinkRow`), para que exista o caminho de volta.
 - A cor segue o dia litúrgico no Brasil, calculado em [`utils/liturgical-calendar.ts`](utils/liturgical-calendar.ts): tempos, solenidades e festas. As memórias mantêm a cor do tempo, e o calendário próprio de cada diocese não entra. As datas foram conferidas com o [GCatholic](https://gcatholic.org/calendar/2027/BR-pt).
 - As cores ficam em [`constants/theme.ts`](constants/theme.ts). Nas telas, use `usePalette()`; `Colors` só tem as cores que não mudam com o dia. Um teste confere o contraste de cada combinação.

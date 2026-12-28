@@ -12,12 +12,11 @@ import { usePalette } from '@/hooks/use-palette';
 
 type Area = { title: string; icon: Parameters<typeof IconSymbol>[0]['name']; href: string; screen: string };
 
-/** The five areas of the app, by the name of their route group. */
+/** The four areas of the app, by the name of their route group. */
 export const AREAS: Record<string, Area> = {
   '(today)': { title: 'Hoje', icon: 'sun.max.fill', href: '/', screen: 'index' },
   '(pray)': { title: 'Rezar', icon: 'hands.sparkles.fill', href: '/pray', screen: 'pray' },
   '(sacraments)': { title: 'Sacramentos', icon: 'building.columns.fill', href: '/sacraments', screen: 'sacraments' },
-  '(assistant)': { title: 'Catequista', icon: 'book.fill', href: '/catechist', screen: 'catechist' },
   '(me)': { title: 'Meu espaço', icon: 'person.crop.circle.fill', href: '/me', screen: 'me' },
 };
 

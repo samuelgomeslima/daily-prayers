@@ -15,7 +15,6 @@ import 'react-native-reanimated';
 
 import { AuthProvider } from '@/contexts/auth-context';
 import { DevotionProvider } from '@/contexts/devotion-context';
-import { ModelSettingsProvider } from '@/contexts/model-settings-context';
 import { LiturgicalProvider } from '@/contexts/liturgical-context';
 import { ThemeSettingsProvider, useThemeSettings } from '@/contexts/theme-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -92,15 +91,13 @@ function RootLayoutProviders() {
 
   return (
     <AccountProviders>
-      <ModelSettingsProvider>
-        <ThemeProvider value={navigationTheme}>
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-          </Stack>
-          <StatusBar style={statusBarStyle} backgroundColor={navigationTheme.colors.background} />
-        </ThemeProvider>
-      </ModelSettingsProvider>
+      <ThemeProvider value={navigationTheme}>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        </Stack>
+        <StatusBar style={statusBarStyle} backgroundColor={navigationTheme.colors.background} />
+      </ThemeProvider>
     </AccountProviders>
   );
 }
