@@ -24,6 +24,7 @@ const MAPPING = {
   'hands.sparkles.fill': 'self-improvement',
   'square.and.pencil': 'note-alt',
   'gearshape.fill': 'settings',
+  'person.crop.circle.fill': 'account-circle',
   'checkmark.circle.fill': 'check-circle',
   'info.circle.fill': 'info',
   'xmark.circle.fill': 'close',

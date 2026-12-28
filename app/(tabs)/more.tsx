@@ -18,6 +18,12 @@ type MoreOption = {
 
 const OPTIONS: MoreOption[] = [
   {
+    title: 'Minha conta',
+    description: 'Entre para salvar seus terços e suas anotações.',
+    icon: 'person.crop.circle.fill',
+    href: '/account',
+  },
+  {
     title: 'IA Católica',
     description: 'Converse com a assistente e receba orientações pastorais.',
     icon: 'bubble.left.and.bubble.right.fill',
