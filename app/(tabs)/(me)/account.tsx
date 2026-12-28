@@ -11,7 +11,7 @@ import {
 import { AuthForm } from '@/components/auth-form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
@@ -52,7 +52,7 @@ export default function AccountScreen() {
               Seus terços e suas anotações ficam salvos na sua conta e aparecem em qualquer aparelho.
             </ThemedText>
             {error ? (
-              <ThemedText accessibilityRole="alert" style={styles.error}>
+              <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
                 {error}
               </ThemedText>
             ) : null}
@@ -97,14 +97,12 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   title: {
-    fontFamily: Fonts.serif,
   },
   hint: {
     lineHeight: 20,
     opacity: 0.75,
   },
   error: {
-    color: '#D6456A',
     fontSize: 14,
   },
   button: {

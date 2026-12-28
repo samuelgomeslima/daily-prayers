@@ -5,7 +5,7 @@ import { DevotionNotice } from '@/components/devotion-notice';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import {
@@ -20,6 +20,7 @@ import {
 export default function MassScreen() {
   const { isReady, today, massDays, setMass } = useDevotion();
   const accentColor = useThemeColor({}, 'tint');
+  const onTintColor = useThemeColor({}, 'onTint');
   const borderColor = useThemeColor({}, 'border');
   // How many months before the current one is on screen.
   const [monthsBack, setMonthsBack] = useState(0);
@@ -68,7 +69,7 @@ export default function MassScreen() {
             !wentToday && { backgroundColor: accentColor },
             pressed && styles.dimmed,
           ]}>
-          <ThemedText style={[styles.buttonLabel, { color: wentToday ? accentColor : '#ffffff' }]}>
+          <ThemedText style={[styles.buttonLabel, { color: wentToday ? accentColor : onTintColor }]}>
             {wentToday ? 'Desmarcar a missa de hoje' : 'Fui à missa hoje'}
           </ThemedText>
         </Pressable>
@@ -143,7 +144,7 @@ export default function MassScreen() {
                       style={[
                         styles.dayText,
                         weekday === 0 && styles.sunday,
-                        went && styles.wentText,
+                        went && [styles.wentText, { color: onTintColor }],
                       ]}>
                       {fromDayKey(day).getDate()}
                     </ThemedText>
@@ -203,7 +204,6 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 42,
     fontWeight: '700',
-    fontFamily: Fonts.rounded,
   },
   statLabel: {
     fontSize: 13,
@@ -236,7 +236,6 @@ const styles = StyleSheet.create({
   monthTitle: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: Fonts.serif,
   },
   week: {
     flexDirection: 'row',
@@ -270,7 +269,6 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   wentText: {
-    color: '#ffffff',
     fontWeight: '700',
   },
   hint: {

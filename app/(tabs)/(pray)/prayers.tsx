@@ -5,7 +5,6 @@ import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react
 import { DayStrip } from '@/components/day-strip';
 import { DevotionNotice } from '@/components/devotion-notice';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -13,7 +12,7 @@ import { bilingualPrayers, type BilingualPrayer } from '@/constants/bilingual-pr
 import { spacing } from '@/constants/spacing';
 import { Colors, Fonts } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { usePalette } from '@/hooks/use-palette';
 import { formatDay } from '@/utils/life-plan';
 
 const normalizeText = (value: string) =>
@@ -23,8 +22,7 @@ const normalizeText = (value: string) =>
     .replace(/[\u0300-\u036f]/g, '');
 
 export default function PrayersScreen() {
-  const colorScheme = useColorScheme();
-  const palette = Colors[colorScheme ?? 'light'];
+  const palette = usePalette();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPrayer, setSelectedPrayer] = useState<BilingualPrayer | null>(null);
   const [modalLanguage, setModalLanguage] = useState<'portuguese' | 'latin'>('portuguese');
@@ -55,15 +53,9 @@ export default function PrayersScreen() {
 
   return (
     <ParallaxScrollView>
-      <ThemedView style={styles.titleContainer}>
-        <HolySpiritSymbol size={96} opacity={0.18} style={styles.titleSymbol} />
-        <ThemedText type="title" style={[styles.title, { fontFamily: Fonts.rounded }]}>
-          Orações
-        </ThemedText>
-        <ThemedText style={styles.lead}>
-          Reze nas duas línguas tradicionais da Igreja e encontre rapidamente a oração que precisa.
-        </ThemedText>
-      </ThemedView>
+      <ThemedText tone="textMuted" style={styles.lead}>
+        Reze em português ou em latim e marque o que rezou.
+      </ThemedText>
 
       {isReady ? (
         <>
@@ -73,7 +65,7 @@ export default function PrayersScreen() {
             lightColor={Colors.light.surface}
             darkColor={Colors.dark.surface}
           >
-            <ThemedText type="subtitle" style={{ fontFamily: Fonts.serif }}>
+            <ThemedText type="subtitle">
               Minhas orações
             </ThemedText>
             <DayStrip
@@ -103,10 +95,8 @@ export default function PrayersScreen() {
           value={searchQuery}
           onChangeText={setSearchQuery}
           placeholder="Busque por título ou trecho"
-          placeholderTextColor={
-            colorScheme === 'dark' ? '#7C88C7' : '#7B82B6'
-          }
-          selectionColor={colorScheme === 'dark' ? Colors.dark.tint : Colors.light.tint}
+          placeholderTextColor={palette.textMuted}
+          selectionColor={palette.tint}
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
@@ -173,7 +163,7 @@ export default function PrayersScreen() {
                 >
                   <ThemedText
                     type="subtitle"
-                    style={[styles.prayerTitle, { fontFamily: Fonts.serif }]}
+                    style={styles.prayerTitle}
                   >
                     {prayer.title}
                   </ThemedText>
@@ -199,7 +189,7 @@ export default function PrayersScreen() {
             <View style={styles.modalHeader}>
               <ThemedText
                 type="subtitle"
-                style={[styles.modalTitle, { fontFamily: Fonts.serif }]}
+                style={styles.modalTitle}
               >
                 {selectedPrayer?.title}
               </ThemedText>
@@ -246,7 +236,7 @@ export default function PrayersScreen() {
                       styles.languageToggleText,
                       {
                         color:
-                          modalLanguage === language ? palette.surface : palette.text,
+                          modalLanguage === language ? palette.onTint : palette.text,
                       },
                     ]}
                   >
@@ -276,7 +266,7 @@ export default function PrayersScreen() {
                 <ThemedText
                   style={[
                     styles.markButtonLabel,
-                    { color: isSelectedPrayed ? palette.tint : '#ffffff' },
+                    { color: isSelectedPrayed ? palette.tint : palette.onTint },
                   ]}
                 >
                   {isSelectedPrayed ? 'Desmarcar' : 'Marcar como rezada'}
@@ -304,7 +294,6 @@ const styles = StyleSheet.create({
     top: -16,
   },
   title: {
-    fontFamily: Fonts.rounded,
   },
   lead: {
     lineHeight: 22,
@@ -361,9 +350,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   prayerText: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontFamily: Fonts.serif,
+    fontSize: 19,
+    lineHeight: 28,
+    fontFamily: Fonts.prayer,
   },
   languageToggleContainer: {
     flexDirection: 'row',
@@ -383,7 +372,6 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   languageToggleText: {
-    fontFamily: Fonts.rounded,
     fontSize: 14,
   },
   iconButton: {

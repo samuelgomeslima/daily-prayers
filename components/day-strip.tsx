@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { usePalette } from '@/hooks/use-palette';
 import { addDays, formatDay, fromDayKey, WEEKDAY_LETTERS } from '@/utils/life-plan';
 
 type DayStripProps = {
@@ -10,11 +10,28 @@ type DayStripProps = {
   onSelect: (day: string) => void;
   /** Days that get a dot. */
   isMarked: (day: string) => boolean;
+  /** Over the coloured band of the main screens. */
+  onHeader?: boolean;
 };
 
 /** The last seven days, to see the recent rhythm and to mark something forgotten. */
-export function DayStrip({ today, selected, onSelect, isMarked }: DayStripProps) {
-  const accentColor = useThemeColor({}, 'tint');
+export function DayStrip({ today, selected, onSelect, isMarked, onHeader }: DayStripProps) {
+  const palette = usePalette();
+  const colors = onHeader
+    ? {
+        letter: palette.onHeaderMuted,
+        number: palette.onHeader,
+        dot: palette.onHeader,
+        selected: palette.headerSelected,
+        onSelected: palette.onHeaderSelected,
+      }
+    : {
+        letter: palette.textMuted,
+        number: palette.text,
+        dot: palette.tint,
+        selected: palette.tint,
+        onSelected: palette.onTint,
+      };
   const days = Array.from({ length: 7 }, (_, index) => addDays(today, index - 6));
 
   return (
@@ -34,18 +51,18 @@ export function DayStrip({ today, selected, onSelect, isMarked }: DayStripProps)
             onPress={() => onSelect(day)}
             style={StyleSheet.flatten([
               styles.day,
-              isSelected && { backgroundColor: accentColor },
+              isSelected && { backgroundColor: colors.selected },
             ])}>
-            <ThemedText style={[styles.letter, isSelected && styles.selectedText]}>
+            <ThemedText style={[styles.letter, { color: isSelected ? colors.onSelected : colors.letter }]}>
               {WEEKDAY_LETTERS[date.getDay()]}
             </ThemedText>
-            <ThemedText style={[styles.number, isSelected && styles.selectedText]}>
+            <ThemedText style={[styles.number, { color: isSelected ? colors.onSelected : colors.number }]}>
               {date.getDate()}
             </ThemedText>
             <View
               style={[
                 styles.dot,
-                marked && { backgroundColor: isSelected ? '#ffffff' : accentColor },
+                marked && { backgroundColor: isSelected ? colors.onSelected : colors.dot },
               ]}
             />
           </Pressable>
@@ -69,16 +86,11 @@ const styles = StyleSheet.create({
   letter: {
     fontSize: 12,
     lineHeight: 16,
-    opacity: 0.75,
   },
   number: {
     fontSize: 17,
     lineHeight: 24,
-    fontWeight: '600',
-  },
-  selectedText: {
-    color: '#ffffff',
-    opacity: 1,
+    fontWeight: '800',
   },
   dot: {
     width: 6,

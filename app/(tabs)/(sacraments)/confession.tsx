@@ -48,7 +48,7 @@ export default function ConfessionScreen() {
             aria-selected={tab === id}
             onPress={() => setTab(id)}
             style={[styles.tab, tab === id && { backgroundColor: accentColor }]}>
-            <ThemedText style={[styles.tabLabel, tab === id && styles.tabLabelActive]}>{label}</ThemedText>
+            <ThemedText tone={tab === id ? 'onTint' : 'text'} style={styles.tabLabel}>{label}</ThemedText>
           </Pressable>
         ))}
       </View>
@@ -87,6 +87,5 @@ const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', borderRadius: 14, padding: 4 },
   tab: { flex: 1, borderRadius: 11, paddingVertical: 10, alignItems: 'center' },
   tabLabel: { fontWeight: '600', fontSize: 15 },
-  tabLabelActive: { color: '#ffffff' },
-  prayer: { lineHeight: 26, fontFamily: Fonts.serif },
+  prayer: { lineHeight: 26, fontFamily: Fonts.prayer },
 });

@@ -8,13 +8,10 @@ type HolySpiritSymbolProps = ViewProps & {
 };
 
 export function HolySpiritSymbol({ size = 160, opacity = 1, style, ...rest }: HolySpiritSymbolProps) {
-  const auraColor = useThemeColor(
-    { light: 'rgba(5, 142, 217, 0.12)', dark: 'rgba(76, 184, 248, 0.16)' },
-    'overlay'
-  );
+  const auraColor = useThemeColor({}, 'overlay');
   const doveColor = useThemeColor({ light: '#ffffff', dark: '#E3F4FF' }, 'surface');
-  const accentColor = useThemeColor({ light: '#058ED9', dark: '#4CB8F8' }, 'tint');
-  const rayColor = useThemeColor({ light: '#6FC4F1', dark: '#2C9BD7' }, 'icon');
+  const accentColor = useThemeColor({}, 'tint');
+  const rayColor = useThemeColor({}, 'icon');
 
   const width = size;
   const height = size * 1.1;

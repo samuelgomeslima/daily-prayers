@@ -12,10 +12,10 @@ import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
 import { useModelSettings } from '@/contexts/model-settings-context';
 import { ThemePreference, useThemeSettings } from '@/contexts/theme-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { resolveChatEndpoint } from '@/utils/chat-endpoint';
 
@@ -85,9 +85,9 @@ export default function SettingsScreen() {
   const { preference: themePreference, setPreference: setThemePreference, isLoading: isThemeLoading } =
     useThemeSettings();
   const colorScheme = useColorScheme() ?? 'light';
-  const palette = Colors[colorScheme];
+  const palette = usePalette();
   const isDark = colorScheme === 'dark';
-  const mutedText = useThemeColor({ light: '#6D73A8', dark: '#A3AAD9' }, 'icon');
+  const mutedText = useThemeColor({}, 'textMuted');
 
   const [availability, setAvailability] = useState<AiAvailabilityState>({ status: 'checking' });
   const isMountedRef = useRef(true);
@@ -347,7 +347,7 @@ export default function SettingsScreen() {
           </View>
 
           {isLoading ? (
-            <View style={styles.loadingBanner}>
+            <View style={[styles.loadingBanner, { backgroundColor: palette.surfaceMuted }]}>
               <ActivityIndicator color={palette.tint} size="small" />
               <ThemedText style={styles.loadingText}>
                 Carregando preferências salvas...

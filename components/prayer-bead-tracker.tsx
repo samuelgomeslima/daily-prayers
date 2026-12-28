@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Colors, Fonts } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Colors } from '@/constants/theme';
+import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 import { ThemedText } from './themed-text';
@@ -50,8 +50,7 @@ export function PrayerBeadTracker({
   onRoundCompleted,
   variant = 'card',
 }: PrayerBeadTrackerProps) {
-  const colorScheme = useColorScheme() ?? 'light';
-  const palette = Colors[colorScheme];
+  const palette = usePalette();
   const accentColor = useThemeColor({}, 'tint');
   const iconColor = useThemeColor({}, 'icon');
   const textColor = useThemeColor({}, 'text');
@@ -59,7 +58,7 @@ export function PrayerBeadTracker({
   const markerIdleColor = useThemeColor({}, 'surfaceMuted');
   const borderColor = useThemeColor({}, 'border');
   const overlayColor = useThemeColor({}, 'overlay');
-  const mutedText = useThemeColor({ light: '#6E76A4', dark: '#9EA6D9' }, 'icon');
+  const mutedText = useThemeColor({}, 'textMuted');
 
   const totalBeads = useMemo(
     () => sequence.sections.reduce((total, section) => total + section.beads.length, 0),
@@ -214,7 +213,7 @@ export function PrayerBeadTracker({
       darkColor={variant === 'flat' ? 'transparent' : Colors.dark.surface}
     >
       <View style={styles.header}>
-        <ThemedText type="subtitle" style={[styles.title, { fontFamily: Fonts.serif }] }>
+        <ThemedText type="subtitle" style={styles.title}>
           {sequence.name}
         </ThemedText>
         <ThemedText style={styles.description}>{sequence.description}</ThemedText>
@@ -353,7 +352,7 @@ export function PrayerBeadTracker({
               ]}
               accessibilityRole="button"
             >
-              <ThemedText style={styles.completeRoundLabel}>
+              <ThemedText tone="onTint" style={styles.completeRoundLabel}>
                 Registrar terço concluído
               </ThemedText>
             </Pressable>
@@ -364,7 +363,7 @@ export function PrayerBeadTracker({
       <View style={styles.sections}>
         {sequence.sections.map((section) => (
           <View key={section.title} style={styles.section}>
-            <ThemedText style={[styles.sectionTitle, { fontFamily: Fonts.rounded }]}>
+            <ThemedText style={styles.sectionTitle}>
               {section.title}
             </ThemedText>
             {section.description ? (
@@ -467,6 +466,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   roundCounter: {
+    flex: 1,
     flexDirection: 'column',
     gap: 4,
   },
@@ -477,7 +477,8 @@ const styles = StyleSheet.create({
   },
   roundCounterValue: {
     fontSize: 24,
-    fontFamily: Fonts.rounded,
+    lineHeight: 30,
+    fontWeight: '800',
   },
   roundTargetControl: {
     flexDirection: 'row',
@@ -507,7 +508,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   targetBadgeLabel: {
-    fontFamily: Fonts.mono,
     fontSize: 16,
   },
   roundHelperText: {
@@ -525,7 +525,6 @@ const styles = StyleSheet.create({
   progressText: {
     minWidth: 90,
     textAlign: 'center',
-    fontFamily: Fonts.mono,
   },
   resetButton: {
     paddingHorizontal: 12,
@@ -555,7 +554,6 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   flowButtonLabel: {
-    fontFamily: Fonts.mono,
   },
   flowButtonLabelPrimary: {
     fontWeight: '600',
@@ -572,7 +570,6 @@ const styles = StyleSheet.create({
   },
   completeRoundLabel: {
     fontWeight: '600',
-    color: '#ffffff',
   },
   sections: {
     gap: 20,

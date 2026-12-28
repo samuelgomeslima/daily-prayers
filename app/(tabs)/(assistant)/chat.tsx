@@ -5,21 +5,19 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  SafeAreaView,
   StyleSheet,
   TextInput,
   View,
 } from 'react-native';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
-import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
+import { AssistantSwitch } from '@/components/navigation/assistant-switch';
 import { SignInPrompt } from '@/components/sign-in-prompt';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { useModelSettings } from '@/contexts/model-settings-context';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { usePalette } from '@/hooks/use-palette';
 import { resolveChatEndpoint } from '@/utils/chat-endpoint';
 
 type ChatMessage = {
@@ -38,14 +36,13 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 ];
 
 export default function ChatScreen() {
-  const colorScheme = useColorScheme() ?? 'light';
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [isSending, setIsSending] = useState(false);
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const typingMessageIdRef = useRef<string | null>(null);
 
-  const palette = Colors[colorScheme];
+  const palette = usePalette();
   const { chatModel } = useModelSettings();
   const { token, signOut } = useAuth();
   const chatEndpoint = useMemo(
@@ -184,7 +181,7 @@ export default function ChatScreen() {
     ({ item }: { item: ChatMessage }) => {
       const isUser = item.role === 'user';
       const backgroundColor = isUser ? palette.tint : palette.surface;
-      const textColor = isUser ? '#fff' : palette.text;
+      const textColor = isUser ? palette.onTint : palette.text;
       const bubbleBorder = isUser ? `${palette.tint}70` : `${palette.border}99`;
 
       const isTypingPlaceholder = item.id.endsWith('-assistant-typing');
@@ -197,7 +194,7 @@ export default function ChatScreen() {
             </ThemedText>
             {isTypingPlaceholder ? (
               <View style={styles.typingRow}>
-                <ActivityIndicator size="small" color={isUser ? '#fff' : palette.tint} />
+                <ActivityIndicator size="small" color={isUser ? palette.onTint : palette.tint} />
                 <ThemedText style={[styles.messageContent, { color: textColor }]}>
                   {item.content}
                 </ThemedText>
@@ -211,20 +208,19 @@ export default function ChatScreen() {
         </View>
       );
     },
-    [colorScheme, palette]
+    [palette]
   );
 
   const screenBackground = palette.background;
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: screenBackground }}>
+    <View style={{ flex: 1, backgroundColor: screenBackground }}>
+      <AssistantSwitch current="chat" />
       <KeyboardAvoidingView
         style={{ flex: 1, backgroundColor: screenBackground }}
         behavior={Platform.select({ ios: 'padding', android: undefined })}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
         <ThemedView style={[styles.container, { backgroundColor: screenBackground }]}>
-          <HolySpiritSymbol size={220} opacity={0.12} style={styles.symbolTop} pointerEvents="none" />
-          <HolySpiritSymbol size={180} opacity={0.1} style={styles.symbolBottom} pointerEvents="none" />
           <FlatList
             ref={listRef}
             data={messages}
@@ -249,7 +245,7 @@ export default function ChatScreen() {
                   value={input}
                   onChangeText={setInput}
                   placeholder="Escreva sua pergunta ou pedido de oração..."
-                  placeholderTextColor={colorScheme === 'dark' ? '#8C96D1' : '#7D84B8'}
+                  placeholderTextColor={palette.textMuted}
                   style={[
                     styles.textInput,
                     {
@@ -273,7 +269,7 @@ export default function ChatScreen() {
                       opacity: pressed ? 0.9 : 1,
                     },
                   ]}>
-                  <MaterialIcons name="arrow-forward" size={24} color="#fff" />
+                  <MaterialIcons name="arrow-forward" size={24} color={palette.onTint} />
                 </Pressable>
               </>
             ) : (
@@ -282,7 +278,7 @@ export default function ChatScreen() {
           </View>
         </ThemedView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 }
 

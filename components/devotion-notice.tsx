@@ -3,7 +3,6 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
@@ -11,6 +10,7 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 export function DevotionNotice() {
   const { isReady, isSignedIn, problem, refresh } = useDevotion();
   const accentColor = useThemeColor({}, 'tint');
+  const surfaceColor = useThemeColor({}, 'surface');
   const borderColor = useThemeColor({}, 'border');
 
   if (!isReady || (isSignedIn && !problem)) {
@@ -20,8 +20,8 @@ export function DevotionNotice() {
   return (
     <ThemedView
       style={[styles.box, { borderColor }]}
-      lightColor={Colors.light.surfaceMuted}
-      darkColor={Colors.dark.surfaceMuted}>
+      lightColor={surfaceColor}
+      darkColor={surfaceColor}>
       <ThemedText accessibilityRole={problem ? 'alert' : undefined} style={styles.text}>
         {problem === 'storage'
           ? 'Não foi possível guardar a última marcação neste aparelho. Ela pode se perder.'
@@ -30,7 +30,7 @@ export function DevotionNotice() {
             : 'Suas marcações estão só neste aparelho. Entre na sua conta para não perdê-las.'}
       </ThemedText>
       {!isSignedIn ? (
-        <Link href="/account">
+        <Link withAnchor href="/account">
           <ThemedText style={[styles.link, { color: accentColor }]}>Entrar ou criar conta</ThemedText>
         </Link>
       ) : problem === 'offline' ? (

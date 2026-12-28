@@ -1,10 +1,10 @@
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useSegments } from 'expo-router';
 import { useCallback } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useConfessions } from '@/hooks/use-confessions';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { describeReminder, getReminder, toDateKey } from '@/utils/confession-dates';
@@ -12,6 +12,7 @@ import { describeReminder, getReminder, toDateKey } from '@/utils/confession-dat
 /** Appears only when the monthly confession is near or late. */
 export function ConfessionReminderCard() {
   const { dates, reminderEnabled, reload } = useConfessions();
+  const isInSacraments = (useSegments() as string[]).includes('(sacraments)');
   const accentColor = useThemeColor({}, 'tint');
 
   useFocusEffect(
@@ -35,11 +36,11 @@ export function ConfessionReminderCard() {
         Hora de se confessar
       </ThemedText>
       <ThemedText>{describeReminder(reminder)}</ThemedText>
-      <Link href="/confession" asChild>
+      <Link href="/confession" withAnchor={!isInSacraments} asChild>
         <Pressable
           accessibilityRole="button"
           style={StyleSheet.flatten([styles.button, { backgroundColor: accentColor }])}>
-          <ThemedText style={styles.buttonLabel}>Preparar minha confissão</ThemedText>
+          <ThemedText tone="onTint" style={styles.buttonLabel}>Preparar minha confissão</ThemedText>
         </Pressable>
       </Link>
     </ThemedView>
@@ -48,7 +49,7 @@ export function ConfessionReminderCard() {
 
 const styles = StyleSheet.create({
   card: { borderRadius: 14, borderWidth: 1, padding: 16, gap: 12 },
-  title: { fontFamily: Fonts.serif },
+  title: {},
   button: { borderRadius: 12, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' },
-  buttonLabel: { color: '#ffffff', fontWeight: '600' },
+  buttonLabel: { fontWeight: '600' },
 });

@@ -15,9 +15,10 @@ import { AuthForm } from '@/components/auth-form';
 import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { getSupabase } from '@/utils/supabase';
 
@@ -94,14 +95,14 @@ export default function NotesScreen() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [notesError, setNotesError] = useState<string | null>(null);
 
-  const palette = Colors[colorScheme];
+  const palette = usePalette();
   const surface = useThemeColor({}, 'surface');
   const surfaceMuted = useThemeColor({}, 'surfaceMuted');
   const borderColor = useThemeColor({}, 'border');
   const inputText = useThemeColor({}, 'text');
-  const placeholderColor = useThemeColor({ light: '#8087BD', dark: '#9DA6E5' }, 'icon');
+  const placeholderColor = useThemeColor({}, 'textMuted');
   const accentColor = useThemeColor({}, 'tint');
-  const mutedText = useThemeColor({ light: '#646C9F', dark: '#A0A8D6' }, 'icon');
+  const mutedText = useThemeColor({}, 'textMuted');
   const overlayColor = useThemeColor({}, 'overlay');
 
   const resetForm = useCallback(() => {
@@ -270,7 +271,7 @@ export default function NotesScreen() {
               <ThemedText
                 style={[
                   styles.deleteButtonLabel,
-                  { color: colorScheme === 'dark' ? '#FFB4C2' : '#C81F4A' },
+                  { color: palette.danger },
                 ]}>
                 Excluir
               </ThemedText>
@@ -342,7 +343,7 @@ export default function NotesScreen() {
                 <ThemedView style={[styles.errorBanner, { borderColor: `${palette.tint}40` }]}
                   lightColor={Colors.light.surface}
                   darkColor={Colors.dark.surface}>
-                  <ThemedText style={[styles.errorMessage, { textAlign: 'left' }]}>{notesError}</ThemedText>
+                  <ThemedText tone="danger" style={[styles.errorMessage, { textAlign: 'left' }]}>{notesError}</ThemedText>
                 </ThemedView>
               ) : null}
               <TextInput
@@ -418,7 +419,7 @@ export default function NotesScreen() {
                       pressed && !isSaveDisabled && styles.primaryButtonPressed,
                       isSaveDisabled && styles.primaryButtonDisabled,
                     ]}>
-                    <ThemedText style={styles.primaryButtonLabel}>
+                    <ThemedText tone="onTint" style={styles.primaryButtonLabel}>
                       {isSaving ? 'Salvando...' : editingNoteId ? 'Atualizar anotação' : 'Salvar anotação'}
                     </ThemedText>
                   </Pressable>
@@ -429,8 +430,8 @@ export default function NotesScreen() {
           ListEmptyComponent={
             <ThemedView
               style={styles.emptyState}
-              lightColor={Colors.light.surfaceMuted}
-              darkColor={Colors.dark.surfaceMuted}>
+              lightColor={palette.surfaceMuted}
+              darkColor={palette.surfaceMuted}>
               {isFetching ? (
                 <ActivityIndicator size="small" color={accentColor} />
               ) : (
@@ -486,7 +487,6 @@ const styles = StyleSheet.create({
     transform: [{ scaleX: -1 }],
   },
   screenTitle: {
-    fontFamily: Fonts.serif,
   },
   lead: {
     lineHeight: 20,
@@ -516,7 +516,6 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   formTitle: {
-    fontFamily: Fonts.rounded,
   },
   formActions: {
     flexDirection: 'row',
@@ -535,7 +534,6 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   primaryButtonLabel: {
-    color: '#fff',
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
@@ -636,7 +634,6 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   errorMessage: {
-    color: '#D6456A',
     textAlign: 'center',
     fontSize: 14,
   },
