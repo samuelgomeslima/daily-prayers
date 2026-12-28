@@ -24,6 +24,12 @@ const OPTIONS: MoreOption[] = [
     href: '/account',
   },
   {
+    title: 'Confissão',
+    description: 'Faça o exame de consciência, guarde as datas e receba o lembrete mensal.',
+    icon: 'heart.fill',
+    href: '/confession',
+  },
+  {
     title: 'IA Católica',
     description: 'Converse com a assistente e receba orientações pastorais.',
     icon: 'bubble.left.and.bubble.right.fill',

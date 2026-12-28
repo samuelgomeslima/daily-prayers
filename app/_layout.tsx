@@ -59,6 +59,7 @@ function RootLayoutProviders() {
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="account" options={{ title: 'Minha conta' }} />
             <Stack.Screen name="chat" options={{ title: 'IA Católica' }} />
+            <Stack.Screen name="confession" options={{ title: 'Confissão' }} />
             <Stack.Screen name="life-plan" options={{ title: 'Plano de Vida', headerShown: false }} />
             <Stack.Screen name="notes" options={{ title: 'Anotações' }} />
             <Stack.Screen name="settings" options={{ title: 'Configurações' }} />

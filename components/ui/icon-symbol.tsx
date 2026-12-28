@@ -28,6 +28,7 @@ const MAPPING = {
   'checkmark.circle.fill': 'check-circle',
   'info.circle.fill': 'info',
   'xmark.circle.fill': 'close',
+  'heart.fill': 'favorite',
   sparkles: 'auto-fix-high',
   'arrow.up.right': 'arrow-outward',
   'chevron.up.circle.fill': 'arrow-circle-up',

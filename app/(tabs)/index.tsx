@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ExternalLink } from '@/components/external-link';
+import { ConfessionReminderCard } from '@/components/confession-reminder-card';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
@@ -32,6 +33,8 @@ export default function HomeScreen() {
             santos e horários de celebrações no aplicativo.
           </ThemedText>
         </ThemedView>
+
+        <ConfessionReminderCard />
 
         <FeatureCard title="Liturgia Diária (Brasil)">
           <View style={styles.actions}>
