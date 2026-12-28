@@ -285,7 +285,7 @@ export default function NotesScreen() {
     [accentColor, borderColor, colorScheme, editingNoteId, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
   );
 
-  if (isInitializing) {
+  if (isInitializing && !user) {
     return (
       <View style={[styles.flex, styles.centered]}>
         <ActivityIndicator size="large" color={accentColor} />
