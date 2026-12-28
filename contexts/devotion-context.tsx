@@ -31,6 +31,7 @@ import { getSupabase } from '@/utils/supabase';
 /** Who the marks belong to while nobody is signed in. They move to the next account to enter. */
 const GUEST = 'guest';
 const HISTORY_DAYS = 62;
+const RETRY_INTERVAL = 30_000;
 
 const storageKey = (owner: string) => `@daily-prayers/devotion/${owner}`;
 
@@ -222,6 +223,16 @@ function useDevotionState() {
 
     return () => subscription.remove();
   }, [sync]);
+
+  // The internet may also come back with the app open, so keep trying while something waits.
+  useEffect(() => {
+    if (problem !== 'offline') {
+      return;
+    }
+
+    const timer = setInterval(() => void sync(true), RETRY_INTERVAL);
+    return () => clearInterval(timer);
+  }, [problem, sync]);
 
   const save = useCallback(
     async (changes: Change[]) => {

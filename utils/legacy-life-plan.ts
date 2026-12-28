@@ -74,7 +74,8 @@ export async function readLegacyLifePlan(): Promise<Change[]> {
           id,
           title: practice.title?.trim().slice(0, 120) || 'Prática sem título',
           description: practice.description?.slice(0, 500) ?? '',
-          category: 'other',
+          // The form only keeps the link with the Mass calendar for sacraments.
+          category: isMass ? 'sacrament' : 'other',
           frequency,
           weekdays: [],
           time_of_day: null,
