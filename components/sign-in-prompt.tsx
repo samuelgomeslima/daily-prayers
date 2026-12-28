@@ -2,8 +2,28 @@ import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { useAuth } from '@/contexts/auth-context';
 
+/** Takes the place of the message field while there is no session to send. */
 export function SignInPrompt() {
+  const { user, isInitializing } = useAuth();
+
+  // Signed in, but the expired session was not renewed yet, usually for lack of internet. The
+  // renewal is retried for a while, and isInitializing stays true meanwhile, so check this first.
+  if (user) {
+    return (
+      <View style={styles.container}>
+        <ThemedText style={styles.text}>
+          Reconectando à sua conta. Verifique sua conexão com a internet.
+        </ThemedText>
+      </View>
+    );
+  }
+
+  if (isInitializing) {
+    return null;
+  }
+
   return (
     <View style={styles.container}>
       <ThemedText style={styles.text}>Entre na sua conta para conversar com a IA.</ThemedText>

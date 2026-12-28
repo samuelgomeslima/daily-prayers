@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
 import { getSupabase } from '@/utils/supabase';
@@ -41,12 +42,50 @@ async function readPending(userId: string): Promise<Completion[]> {
   }
 }
 
-async function writePending(userId: string, pending: Completion[]) {
-  if (pending.length > 0) {
-    await AsyncStorage.setItem(pendingKey(userId), JSON.stringify(pending));
-  } else {
-    await AsyncStorage.removeItem(pendingKey(userId));
-  }
+let storageQueue: Promise<unknown> = Promise.resolve();
+
+// Changes the list kept on the device, one at a time. It never waits for the network, so a
+// rosary is safe as soon as it is prayed, even while an earlier request is still running.
+function updatePending(userId: string, change: (pending: Completion[]) => Completion[]) {
+  const task = storageQueue.then(async () => {
+    const pending = change(await readPending(userId));
+
+    if (pending.length > 0) {
+      await AsyncStorage.setItem(pendingKey(userId), JSON.stringify(pending));
+    } else {
+      await AsyncStorage.removeItem(pendingKey(userId));
+    }
+
+    return pending;
+  });
+
+  storageQueue = task.catch(() => undefined);
+  return task;
+}
+
+const sumQuantity = (items: Completion[]) => items.reduce((sum, item) => sum + item.quantity, 0);
+
+const isSameMonth = (a: Date, b: Date) =>
+  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+const isSameDay = (a: Date, b: Date) => isSameMonth(a, b) && a.getDate() === b.getDate();
+
+/**
+ * Adds the rosaries still waiting for the internet to the last numbers from the database.
+ * Both are placed by date, because the day or month may turn while the phone is offline.
+ */
+function combineStats(stats: RosaryStats, fetchedAt: Date, pending: Completion[]): RosaryStats {
+  const now = new Date();
+  const prayedAt = (item: Completion) => new Date(item.prayed_at);
+
+  return {
+    total: stats.total + sumQuantity(pending),
+    today:
+      (isSameDay(fetchedAt, now) ? stats.today : 0) +
+      sumQuantity(pending.filter((item) => isSameDay(prayedAt(item), now))),
+    thisMonth:
+      (isSameMonth(fetchedAt, now) ? stats.thisMonth : 0) +
+      sumQuantity(pending.filter((item) => isSameMonth(prayedAt(item), now))),
+  };
 }
 
 async function sendPending(userId: string) {
@@ -67,7 +106,8 @@ async function sendPending(userId: string) {
     throw error;
   }
 
-  await writePending(userId, []);
+  const sentIds = new Set(pending.map((item) => item.id));
+  await updatePending(userId, (current) => current.filter((item) => !sentIds.has(item.id)));
 }
 
 async function fetchStats(): Promise<RosaryStats> {
@@ -89,14 +129,14 @@ async function fetchStats(): Promise<RosaryStats> {
 export function useRosaryCounter() {
   const { user } = useAuth();
   const userId = user?.id ?? null;
-  const [stats, setStats] = useState<RosaryStats | null>(null);
-  const [pendingCount, setPendingCount] = useState(0);
+  const [synced, setSynced] = useState<{ stats: RosaryStats; fetchedAt: Date } | null>(null);
+  const [pending, setPending] = useState<Completion[]>([]);
   const [hasError, setHasError] = useState(false);
   const [lastId, setLastId] = useState<string | null>(null);
   const activeUserRef = useRef<string | null>(null);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
 
-  // Runs one change at a time and then refreshes the numbers shown on screen.
+  // Talks to the database one step at a time and then refreshes the numbers shown on screen.
   const run = useCallback(
     (change?: (id: string) => Promise<void>) => {
       if (!userId) {
@@ -106,6 +146,12 @@ export function useRosaryCounter() {
       const task = queueRef.current.then(async () => {
         let failed = false;
         let nextStats: RosaryStats | null = null;
+        const known = await readPending(userId);
+
+        // Shows what the device already knows; the network may take long to answer or fail.
+        if (activeUserRef.current === userId) {
+          setPending(known);
+        }
 
         try {
           await change?.(userId);
@@ -116,17 +162,17 @@ export function useRosaryCounter() {
           console.warn('Não foi possível sincronizar os terços.', error);
         }
 
-        const pending = await readPending(userId);
+        const stillPending = await readPending(userId);
 
         if (activeUserRef.current !== userId) {
           return;
         }
 
         setHasError(failed);
-        setPendingCount(pending.reduce((sum, item) => sum + item.quantity, 0));
+        setPending(stillPending);
 
         if (nextStats) {
-          setStats(nextStats);
+          setSynced({ stats: nextStats, fetchedAt: new Date() });
         }
       });
 
@@ -138,15 +184,30 @@ export function useRosaryCounter() {
 
   useEffect(() => {
     activeUserRef.current = userId;
-    setStats(null);
-    setPendingCount(0);
+    setSynced(null);
+    setPending([]);
     setHasError(false);
     setLastId(null);
     void run();
   }, [run, userId]);
 
+  // Coming back to the app may mean a new day, or that the internet is back.
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        void run();
+      }
+    });
+
+    return () => subscription.remove();
+  }, [run]);
+
   const record = useCallback(
-    (chapletId: string, quantity = 1) => {
+    async (chapletId: string, quantity = 1) => {
+      if (!userId) {
+        return;
+      }
+
       const completion: Completion = {
         id: createId(),
         chaplet_id: chapletId,
@@ -154,12 +215,25 @@ export function useRosaryCounter() {
         prayed_at: new Date().toISOString(),
       };
 
-      return run(async (id) => {
-        await writePending(id, [...(await readPending(id)), completion]);
+      let nextPending: Completion[];
+
+      try {
+        nextPending = await updatePending(userId, (current) => [...current, completion]);
+      } catch (error) {
+        console.warn('Não foi possível guardar o terço neste aparelho.', error);
+        setHasError(true);
+        return;
+      }
+
+      if (activeUserRef.current === userId) {
+        setPending(nextPending);
         setLastId(completion.id);
-      });
+      }
+
+      // The rosary is safe on the device; sending it must not hold the screen.
+      void run();
     },
-    [run],
+    [run, userId],
   );
 
   const undoLast = useCallback(() => {
@@ -168,7 +242,7 @@ export function useRosaryCounter() {
     }
 
     return run(async (id) => {
-      await writePending(id, (await readPending(id)).filter((item) => item.id !== lastId));
+      await updatePending(id, (current) => current.filter((item) => item.id !== lastId));
 
       const { error } = await getSupabase().from('rosary_completions').delete().eq('id', lastId);
 
@@ -180,10 +254,15 @@ export function useRosaryCounter() {
     });
   }, [lastId, run]);
 
+  const stats = useMemo(
+    () => (synced ? combineStats(synced.stats, synced.fetchedAt, pending) : null),
+    [pending, synced],
+  );
+
   return {
     isSignedIn: Boolean(userId),
     stats,
-    pendingCount,
+    hasPending: pending.length > 0,
     hasError,
     canUndo: lastId !== null,
     record,
