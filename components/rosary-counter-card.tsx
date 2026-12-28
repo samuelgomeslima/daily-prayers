@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import type { RosaryCounter } from '@/hooks/use-rosary-counter';
 import { useThemeColor } from '@/hooks/use-theme-color';
@@ -42,11 +42,11 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
           <ThemedText style={styles.text}>
             Entre na sua conta para guardar cada terço rezado e acompanhar o seu total.
           </ThemedText>
-          <Link href="/account" asChild>
+          <Link withAnchor href="/account" asChild>
             <Pressable
               accessibilityRole="button"
               style={StyleSheet.flatten([styles.button, { backgroundColor: accentColor }])}>
-              <ThemedText style={styles.buttonLabel}>Entrar ou criar conta</ThemedText>
+              <ThemedText tone="onTint" style={styles.buttonLabel}>Entrar ou criar conta</ThemedText>
             </Pressable>
           </Link>
         </>
@@ -83,7 +83,7 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
               { backgroundColor: accentColor },
               (pressed || isBusy) && styles.dimmed,
             ]}>
-            <ThemedText style={styles.buttonLabel}>Registrar um terço</ThemedText>
+            <ThemedText tone="onTint" style={styles.buttonLabel}>Registrar um terço</ThemedText>
           </Pressable>
 
           {counter.canUndo ? (
@@ -124,7 +124,6 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   title: {
-    fontFamily: Fonts.serif,
   },
   text: {
     lineHeight: 22,
@@ -149,7 +148,6 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 42,
     fontWeight: '700',
-    fontFamily: Fonts.rounded,
   },
   statLabel: {
     fontSize: 13,
@@ -163,7 +161,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonLabel: {
-    color: '#ffffff',
     fontWeight: '600',
   },
   link: {

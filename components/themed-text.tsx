@@ -1,11 +1,15 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 
+import { fontForWeight } from '@/constants/theme';
+import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
   darkColor?: string;
   type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
+  /** Where the text sits: on the page, or over a button in the main colour. */
+  tone?: 'text' | 'textMuted' | 'tint' | 'onTint' | 'danger';
 };
 
 export function ThemedText({
@@ -13,22 +17,28 @@ export function ThemedText({
   lightColor,
   darkColor,
   type = 'default',
+  tone,
   ...rest
 }: ThemedTextProps) {
-  const token = type === 'link' ? 'tint' : 'text';
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, token);
+  const palette = usePalette();
+  const color = useThemeColor(
+    { light: lightColor, dark: darkColor },
+    type === 'link' ? 'tint' : 'text',
+  );
+  const flat: TextStyle = StyleSheet.flatten([
+    styles[type],
+    { color: tone ? palette[tone] : color },
+    style,
+  ]);
 
+  // The weight is in the font file; asking for it again would thicken the letters twice.
   return (
     <Text
-      style={[
-        { color },
-        type === 'default' ? styles.default : undefined,
-        type === 'title' ? styles.title : undefined,
-        type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
-        type === 'link' ? styles.link : undefined,
-        style,
-      ]}
+      style={
+        flat.fontFamily
+          ? flat
+          : { ...flat, fontFamily: fontForWeight(flat.fontWeight), fontWeight: 'normal' }
+      }
       {...rest}
     />
   );
@@ -45,13 +55,14 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
+    fontSize: 30,
+    fontWeight: '800',
+    lineHeight: 36,
   },
   subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '800',
   },
   link: {
     lineHeight: 30,

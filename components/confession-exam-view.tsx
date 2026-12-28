@@ -16,9 +16,10 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
   const accentColor = useThemeColor({}, 'tint');
+  const dangerColor = useThemeColor({}, 'danger');
   const borderColor = useThemeColor({}, 'border');
   const textColor = useThemeColor({}, 'text');
-  const placeholderColor = useThemeColor({ light: '#5F7F93', dark: '#8FB3C9' }, 'icon');
+  const placeholderColor = useThemeColor({}, 'textMuted');
 
   const marked = new Set(exam.marked);
   const summary = EXAM_SECTIONS.flatMap((section) =>
@@ -90,7 +91,7 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
             <TextButton label="Cancelar" color={accentColor} onPress={() => setIsConfirmingClear(false)} />
             <TextButton
               label="Apagar"
-              color="#D6456A"
+              color={dangerColor}
               onPress={() => {
                 exam.clear();
                 setIsConfirmingClear(false);
@@ -167,7 +168,7 @@ function SectionCard(props: SectionCardProps) {
                     { borderColor: accentColor },
                     isMarked && { backgroundColor: accentColor },
                   ]}>
-                  {isMarked ? <ThemedText style={styles.check}>✓</ThemedText> : null}
+                  {isMarked ? <ThemedText tone="onTint" style={styles.check}>✓</ThemedText> : null}
                 </View>
                 <ThemedText style={[styles.text, styles.flex]}>{question.text}</ThemedText>
               </Pressable>
@@ -211,10 +212,10 @@ export function TextButton({ label, color, onPress, disabled, hint }: TextButton
 
 const styles = StyleSheet.create({
   card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 14 },
-  title: { fontFamily: Fonts.serif },
+  title: {},
   text: { lineHeight: 23 },
   hint: { fontSize: 13, lineHeight: 19, opacity: 0.8 },
-  prayer: { borderLeftWidth: 3, paddingLeft: 12, lineHeight: 24, fontFamily: Fonts.serif },
+  prayer: { borderLeftWidth: 3, paddingLeft: 12, lineHeight: 24, fontFamily: Fonts.prayer },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   flex: { flex: 1 },
   question: { flexDirection: 'row', gap: 12, paddingVertical: 4 },
@@ -226,7 +227,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  check: { color: '#ffffff', fontWeight: '700', fontSize: 15, lineHeight: 20 },
+  check: { fontWeight: '700', fontSize: 15, lineHeight: 20 },
   input: {
     borderWidth: 1,
     borderRadius: 12,

@@ -14,8 +14,7 @@ import { ExternalLink } from '@/components/external-link';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { spacing } from '@/constants/spacing';
-import { Colors, Fonts } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { usePalette } from '@/hooks/use-palette';
 import { buildApiUrl } from '@/utils/api-endpoint';
 import {
   filterConfessions,
@@ -43,7 +42,7 @@ function openMap(query: string) {
 }
 
 export default function MassTimesScreen() {
-  const palette = Colors[useColorScheme() ?? 'light'];
+  const palette = usePalette();
   const [data, setData] = useState<MassTimes | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('masses');
@@ -243,7 +242,7 @@ function MassRow({ mass }: { mass: Mass }) {
 }
 
 function ConfessionCard({ place }: { place: ConfessionPlace }) {
-  const palette = Colors[useColorScheme() ?? 'light'];
+  const palette = usePalette();
   const { phone } = place;
 
   return (
@@ -280,7 +279,7 @@ type ChipProps = {
 };
 
 function Chip({ label, onPress, selected = false, expanded, grow, compact, accessibilityLabel }: ChipProps) {
-  const palette = Colors[useColorScheme() ?? 'light'];
+  const palette = usePalette();
 
   return (
     <Pressable
@@ -293,7 +292,7 @@ function Chip({ label, onPress, selected = false, expanded, grow, compact, acces
         compact && styles.chipCompact,
         grow && styles.chipGrow,
         {
-          backgroundColor: selected ? palette.heroAccent : palette.surface,
+          backgroundColor: selected ? palette.surfaceMuted : palette.surface,
           borderColor: selected ? palette.tint : palette.border,
           opacity: pressed ? 0.7 : 1,
         },
@@ -322,7 +321,7 @@ const styles = StyleSheet.create({
   days: { flexDirection: 'row', gap: spacing.xs },
   input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, fontSize: 16 },
   card: { borderWidth: 1, borderRadius: 14, padding: spacing.lg, gap: spacing.sm },
-  time: { fontSize: 20, lineHeight: 26, fontWeight: '700', fontFamily: Fonts.rounded },
+  time: { fontSize: 20, lineHeight: 26, fontWeight: '700' },
   name: { fontSize: 16, lineHeight: 22, fontWeight: '600' },
   detail: { fontSize: 14, lineHeight: 20 },
   note: { fontSize: 13, lineHeight: 18, fontStyle: 'italic' },

@@ -13,8 +13,8 @@ import {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { CATEGORY_LABELS, FREQUENCY_LABELS, type PracticeValues } from '@/constants/life-plan';
-import { Colors, Fonts } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Colors } from '@/constants/theme';
+import { usePalette } from '@/hooks/use-palette';
 import {
   parseTime,
   WEEKDAY_NAMES,
@@ -32,7 +32,7 @@ type PracticeFormProps = {
 
 /** Creates or edits a practice of the life plan. Mount it only while it is open. */
 export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFormProps) {
-  const palette = Colors[useColorScheme() ?? 'light'];
+  const palette = usePalette();
   const [values, setValues] = useState(initial);
   const [time, setTime] = useState(initial.time_of_day ?? '');
   const [error, setError] = useState<string | null>(null);
@@ -193,7 +193,7 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
             />
 
             {error ? (
-              <ThemedText accessibilityRole="alert" style={styles.error}>
+              <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
                 {error}
               </ThemedText>
             ) : null}
@@ -202,7 +202,7 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
               accessibilityRole="button"
               onPress={submit}
               style={[styles.button, { backgroundColor: palette.tint, borderColor: palette.tint }]}>
-              <ThemedText style={[styles.buttonLabel, { color: '#ffffff' }]}>Salvar</ThemedText>
+              <ThemedText tone="onTint" style={styles.buttonLabel}>Salvar</ThemedText>
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -215,7 +215,7 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
                 accessibilityRole="button"
                 onPress={() => (isConfirmingRemoval ? onRemove() : setIsConfirmingRemoval(true))}
                 style={styles.remove}>
-                <ThemedText style={[styles.buttonLabel, styles.error]}>
+                <ThemedText tone="danger" style={[styles.buttonLabel, styles.error]}>
                   {isConfirmingRemoval
                     ? 'Toque de novo para remover a prática e as marcações dela'
                     : 'Remover do plano'}
@@ -237,7 +237,7 @@ type ChipProps = {
 };
 
 function Chip({ label, role, selected, onPress }: ChipProps) {
-  const palette = Colors[useColorScheme() ?? 'light'];
+  const palette = usePalette();
 
   return (
     <Pressable
@@ -276,7 +276,6 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   title: {
-    fontFamily: Fonts.serif,
   },
   label: {
     fontWeight: '600',
@@ -316,7 +315,6 @@ const styles = StyleSheet.create({
     opacity: 0.75,
   },
   error: {
-    color: '#D6456A',
     fontSize: 14,
     lineHeight: 20,
   },

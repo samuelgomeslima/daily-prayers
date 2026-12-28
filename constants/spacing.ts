@@ -8,3 +8,9 @@ export const spacing = {
 };
 
 export type SpacingScale = keyof typeof spacing;
+
+/** From this window width on, the menu goes to the side. */
+export const WIDE_LAYOUT = 900;
+/** The widest that the content gets, to keep the lines readable. */
+export const CONTENT_WIDTH = 720;
+export const WIDE_CONTENT_WIDTH = 960;

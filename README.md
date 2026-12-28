@@ -89,6 +89,13 @@ You can start developing by editing the files inside the **app** directory. This
 3. Se quiser testar em dispositivos físicos, exponha o endpoint configurando **EXPO_PUBLIC_CATECHIST_BASE_URL** (ou reutilize **EXPO_PUBLIC_CHAT_BASE_URL**) apontando para a URL pública da Static Web App.
 4. Publique as alterações. Depois que as funções forem atualizadas, abra a aba do assistente e envie uma mensagem para validar se o agente está respondendo conforme o esperado.
 
+### Layout, navegação e cores litúrgicas
+
+- O app tem cinco áreas, cada uma em um grupo de `app/(tabs)`: Hoje, Rezar, Sacramentos, Catequista e Meu espaço. Os grupos não aparecem no endereço, então `/prayers` ou `/life-plan` continuam valendo. A barra fica embaixo no celular e vira menu lateral a partir de 900 px ([`components/navigation/app-tab-bar.tsx`](components/navigation/app-tab-bar.tsx)).
+- Um link para uma tela de outra área precisa de `withAnchor` (ou `leavesArea`, em `Button` e `LinkRow`), para que exista o caminho de volta.
+- A cor segue o dia litúrgico no Brasil, calculado em [`utils/liturgical-calendar.ts`](utils/liturgical-calendar.ts): tempos, solenidades e festas. As memórias mantêm a cor do tempo, e o calendário próprio de cada diocese não entra. As datas foram conferidas com o [GCatholic](https://gcatholic.org/calendar/2027/BR-pt).
+- As cores ficam em [`constants/theme.ts`](constants/theme.ts). Nas telas, use `usePalette()`; `Colors` só tem as cores que não mudam com o dia. Um teste confere o contraste de cada combinação.
+
 ### Recursos oficiais do Vaticano
 
 - Acesse diretamente o portal [vatican.va](https://www.vatican.va/content/vatican/pt.html) para consultar constituições apostólicas, homilias e documentos litúrgicos da Santa Sé, preservando a experiência original publicada pelo Vaticano.

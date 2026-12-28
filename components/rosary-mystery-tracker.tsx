@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getTodayMysterySetId, type MysterySet } from '@/constants/rosary';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 import { ThemedText } from './themed-text';
@@ -52,7 +52,7 @@ export function RosaryMysteryTracker({ sets, onSelectSet }: RosaryMysteryTracker
                 <View style={styles.cardText}>
                   <ThemedText
                     type="subtitle"
-                    style={[styles.cardTitle, { fontFamily: Fonts.serif }]}
+                    style={styles.cardTitle}
                   >
                     {set.title}
                   </ThemedText>

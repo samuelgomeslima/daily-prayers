@@ -15,6 +15,7 @@ type IconSymbolName = keyof typeof MAPPING;
  */
 const MAPPING = {
   'house.fill': 'home',
+  'sun.max.fill': 'wb-sunny',
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
@@ -22,7 +23,7 @@ const MAPPING = {
   'bubble.left.and.bubble.right.fill': 'forum',
   'book.fill': 'menu-book',
   'building.columns.fill': 'church',
-  'hands.sparkles.fill': 'self-improvement',
+  'hands.sparkles.fill': 'blur-circular',
   'square.and.pencil': 'note-alt',
   'gearshape.fill': 'settings',
   'person.crop.circle.fill': 'account-circle',
@@ -31,7 +32,8 @@ const MAPPING = {
   'xmark.circle.fill': 'close',
   calendar: 'calendar-month',
   'heart.fill': 'favorite',
-  sparkles: 'auto-fix-high',
+  sparkles: 'blur-circular',
+  'chevron.right.circle': 'chevron-right',
   'arrow.up.right': 'arrow-outward',
   'chevron.up.circle.fill': 'arrow-circle-up',
   'chevron.down.circle': 'arrow-circle-down',

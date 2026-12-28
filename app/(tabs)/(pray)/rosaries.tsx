@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import ParallaxScrollView from '@/components/parallax-scroll-view';
@@ -11,14 +12,13 @@ import {
 } from '@/components/prayer-bead-tracker';
 import { RosaryCounterCard } from '@/components/rosary-counter-card';
 import { RosaryMysteryTracker } from '@/components/rosary-mystery-tracker';
-import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { ROSARY_MYSTERY_SETS, type MysterySet } from '@/constants/rosary';
+import { getTodayMysterySet, ROSARY_MYSTERY_SETS, type MysterySet } from '@/constants/rosary';
 import { spacing } from '@/constants/spacing';
-import { Colors, Fonts } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Colors } from '@/constants/theme';
+import { usePalette } from '@/hooks/use-palette';
 import { useRosaryCounter } from '@/hooks/use-rosary-counter';
 
 const createOpeningSection = (prefix: string): PrayerSection => ({
@@ -352,8 +352,7 @@ const sequences: PrayerSequence[] = [
 ];
 
 export default function RosariesScreen() {
-  const colorScheme = useColorScheme();
-  const palette = Colors[colorScheme ?? 'light'];
+  const palette = usePalette();
   const counter = useRosaryCounter();
   const [activeModalSequence, setActiveModalSequence] = useState<PrayerSequence | null>(null);
   const [trackerStates, setTrackerStates] = useState<Record<string, PrayerBeadTrackerState>>({});
@@ -366,6 +365,19 @@ export default function RosariesScreen() {
     openSequenceModal(createMysterySetSequence(set));
   };
 
+  // The links to pray today's rosary open it straight away.
+  const { open } = useLocalSearchParams<{ open?: string }>();
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    const set = open === 'today' ? getTodayMysterySet(ROSARY_MYSTERY_SETS) : undefined;
+
+    if (set) {
+      setActiveModalSequence(createMysterySetSequence(set));
+      navigation.setParams({ open: undefined } as never);
+    }
+  }, [open, navigation]);
+
   const closeModal = () => {
     setActiveModalSequence(null);
   };
@@ -373,21 +385,10 @@ export default function RosariesScreen() {
   return (
     <>
       <ParallaxScrollView>
-      <ThemedView style={styles.titleContainer}>
-        <HolySpiritSymbol size={96} opacity={0.18} style={styles.titleSymbol} />
-        <ThemedText type="title" style={[styles.title, { fontFamily: Fonts.rounded }]}>
-          Terços
-        </ThemedText>
-        <ThemedText style={styles.lead}>
-          Explore os mistérios do dia e acompanhe cada conta somente do terço que estiver rezando,
-          com contadores interativos sempre ao seu alcance.
-        </ThemedText>
-      </ThemedView>
-
       <RosaryCounterCard counter={counter} />
 
       <ThemedView style={styles.section}>
-        <ThemedText type="subtitle" style={[styles.sectionTitle, { fontFamily: Fonts.serif }]}>
+        <ThemedText type="subtitle" style={styles.sectionTitle}>
           Mistérios do Santo Terço por dia
         </ThemedText>
         <ThemedText style={styles.sectionDescription}>
@@ -402,7 +403,7 @@ export default function RosariesScreen() {
       </ThemedView>
 
       <ThemedView style={styles.section}>
-        <ThemedText type="subtitle" style={[styles.sectionTitle, { fontFamily: Fonts.serif }]}>
+        <ThemedText type="subtitle" style={styles.sectionTitle}>
           Contadores interativos
         </ThemedText>
         <ThemedText style={styles.sectionDescription}>
@@ -435,14 +436,13 @@ export default function RosariesScreen() {
               <View style={styles.sequenceHeaderText}>
                 <ThemedText
                   type="subtitle"
-                  style={[styles.sequenceTitle, { fontFamily: Fonts.serif }]}
+                  style={styles.sequenceTitle}
                 >
                   {sequence.name}
                 </ThemedText>
                 <ThemedText
                   style={styles.sequenceHint}
-                  lightColor={`${Colors.light.text}7A`}
-                  darkColor={`${Colors.dark.text}7A`}
+                  tone="textMuted"
                 >
                   Toque para abrir o contador em modal.
                 </ThemedText>
@@ -519,7 +519,6 @@ const styles = StyleSheet.create({
     top: -16,
   },
   title: {
-    fontFamily: Fonts.rounded,
   },
   lead: {
     lineHeight: 22,

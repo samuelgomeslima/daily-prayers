@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, StyleSheet, TextInput } from 'react-nativ
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
@@ -28,8 +28,9 @@ export function AuthForm({ title, description }: AuthFormProps) {
   const borderColor = useThemeColor({}, 'border');
   const inputText = useThemeColor({}, 'text');
   const accentColor = useThemeColor({}, 'tint');
-  const placeholderColor = useThemeColor({ light: '#8087BD', dark: '#9DA6E5' }, 'icon');
-  const mutedText = useThemeColor({ light: '#646C9F', dark: '#A0A8D6' }, 'icon');
+  const onTintColor = useThemeColor({}, 'onTint');
+  const placeholderColor = useThemeColor({}, 'textMuted');
+  const mutedText = useThemeColor({}, 'textMuted');
 
   const isRegister = mode === 'register';
 
@@ -112,7 +113,7 @@ export function AuthForm({ title, description }: AuthFormProps) {
         textContentType={isRegister ? 'newPassword' : 'password'}
       />
       {error ? (
-        <ThemedText accessibilityRole="alert" style={styles.error}>
+        <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
           {error}
         </ThemedText>
       ) : null}
@@ -127,9 +128,9 @@ export function AuthForm({ title, description }: AuthFormProps) {
           (pressed || isSubmitting) && styles.buttonDimmed,
         ]}>
         {isSubmitting ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={onTintColor} />
         ) : (
-          <ThemedText style={styles.buttonLabel}>{isRegister ? 'Criar conta' : 'Entrar'}</ThemedText>
+          <ThemedText tone="onTint" style={styles.buttonLabel}>{isRegister ? 'Criar conta' : 'Entrar'}</ThemedText>
         )}
       </Pressable>
       <Pressable accessibilityRole="button" onPress={toggleMode}>
@@ -151,7 +152,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   title: {
-    fontFamily: Fonts.serif,
   },
   description: {
     lineHeight: 20,
@@ -164,7 +164,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   error: {
-    color: '#D6456A',
     fontSize: 14,
   },
   button: {
@@ -176,7 +175,6 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   buttonLabel: {
-    color: '#fff',
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',

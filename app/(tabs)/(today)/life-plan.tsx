@@ -1,6 +1,5 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DayStrip } from '@/components/day-strip';
@@ -15,37 +14,28 @@ import {
   SUGGESTED_PRACTICES,
   type PracticeValues,
 } from '@/constants/life-plan';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useDayPlan } from '@/hooks/use-day-plan';
+import { usePalette } from '@/hooks/use-palette';
 import { createId } from '@/hooks/use-rosary-counter';
 import {
-  comparePractices,
   describeSchedule,
   formatDay,
-  isDueOn,
-  isFlexible,
-  marksInPeriod,
   type Practice,
 } from '@/utils/life-plan';
 
 export default function LifePlanScreen() {
-  const palette = Colors[useColorScheme() ?? 'light'];
-  const router = useRouter();
+  const palette = usePalette();
   const devotion = useDevotion();
-  const { isReady, today, practices, marksByPractice, massDays, confessionDays, refresh } =
-    devotion;
+  const { isReady, today, practices } = devotion;
   // Null follows today, also when the day turns with the app open.
   const [pastDay, setPastDay] = useState<string | null>(null);
   const [editing, setEditing] = useState<Practice | 'new' | null>(null);
   const day = pastDay ?? today;
 
-  // The confession screen writes its dates straight to the account; bring them when coming back.
-  useFocusEffect(
-    useCallback(() => {
-      void refresh();
-    }, [refresh]),
-  );
+  const plan = useDayPlan(day);
+  const { dueToday, thisWeek, thisMonth, otherDays, doneCount, marksOf, toggle } = plan;
 
   if (!isReady) {
     return (
@@ -55,44 +45,8 @@ export default function LifePlanScreen() {
     );
   }
 
-  const sorted = [...practices].sort(comparePractices);
-  const doneDays = (practice: Practice) =>
-    practice.tracker === 'mass'
-      ? massDays
-      : practice.tracker === 'confession'
-        ? confessionDays
-        : (marksByPractice[practice.id] ?? []);
-  const marksOf = (practice: Practice, on: string) => marksInPeriod(practice, on, doneDays(practice));
-
-  const dueToday = sorted.filter((practice) => !isFlexible(practice) && isDueOn(practice, day));
-  const thisWeek = sorted.filter(
-    (practice) => isFlexible(practice) && practice.frequency === 'weekly',
-  );
-  const thisMonth = sorted.filter((practice) => practice.frequency === 'monthly');
-  const otherDays = sorted.filter((practice) => !isDueOn(practice, day));
-  const doneCount = dueToday.filter((practice) => marksOf(practice, day).length > 0).length;
-
   const titles = new Set(practices.map((practice) => practice.title.toLowerCase()));
   const suggestions = SUGGESTED_PRACTICES.filter(({ title }) => !titles.has(title.toLowerCase()));
-
-  const toggle = (practice: Practice) => {
-    const marks = marksOf(practice, day);
-
-    if (practice.tracker) {
-      const isMass = practice.tracker === 'mass';
-
-      // Only the day on screen: the other days are facts of their own calendar.
-      if (marks.length > 0 && !marks.includes(day)) {
-        router.push(isMass ? '/mass' : '/confession');
-      } else {
-        void (isMass ? devotion.setMass : devotion.setConfession)(day, marks.length === 0);
-      }
-    } else if (marks.length > 0) {
-      void devotion.setPracticeMarks(practice.id, marks, false);
-    } else {
-      void devotion.setPracticeMarks(practice.id, [day], true);
-    }
-  };
 
   const add = (values: PracticeValues) =>
     void devotion.savePractice({ ...values, id: createId(), created_at: new Date().toISOString() });
@@ -118,7 +72,7 @@ export default function LifePlanScreen() {
             key={practice.id}
             practice={practice}
             day={day}
-            marks={canMark ? marksOf(practice, day) : []}
+            marks={canMark ? marksOf(practice) : []}
             onToggle={canMark ? () => toggle(practice) : undefined}
             onEdit={() => setEditing(practice)}
           />
@@ -145,7 +99,7 @@ export default function LifePlanScreen() {
               today={today}
               selected={day}
               onSelect={(next) => setPastDay(next === today ? null : next)}
-              isMarked={(other) => practices.some((practice) => doneDays(practice).includes(other))}
+              isMarked={plan.isMarkedOn}
             />
             <ThemedText style={styles.summary}>
               {day === today ? 'Hoje' : formatDay(day)}:{' '}
@@ -169,7 +123,7 @@ export default function LifePlanScreen() {
             { backgroundColor: palette.tint },
             pressed && styles.dimmed,
           ]}>
-          <ThemedText style={styles.addButtonLabel}>Adicionar prática</ThemedText>
+          <ThemedText tone="onTint" style={styles.addButtonLabel}>Adicionar prática</ThemedText>
         </Pressable>
 
         {suggestions.length > 0 ? (
@@ -228,7 +182,7 @@ type PracticeRowProps = {
 };
 
 function PracticeRow({ practice, day, marks, onToggle, onEdit }: PracticeRowProps) {
-  const palette = Colors[useColorScheme() ?? 'light'];
+  const palette = usePalette();
   const isDone = marks.length > 0;
   const doneOnOtherDay = isDone && !marks.includes(day);
   const details = [
@@ -316,7 +270,6 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   groupTitle: {
-    fontFamily: Fonts.serif,
   },
   row: {
     flexDirection: 'row',
@@ -354,7 +307,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   addButtonLabel: {
-    color: '#ffffff',
     fontWeight: '600',
   },
   dimmed: {

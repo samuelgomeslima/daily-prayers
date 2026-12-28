@@ -32,9 +32,10 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
   const [message, setMessage] = useState<string | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
   const accentColor = useThemeColor({}, 'tint');
+  const dangerColor = useThemeColor({}, 'danger');
   const borderColor = useThemeColor({}, 'border');
   const textColor = useThemeColor({}, 'text');
-  const placeholderColor = useThemeColor({ light: '#5F7F93', dark: '#8FB3C9' }, 'icon');
+  const placeholderColor = useThemeColor({}, 'textMuted');
 
   if (!confessions.isSignedIn) {
     return confessions.isInitializing ? (
@@ -45,11 +46,11 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
           Entre na sua conta para guardar as datas das suas confissões e receber o lembrete mensal. O
           exame de consciência funciona sem conta.
         </ThemedText>
-        <Link href="/account" asChild>
+        <Link withAnchor href="/account" asChild>
           <Pressable
             accessibilityRole="button"
             style={StyleSheet.flatten([styles.button, { backgroundColor: accentColor }])}>
-            <ThemedText style={styles.buttonLabel}>Entrar ou criar conta</ThemedText>
+            <ThemedText tone="onTint" style={styles.buttonLabel}>Entrar ou criar conta</ThemedText>
           </Pressable>
         </Link>
       </Card>
@@ -92,7 +93,7 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
           disabled={isBusy}
           onPress={() => record(today)}
           style={[styles.button, { backgroundColor: accentColor }, isBusy && styles.dimmed]}>
-          <ThemedText style={styles.buttonLabel}>Eu me confessei hoje</ThemedText>
+          <ThemedText tone="onTint" style={styles.buttonLabel}>Eu me confessei hoje</ThemedText>
         </Pressable>
         <View style={styles.row}>
           <TextInput
@@ -183,7 +184,7 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
                   <TextButton label="Cancelar" color={accentColor} onPress={() => setRemoving(null)} />
                   <TextButton
                     label="Excluir"
-                    color="#D6456A"
+                    color={dangerColor}
                     disabled={isBusy}
                     onPress={() => void remove(date)}
                   />
@@ -220,7 +221,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   flex: { flex: 1 },
   button: { borderRadius: 12, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' },
-  buttonLabel: { color: '#ffffff', fontWeight: '600' },
+  buttonLabel: { fontWeight: '600' },
   dimmed: { opacity: 0.7 },
   input: { flex: 1, minWidth: 0, borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 16 },
 });
