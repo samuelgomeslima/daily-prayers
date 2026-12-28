@@ -74,9 +74,17 @@ async function getUserFromAuthorization(headerValue) {
   return { id: row.id, email: row.email };
 }
 
+// Azure Static Web Apps replaces the Authorization header on its way to the managed
+// functions, so clients send the session in X-Session-Token. Authorization still works locally.
+async function getUserFromRequest(request) {
+  const token = request.headers.get('x-session-token');
+  return getUserFromAuthorization(token ? `Bearer ${token}` : request.headers.get('authorization'));
+}
+
 module.exports = {
   findUserByEmail,
   createUser,
   updateSessionToken,
   getUserFromAuthorization,
+  getUserFromRequest,
 };

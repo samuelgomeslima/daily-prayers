@@ -6,7 +6,7 @@ import {
   getInfoAsync,
   readAsStringAsync,
   writeAsStringAsync,
-} from 'expo-file-system';
+} from 'expo-file-system/legacy';
 
 import { buildApiUrl, resolveApiBaseUrl } from '@/utils/api-endpoint';
 

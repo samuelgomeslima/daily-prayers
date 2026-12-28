@@ -1,31 +1,36 @@
 const { app } = require('@azure/functions');
 
-const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-const AVAILABLE_MODELS = new Set(['gpt-5-mini', 'gpt-4o-mini']);
-const DEFAULT_MODEL = (() => {
-  const configured = process.env.OPENAI_CHAT_MODEL;
-  if (typeof configured === 'string' && AVAILABLE_MODELS.has(configured)) {
-    return configured;
-  }
+const { requireUser, enforceDailyQuota } = require('../lib/ai-access');
+const { REASONING_EFFORT, resolveModel } = require('../lib/models');
+const { MAX_USER_MESSAGE_LENGTH, prepareChatMessages } = require('../lib/chat-messages');
 
-  return 'gpt-4o-mini';
-})();
+const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
+const MAX_COMPLETION_TOKENS = 4096;
+
+function errorResponse(status, message) {
+  return { status, jsonBody: { error: { message } } };
+}
 
 app.http('chat', {
-  methods: ['POST'],
+  methods: ['GET', 'POST'],
   authLevel: 'anonymous',
   handler: async (request, context) => {
-    if (!OPENAI_API_KEY) {
+    const apiKey = process.env.OPENAI_API_KEY;
+
+    if (!apiKey) {
       context.warn('Missing OPENAI_API_KEY environment variable.');
-      return {
-        status: 500,
-        jsonBody: {
-          error: {
-            message: 'The OpenAI API key is not configured on the server.',
-          },
-        },
-      };
+      return errorResponse(503, 'A IA não está configurada no servidor.');
+    }
+
+    // Availability check used by the settings screen. It never calls OpenAI.
+    if (request.method.toUpperCase() === 'GET') {
+      return { status: 200, jsonBody: { ok: true } };
+    }
+
+    const { user, response: refusal } = await requireUser(request, context);
+
+    if (refusal) {
+      return refusal;
     }
 
     let body;
@@ -34,32 +39,22 @@ app.http('chat', {
       body = await request.json();
     } catch (error) {
       context.warn('Failed to parse request body as JSON.', error);
-      return {
-        status: 400,
-        jsonBody: {
-          error: {
-            message: 'Invalid JSON payload in request body.',
-          },
-        },
-      };
+      return errorResponse(400, 'O corpo da requisição deve ser um JSON válido.');
     }
 
-    const { messages, temperature = 0.6, model: requestedModel } = body ?? {};
+    const messages = prepareChatMessages(body?.messages);
 
-    const model =
-      typeof requestedModel === 'string' && AVAILABLE_MODELS.has(requestedModel)
-        ? requestedModel
-        : DEFAULT_MODEL;
+    if (!messages) {
+      return errorResponse(
+        400,
+        `Envie uma pergunta com até ${MAX_USER_MESSAGE_LENGTH} caracteres.`
+      );
+    }
 
-    if (!Array.isArray(messages)) {
-      return {
-        status: 400,
-        jsonBody: {
-          error: {
-            message: 'The request body must include a "messages" array.',
-          },
-        },
-      };
+    const quotaRefusal = await enforceDailyQuota(user, context);
+
+    if (quotaRefusal) {
+      return quotaRefusal;
     }
 
     try {
@@ -67,39 +62,28 @@ app.http('chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${OPENAI_API_KEY}`,
+          Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model,
+          model: resolveModel(body.model, 'OPENAI_CHAT_MODEL'),
           messages,
-          temperature,
+          reasoning_effort: REASONING_EFFORT,
+          max_completion_tokens: MAX_COMPLETION_TOKENS,
         }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        context.warn('OpenAI API returned an error response.', data);
-        return {
-          status: response.status,
-          jsonBody: data,
-        };
+        // Provider errors stay in the log: a 401 here is about our key, not the user's session.
+        context.error('OpenAI API returned an error response.', response.status, data);
+        return errorResponse(502, 'A IA não conseguiu responder agora. Tente novamente em instantes.');
       }
 
-      return {
-        status: 200,
-        jsonBody: data,
-      };
+      return { status: 200, jsonBody: data };
     } catch (error) {
       context.error('Unexpected error calling OpenAI API.', error);
-      return {
-        status: 500,
-        jsonBody: {
-          error: {
-            message: 'Unable to contact the AI service right now. Please try again later.',
-          },
-        },
-      };
+      return errorResponse(502, 'Não foi possível contatar a IA agora. Tente novamente em instantes.');
     }
   },
 });

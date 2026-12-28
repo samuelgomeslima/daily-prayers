@@ -2,7 +2,7 @@ const { app } = require('@azure/functions');
 const { randomUUID } = require('node:crypto');
 
 const { query } = require('../lib/neon-client');
-const { getUserFromAuthorization } = require('../lib/auth-utils');
+const { getUserFromRequest } = require('../lib/auth-utils');
 
 function sanitizeText(value) {
   if (typeof value !== 'string') {
@@ -10,19 +10,6 @@ function sanitizeText(value) {
   }
 
   return value.trim();
-}
-
-async function ensureAuthenticated(request) {
-  const header = request.headers.get('authorization') ?? request.headers.get('Authorization');
-  const user = await getUserFromAuthorization(header);
-
-  if (!user) {
-    const error = new Error('Unauthorized');
-    error.statusCode = 401;
-    throw error;
-  }
-
-  return user;
 }
 
 app.http('notes', {
@@ -33,10 +20,18 @@ app.http('notes', {
     let user;
 
     try {
-      user = await ensureAuthenticated(request);
+      user = await getUserFromRequest(request);
     } catch (error) {
+      context.error('Failed to verify the session for notes.', error);
       return {
-        status: error.statusCode ?? 401,
+        status: 503,
+        jsonBody: { message: 'Não foi possível verificar sua conta agora. Tente novamente em instantes.' },
+      };
+    }
+
+    if (!user) {
+      return {
+        status: 401,
         jsonBody: { message: 'Você precisa estar autenticado para acessar as anotações.' },
       };
     }

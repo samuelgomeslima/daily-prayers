@@ -42,16 +42,16 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    ```
 
    - `OPENAI_API_KEY` (**required**) – server-side key used by every OpenAI call.
-   - `OPENAI_CHAT_MODEL` (optional) – defaults to `gpt-4o-mini`.
+   - `OPENAI_CHAT_MODEL` (optional) – defaults to `gpt-6-luna`.
    - `OPENAI_CATECHIST_AGENT_ID` (**required for the catechist assistant**) – ID of the workflow created in OpenAI.
-   - `OPENAI_CATECHIST_MODEL` (optional) – defaults to `gpt-4o-mini`.
+   - `OPENAI_CATECHIST_MODEL` (optional) – defaults to `gpt-6-luna`.
    - `OPENAI_CATECHIST_MAX_TOKENS` (optional) – defaults to `8192`.
    - `FILE_SEARCH_TOOL` (optional) – ID of a configured file search tool for the catechist agent.
-   - `OPENAI_TRANSCRIBE_MODEL` (optional) – defaults to `gpt-4o-mini-transcribe`.
-   - `OPENAI_PROXY_TOKEN` (optional) – token required to call the transcription proxy when set.
-   - `NEON_DATABASE_URL` (**required for the notas module when using direct SQL access**) – Postgres connection string provided by Neon (e.g. `postgres://USER:PASSWORD@ep-restful-12345.us-east-1.aws.neon.tech/neondb`).
-   - `NEON_DATA_API_URL` (optional) – Neon Data API endpoint such as `https://<your-endpoint>/neondb/rest/v1`. When this is set the API will automatically route all database reads and writes through Neon’s Data API instead of the classic SQL-over-HTTP endpoint.
-   - `NEON_DATA_API_KEY` (optional) – API key generated in the Neon dashboard. Required when `NEON_DATA_API_URL` is defined.
+   - `OPENAI_TRANSCRIBE_MODEL` (optional) – defaults to `gpt-transcribe`.
+   - `OPENAI_ALLOWED_MODELS` (optional) – comma-separated models that the app may request; defaults to `gpt-6-luna,gpt-6.1-terra`. Any other request uses the default model. To switch models without a new app version, set this, `OPENAI_CHAT_MODEL` and `OPENAI_CATECHIST_MODEL` to the new model.
+   - `AI_USER_DAILY_LIMIT` (optional) – AI requests per user per day (UTC); defaults to `50`.
+   - `AI_GLOBAL_DAILY_LIMIT` (optional) – AI requests per day for the whole app; defaults to `500`.
+   - `NEON_DATABASE_URL` (**required for accounts, notes and the AI assistants**) – Postgres connection string provided by Neon (e.g. `postgres://USER:PASSWORD@ep-restful-12345.us-east-1.aws.neon.tech/neondb`).
 
    > These Neon variables belong in `api/local.settings.json` (and your production environment configuration). They are included in `.env.example` as a reference checklist but are not read by the Expo client.
 
@@ -68,7 +68,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
    > Se preferir usar o console online da Neon, cole o conteúdo do arquivo `schema.sql` diretamente no editor SQL e execute o script.
 
-3. Defina as variáveis `NEON_DATABASE_URL` **ou** (`NEON_DATA_API_URL` + `NEON_DATA_API_KEY`) no ambiente das Azure Functions (localmente em `api/local.settings.json` e no portal do Azure/Static Web Apps para produção).
+3. Defina a variável `NEON_DATABASE_URL` no ambiente das Azure Functions (localmente em `api/local.settings.json` e no portal do Azure/Static Web Apps para produção).
 4. Configure `EXPO_PUBLIC_API_BASE_URL` apontando para a URL pública do aplicativo (a mesma utilizada para o chat). Se múltiplas variáveis forem definidas, o aplicativo usará, nesta ordem, `EXPO_PUBLIC_CHAT_BASE_URL`, depois `EXPO_PUBLIC_API_BASE_URL` e, por fim, `EXPO_PUBLIC_SITE_URL`. A aplicação móvel consumirá os endpoints REST abaixo:
 
    - `POST /api/users/register` – cria usuários e retorna o token de sessão;
@@ -78,11 +78,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    - `PUT /api/notes/{id}` – atualiza uma anotação existente pertencente ao usuário;
    - `DELETE /api/notes/{id}` – remove anotações do próprio usuário.
 
-Somente usuários autenticados podem criar, editar ou visualizar anotações. O token retornado pelos endpoints de cadastro/login deve ser enviado no cabeçalho `Authorization: Bearer <token>` em todas as operações relacionadas a notas.
-
-### Usando a Neon Data API
-
-Para um passo a passo completo de como habilitar o Data API, configurar variáveis de ambiente e testar consultas utilizando o endpoint REST, consulte o guia [api/NEON_DATA_API_GUIDE.md](api/NEON_DATA_API_GUIDE.md).
+Somente usuários autenticados podem criar, editar ou visualizar anotações. O token retornado pelos endpoints de cadastro/login deve ser enviado no cabeçalho `X-Session-Token` nas operações de notas e nos assistentes de IA. O Azure Static Web Apps substitui o cabeçalho `Authorization` antes de chamar as funções, por isso ele não é usado.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.

@@ -21,3 +21,14 @@ CREATE TABLE IF NOT EXISTS notes (
 
 CREATE INDEX IF NOT EXISTS notes_user_id_updated_at_idx
   ON notes (user_id, updated_at DESC);
+
+-- Daily AI request count per user, used to enforce the usage limits.
+CREATE TABLE IF NOT EXISTS ai_usage (
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  usage_date DATE NOT NULL,
+  request_count INTEGER NOT NULL,
+  PRIMARY KEY (user_id, usage_date)
+);
+
+CREATE INDEX IF NOT EXISTS ai_usage_usage_date_idx
+  ON ai_usage (usage_date);

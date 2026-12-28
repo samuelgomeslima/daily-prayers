@@ -1,6 +1,9 @@
 const { app } = require('@azure/functions');
 const { Agent, Runner, fileSearchTool } = require('@openai/agents');
 
+const { requireUser, enforceDailyQuota } = require('../lib/ai-access');
+const { REASONING_EFFORT, resolveModel } = require('../lib/models');
+
 const WORKFLOW_ID = process.env.OPENAI_CATECHIST_AGENT_ID ?? null;
 const FILE_SEARCH_TOOL = process.env.FILE_SEARCH_TOOL ?? null;
 
@@ -15,16 +18,7 @@ const fileSearch =
     ? fileSearchTool(configuredFileSearchTools)
     : null;
 
-const AVAILABLE_MODELS = new Set(['gpt-5-mini', 'gpt-4o-mini']);
-
-const DEFAULT_MODEL = (() => {
-  const configured = process.env.OPENAI_CATECHIST_MODEL;
-  if (typeof configured === 'string' && AVAILABLE_MODELS.has(configured)) {
-    return configured;
-  }
-
-  return 'gpt-4o-mini';
-})();
+const MAX_QUESTION_LENGTH = 4000;
 
 const DEFAULT_MAX_TOKENS = 8192;
 
@@ -236,10 +230,9 @@ const createCatechistAgent = (model) =>
     model,
     tools: fileSearch ? [fileSearch] : [],
     modelSettings: {
-      temperature: 1,
-      topP: 1,
       maxTokens: MAX_TOKENS,
       store: true,
+      providerData: { reasoning: { effort: REASONING_EFFORT } },
     },
   });
 
@@ -255,9 +248,7 @@ function getAgentForModel(model) {
   return agent;
 }
 
-const defaultAgent = getAgentForModel(DEFAULT_MODEL);
-
-const runWorkflow = async (workflow, agent = defaultAgent) => {
+const runWorkflow = async (workflow, agent) => {
   if (!workflow || typeof workflow.input_as_text !== 'string') {
     throw new Error('workflow.input_as_text must be a string.');
   }
@@ -297,11 +288,9 @@ const runWorkflow = async (workflow, agent = defaultAgent) => {
     ? { conversationId: providedConversationId }
     : undefined;
 
-  const agentToUse = agent ?? defaultAgent;
-
   const agentResult = runOptions
-    ? await runner.run(agentToUse, [...conversationHistory], runOptions)
-    : await runner.run(agentToUse, [...conversationHistory]);
+    ? await runner.run(agent, [...conversationHistory], runOptions)
+    : await runner.run(agent, [...conversationHistory]);
 
   if (agentResult?.newItems?.length) {
     conversationHistory.push(
@@ -367,6 +356,12 @@ app.http('catechistAgent', {
   authLevel: 'anonymous',
   route: 'catechist-agent',
   handler: async (request, context) => {
+    const { user, response: refusal } = await requireUser(request, context);
+
+    if (refusal) {
+      return refusal;
+    }
+
     let body;
 
     try {
@@ -405,21 +400,33 @@ app.http('catechistAgent', {
       };
     }
 
+    if (inputText.length > MAX_QUESTION_LENGTH) {
+      return {
+        status: 400,
+        jsonBody: {
+          error: {
+            code: 'question_too_long',
+            message: `Envie uma pergunta com até ${MAX_QUESTION_LENGTH} caracteres.`,
+          },
+        },
+      };
+    }
+
+    const quotaRefusal = await enforceDailyQuota(user, context);
+
+    if (quotaRefusal) {
+      return quotaRefusal;
+    }
+
     try {
       const normalizedConversationId =
         typeof conversationId === 'string' && conversationId.trim().length > 0
           ? conversationId.trim()
           : null;
 
-      const resolvedModel =
-        typeof requestedModel === 'string' && AVAILABLE_MODELS.has(requestedModel)
-          ? requestedModel
-          : DEFAULT_MODEL;
-
-      const agent =
-        resolvedModel === DEFAULT_MODEL
-          ? defaultAgent
-          : getAgentForModel(resolvedModel);
+      const agent = getAgentForModel(
+        resolveModel(requestedModel, 'OPENAI_CATECHIST_MODEL')
+      );
 
       const result = await runWorkflow(
         {

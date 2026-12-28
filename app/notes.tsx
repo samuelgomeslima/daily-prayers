@@ -132,7 +132,7 @@ export default function NotesScreen() {
     try {
       const response = await fetch(notesEndpoint, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          'X-Session-Token': token,
         },
       });
 
@@ -208,7 +208,7 @@ export default function NotesScreen() {
         method: isEditing ? 'PUT' : 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          'X-Session-Token': token,
         },
         body: JSON.stringify({ title: normalizedTitle, content: normalizedContent }),
       });
@@ -260,7 +260,7 @@ export default function NotesScreen() {
         const response = await fetch(`${notesEndpoint}/${encodeURIComponent(id)}`, {
           method: 'DELETE',
           headers: {
-            Authorization: `Bearer ${token}`,
+            'X-Session-Token': token,
           },
         });
 
@@ -434,9 +434,9 @@ export default function NotesScreen() {
             lightColor={Colors.light.surface}
             darkColor={Colors.dark.surface}>
             <ThemedText type="title" style={styles.screenTitle}>
-              {authMode === 'login' ? 'Acesse suas anotações' : 'Crie sua conta gratuita'}
+              {authMode === 'login' ? 'Acesse sua conta' : 'Crie sua conta gratuita'}
             </ThemedText>
-            <ThemedText style={[styles.lead, { color: mutedText }]}>Somente usuários autenticados podem salvar anotações no servidor seguro.</ThemedText>
+            <ThemedText style={[styles.lead, { color: mutedText }]}>Sua conta guarda suas anotações e dá acesso aos assistentes de IA.</ThemedText>
             <TextInput
               value={authEmail}
               onChangeText={setAuthEmail}
