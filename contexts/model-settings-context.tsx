@@ -19,7 +19,7 @@ import {
 const STORAGE_KEY = '@daily-prayers/model-settings';
 const STORAGE_FILE = 'model-settings.json';
 
-export const AVAILABLE_MODELS = ['gpt-5-mini', 'gpt-4o-mini'] as const;
+export const AVAILABLE_MODELS = ['gpt-6-luna', 'gpt-6.1-terra'] as const;
 
 export type ModelOption = (typeof AVAILABLE_MODELS)[number];
 
@@ -38,8 +38,8 @@ type ModelSettingsContextValue = {
 };
 
 const DEFAULT_SETTINGS: ModelSettingsState = {
-  catechistModel: 'gpt-4o-mini',
-  chatModel: 'gpt-4o-mini',
+  catechistModel: 'gpt-6-luna',
+  chatModel: 'gpt-6-luna',
 };
 
 const ModelSettingsContext = createContext<ModelSettingsContextValue | undefined>(

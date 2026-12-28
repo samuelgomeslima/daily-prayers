@@ -14,9 +14,11 @@ import {
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
 import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
+import { SignInPrompt } from '@/components/sign-in-prompt';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
+import { useAuth } from '@/contexts/auth-context';
 import { useModelSettings } from '@/contexts/model-settings-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
@@ -185,6 +187,12 @@ const mapErrorToFriendlyMessage = (error: unknown) => {
 
   const message = error instanceof Error ? error.message : String(error);
   const normalized = message.toLowerCase();
+  const status = (error as RetryableError).status;
+
+  // The server writes these messages for the user: sign-in, daily limit, question too long.
+  if (status === 401 || status === 429 || normalized.includes('envie uma pergunta com até')) {
+    return message;
+  }
 
   if (normalized.includes('unable to contact the catechist agent')) {
     return 'O Assistente Catequista está indisponível no momento. Tente novamente em instantes.';
@@ -302,12 +310,13 @@ export default function CatechistScreen() {
 
   const palette = Colors[colorScheme];
   const { catechistModel } = useModelSettings();
+  const { token, isInitializing, signOut } = useAuth();
 
   const sendMessageFromText = useCallback(
     async (rawText: string) => {
       const trimmed = rawText.trim();
 
-      if (!trimmed) {
+      if (!trimmed || !token) {
         return false;
       }
 
@@ -361,6 +370,7 @@ export default function CatechistScreen() {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
+                  'X-Session-Token': token,
                 },
                 body: JSON.stringify({
                   input_as_text: trimmed,
@@ -368,6 +378,10 @@ export default function CatechistScreen() {
                   model: catechistModel,
                 }),
               });
+
+              if (response.status === 401) {
+                await signOut();
+              }
 
               if (!response.ok) {
                 let message = 'Não foi possível obter uma resposta do Assistente Catequista no momento.';
@@ -389,7 +403,7 @@ export default function CatechistScreen() {
                 }
 
                 const httpError = new Error(message) as RetryableError;
-                httpError.retryable = response.status >= 500 || response.status === 429;
+                httpError.retryable = response.status >= 500;
                 httpError.status = response.status;
                 throw httpError;
               }
@@ -480,7 +494,7 @@ export default function CatechistScreen() {
         setIsSending(false);
       }
     },
-    [catechistModel, conversationId]
+    [catechistModel, conversationId, signOut, token]
   );
 
   const sendMessage = useCallback(async () => {
@@ -558,37 +572,43 @@ export default function CatechistScreen() {
                 backgroundColor: palette.background,
               },
             ]}>
-            <TextInput
-              value={input}
-              onChangeText={setInput}
-              placeholder="Pergunte algo sobre a fé católica..."
-              placeholderTextColor={colorScheme === 'dark' ? '#8C96D1' : '#7D84B8'}
-              style={[
-                styles.textInput,
-                {
-                  borderColor: `${palette.border}A6`,
-                  backgroundColor: palette.surface,
-                  color: palette.text,
-                },
-              ]}
-              multiline
-              editable={!isBusy}
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Enviar mensagem"
-              accessibilityHint="Toque duas vezes para enviar sua mensagem."
-              onPress={sendMessage}
-              disabled={isBusy || trimmedInput.length === 0}
-              style={({ pressed }) => [
-                styles.sendButton,
-                {
-                  backgroundColor: isBusy ? `${palette.tint}66` : palette.tint,
-                  opacity: pressed ? 0.9 : 1,
-                },
-              ]}>
-              <MaterialIcons name="arrow-forward" size={24} color="#fff" />
-            </Pressable>
+            {token ? (
+              <>
+                <TextInput
+                  value={input}
+                  onChangeText={setInput}
+                  placeholder="Pergunte algo sobre a fé católica..."
+                  placeholderTextColor={colorScheme === 'dark' ? '#8C96D1' : '#7D84B8'}
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor: `${palette.border}A6`,
+                      backgroundColor: palette.surface,
+                      color: palette.text,
+                    },
+                  ]}
+                  multiline
+                  editable={!isBusy}
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Enviar mensagem"
+                  accessibilityHint="Toque duas vezes para enviar sua mensagem."
+                  onPress={sendMessage}
+                  disabled={isBusy || trimmedInput.length === 0}
+                  style={({ pressed }) => [
+                    styles.sendButton,
+                    {
+                      backgroundColor: isBusy ? `${palette.tint}66` : palette.tint,
+                      opacity: pressed ? 0.9 : 1,
+                    },
+                  ]}>
+                  <MaterialIcons name="arrow-forward" size={24} color="#fff" />
+                </Pressable>
+              </>
+            ) : isInitializing ? null : (
+              <SignInPrompt />
+            )}
           </View>
         </ThemedView>
       </KeyboardAvoidingView>

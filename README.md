@@ -42,13 +42,14 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    ```
 
    - `OPENAI_API_KEY` (**required**) – server-side key used by every OpenAI call.
-   - `OPENAI_CHAT_MODEL` (optional) – defaults to `gpt-4o-mini`.
+   - `OPENAI_CHAT_MODEL` (optional) – defaults to `gpt-6-luna`.
    - `OPENAI_CATECHIST_AGENT_ID` (**required for the catechist assistant**) – ID of the workflow created in OpenAI.
-   - `OPENAI_CATECHIST_MODEL` (optional) – defaults to `gpt-4o-mini`.
+   - `OPENAI_CATECHIST_MODEL` (optional) – defaults to `gpt-6-luna`.
    - `OPENAI_CATECHIST_MAX_TOKENS` (optional) – defaults to `8192`.
    - `FILE_SEARCH_TOOL` (optional) – ID of a configured file search tool for the catechist agent.
-   - `OPENAI_TRANSCRIBE_MODEL` (optional) – defaults to `gpt-4o-mini-transcribe`.
-   - `OPENAI_PROXY_TOKEN` (optional) – token required to call the transcription proxy when set.
+   - `OPENAI_TRANSCRIBE_MODEL` (optional) – defaults to `gpt-transcribe`.
+   - `OPENAI_ALLOWED_MODELS` (optional) – comma-separated models that the app may request; defaults to `gpt-6-luna,gpt-6.1-terra`. Any other request uses the default model. To switch models without a new app version, set this, `OPENAI_CHAT_MODEL` and `OPENAI_CATECHIST_MODEL` to the new model.
+   - `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (optional) – only needed to check sessions against another Supabase project.
 
 ### Contas, terços e anotações (Supabase)
 
@@ -57,7 +58,7 @@ O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabas
 - As tabelas e funções estão em [`supabase/migrations`](supabase/migrations). Toda mudança no banco deve entrar como uma nova migração.
 - A URL e a chave publicável já estão em [`utils/supabase.ts`](utils/supabase.ts); elas são públicas por natureza. Para usar outro projeto, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - O envio de e-mails padrão do Supabase só entrega para membros da organização. Por isso, em **Authentication → Sign In / Providers → Email**, a opção **Confirm email** precisa ficar desligada, ou é preciso configurar um servidor SMTP próprio.
-- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`.
+- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.
