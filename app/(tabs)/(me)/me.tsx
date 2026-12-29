@@ -21,6 +21,12 @@ export default function MeScreen() {
           href="/notes"
         />
         <LinkRow
+          icon="calendar"
+          title="Retrospectiva do mês"
+          description="Suas orações, terços e missas em poucas linhas"
+          href="/month-review"
+        />
+        <LinkRow
           icon="gearshape.fill"
           title="Configurações"
           description="Tema claro ou escuro"

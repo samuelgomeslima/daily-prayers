@@ -10,6 +10,7 @@ export default function MeLayout() {
       <Stack.Screen name="me" options={{ title: 'Meu espaço', headerShown: false }} />
       <Stack.Screen name="account" options={{ title: 'Minha conta' }} />
       <Stack.Screen name="notes" options={{ title: 'Anotações' }} />
+      <Stack.Screen name="month-review" options={{ title: 'Retrospectiva do mês' }} />
       <Stack.Screen name="settings" options={{ title: 'Configurações' }} />
     </AreaStack>
   );
