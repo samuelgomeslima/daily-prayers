@@ -1,0 +1,195 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { MAX_RECORDING_SECONDS, toWav, transcribe } from '@/utils/voice';
+
+export type VoiceStatus = 'idle' | 'starting' | 'recording' | 'transcribing' | 'failed';
+
+const NO_SPEECH = 'Não ouvi nenhuma fala. Confira o microfone e grave de novo.';
+
+function describeMicrophoneError(error: unknown) {
+  const name = error instanceof Error ? error.name : '';
+
+  if (name === 'NotAllowedError') {
+    return 'O microfone está bloqueado. Libere o acesso nas configurações do navegador e tente de novo.';
+  }
+
+  return name === 'NotFoundError'
+    ? 'Nenhum microfone foi encontrado neste aparelho.'
+    : 'Não foi possível usar o microfone. Feche outros aplicativos que o estejam usando e tente de novo.';
+}
+
+/** Records in the browser and transcribes. The audio only lives in memory, until it is text. */
+export function useVoiceRecorder(onText: (text: string) => void) {
+  const [status, setStatus] = useState<VoiceStatus>('idle');
+  const [seconds, setSeconds] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+
+  const onTextRef = useRef(onText);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const audioRef = useRef<Blob | null>(null);
+  // Changes when the recording is discarded or the screen closes: older answers are ignored.
+  const attemptRef = useRef(0);
+
+  useEffect(() => {
+    onTextRef.current = onText;
+  }, [onText]);
+
+  const send = useCallback(async () => {
+    const attempt = attemptRef.current;
+    const isCurrent = () => attemptRef.current === attempt;
+    setStatus('transcribing');
+    setError(null);
+
+    try {
+      const text = audioRef.current ? await transcribe(audioRef.current) : '';
+
+      if (isCurrent()) {
+        audioRef.current = null;
+        setStatus('idle');
+
+        if (text) {
+          onTextRef.current(text);
+        } else {
+          setError(NO_SPEECH);
+        }
+      }
+    } catch (failure) {
+      if (isCurrent()) {
+        // The audio is kept, so that nobody has to say everything again.
+        setStatus('failed');
+        setError(failure instanceof Error ? failure.message : 'Não foi possível transcrever agora.');
+      }
+    }
+  }, []);
+
+  const discard = useCallback(() => {
+    attemptRef.current += 1;
+    audioRef.current = null;
+
+    if (recorderRef.current?.state === 'recording') {
+      recorderRef.current.stop();
+    }
+
+    setStatus('idle');
+    setError(null);
+  }, []);
+
+  const start = useCallback(async () => {
+    const attempt = (attemptRef.current += 1);
+    const isCurrent = () => attemptRef.current === attempt;
+    setError(null);
+
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setError('Este navegador não grava áudio. Abra o app no Chrome, no Safari ou no Edge.');
+      return;
+    }
+
+    setStatus('starting');
+    let stream: MediaStream | null = null;
+
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const tracks = stream.getTracks();
+
+      if (!isCurrent()) {
+        tracks.forEach((track) => track.stop());
+        return;
+      }
+
+      const recorder = new MediaRecorder(stream);
+      const chunks: Blob[] = [];
+      // Without this, phones turn the screen off and stop the recording.
+      const screenLock = navigator.wakeLock?.request('screen').catch(() => null);
+
+      recorder.ondataavailable = ({ data }) => chunks.push(data);
+      // Also runs when the browser ends the recording by itself, as in a phone call.
+      recorder.onstop = async () => {
+        tracks.forEach((track) => track.stop());
+        void screenLock?.then((lock) => lock?.release());
+
+        if (!isCurrent()) {
+          return;
+        }
+
+        setStatus('transcribing');
+
+        try {
+          const wav = await toWav(new Blob(chunks, { type: recorder.mimeType }));
+
+          if (!isCurrent()) {
+            return;
+          }
+
+          if (!wav) {
+            setStatus('idle');
+            setError(NO_SPEECH);
+            return;
+          }
+
+          audioRef.current = wav;
+        } catch (failure) {
+          console.warn('Não foi possível ler a gravação.', failure);
+
+          if (isCurrent()) {
+            setStatus('idle');
+            setError('Não foi possível ler a gravação. Grave de novo.');
+          }
+          return;
+        }
+
+        void send();
+      };
+
+      recorderRef.current = recorder;
+      recorder.start();
+      setSeconds(0);
+      setStatus('recording');
+    } catch (failure) {
+      stream?.getTracks().forEach((track) => track.stop());
+
+      if (isCurrent()) {
+        setStatus('idle');
+        setError(describeMicrophoneError(failure));
+      }
+    }
+  }, [send]);
+
+  const stop = useCallback(() => {
+    if (recorderRef.current?.state === 'recording') {
+      recorderRef.current.stop();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (status !== 'recording') {
+      return;
+    }
+
+    const startedAt = Date.now();
+    const timer = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      setSeconds(Math.min(elapsed, MAX_RECORDING_SECONDS));
+
+      if (elapsed >= MAX_RECORDING_SECONDS) {
+        stop();
+      }
+    }, 250);
+
+    return () => clearInterval(timer);
+  }, [status, stop]);
+
+  // Leaving the screen turns the microphone off and forgets the audio.
+  useEffect(
+    () => () => {
+      attemptRef.current += 1;
+      audioRef.current = null;
+
+      if (recorderRef.current?.state === 'recording') {
+        recorderRef.current.stop();
+      }
+    },
+    [],
+  );
+
+  return { status, seconds, error, start, stop, retry: send, discard };
+}

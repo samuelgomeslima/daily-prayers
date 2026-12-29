@@ -51,7 +51,7 @@ O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabas
 - A URL e a chave publicável já estão em [`utils/supabase.ts`](utils/supabase.ts); elas são públicas por natureza. Para usar outro projeto, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - O envio de e-mails padrão do Supabase só entrega para membros da organização. Por isso, em **Authentication → Sign In / Providers → Email**, a opção **Confirm email** precisa ficar desligada, ou é preciso configurar um servidor SMTP próprio.
 - Da tela de confissão, só as datas e a opção do lembrete vão para o banco. As marcações do exame de consciência ficam apenas no aparelho e não devem ser enviadas ao Supabase nem à IA.
-- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`: 20 perguntas por pessoa e 100 no total por dia, e 10 mil no total por mês, o que mantém o gasto abaixo de 50 dólares por mês mesmo no plano pago do Groq. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
+- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`: 20 pedidos por pessoa e 100 no total por dia, e 10 mil no total por mês, o que mantém o gasto abaixo de 50 dólares por mês mesmo no plano pago do Groq. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.
@@ -86,6 +86,13 @@ You can start developing by editing the files inside the **app** directory. This
 - A chave fica em `GROQ_API_KEY`, nas variáveis do Azure Static Web Apps. `GROQ_MODEL` é opcional. O plano gratuito aceita 100 pedidos por dia e 8 mil tokens por minuto, para o app todo.
 - Cada documento é um arquivo em `api/src/data/library`, com `passages` de `ref`, `section`, `text` e, quando a norma mudou, `note`. Só entram textos em domínio público ou com autorização escrita. Os textos do site do Vaticano, como o Catecismo atual e as encíclicas recentes, exigem essa autorização.
 - O Catecismo de São Pio X (1912) foi traduzido do italiano por IA e precisa de revisão. As perguntas deixadas de fora estão no campo `omitted`.
+
+### Áudio nas anotações e no plano de vida
+
+- `POST /api/transcribe` recebe até 3 minutos de áudio e devolve o texto, com o `whisper-large-v3-turbo` no Groq. O navegador converte a gravação para WAV mono de 16 kHz ([`utils/voice.ts`](utils/voice.ts)). Nesse formato o tamanho do arquivo diz a duração, que é o que o Groq cobra, e o servidor recusa qualquer outro.
+- `POST /api/life-plan` recebe o texto e o plano atual e devolve mudanças sugeridas pelo gpt-oss ([`api/src/lib/life-plan.js`](api/src/lib/life-plan.js)). Com `isRoutine`, a pessoa conta a rotina dela e o modelo sugere um plano inicial; o app só oferece isso com o plano vazio. A função não grava nada: a pessoa confere as mudanças e o app salva as que ela escolher.
+- As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_quota()`, um pedido cada. Um plano por áudio gasta dois pedidos. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
+- O áudio fica só na memória e não é guardado pelo app. A gravação funciona no navegador; nos aplicativos nativos, o botão não aparece.
 
 ### Recursos oficiais do Vaticano
 

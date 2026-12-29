@@ -1,0 +1,89 @@
+import { useEffect } from 'react';
+import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { Button } from '@/components/ui/button';
+import { spacing } from '@/constants/spacing';
+import { usePalette } from '@/hooks/use-palette';
+import { useVoiceRecorder } from '@/hooks/use-voice-recorder';
+import { MAX_RECORDING_SECONDS } from '@/utils/voice';
+
+type VoiceInputProps = {
+  label: string;
+  onText: (text: string) => void;
+  /** True from the moment the recording starts until its text arrives or it is discarded. */
+  onBusyChange?: (isBusy: boolean) => void;
+};
+
+const formatSeconds = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
+/** Records a voice message and hands over its text. Only in the browser, for now. */
+export function VoiceInput(props: VoiceInputProps) {
+  return Platform.OS === 'web' ? <BrowserVoiceInput {...props} /> : null;
+}
+
+function BrowserVoiceInput({ label, onText, onBusyChange }: VoiceInputProps) {
+  const palette = usePalette();
+  const { status, seconds, error, start, stop, retry, discard } = useVoiceRecorder(onText);
+  const isBusy = status !== 'idle';
+
+  useEffect(() => {
+    onBusyChange?.(isBusy);
+  }, [isBusy, onBusyChange]);
+
+  return (
+    <View style={styles.container}>
+      {error ? (
+        <ThemedText accessibilityRole="alert" tone="danger" style={styles.note}>
+          {error}
+        </ThemedText>
+      ) : null}
+
+      {status === 'idle' ? (
+        <Button variant="outline" label={label} onPress={() => void start()} />
+      ) : status === 'recording' ? (
+        <>
+          <View style={styles.line}>
+            <View style={[styles.dot, { backgroundColor: palette.danger }]} />
+            <ThemedText accessibilityLabel="Gravando">
+              Gravando: {formatSeconds(seconds)} de {formatSeconds(MAX_RECORDING_SECONDS)}
+            </ThemedText>
+          </View>
+          <Button label="Parar e transcrever" onPress={stop} />
+          <Button variant="outline" label="Descartar" onPress={discard} />
+        </>
+      ) : status === 'failed' ? (
+        <>
+          <Button label="Tentar transcrever de novo" onPress={() => void retry()} />
+          <Button variant="outline" label="Descartar áudio" onPress={discard} />
+        </>
+      ) : (
+        <View style={styles.line} accessibilityLiveRegion="polite">
+          <ActivityIndicator color={palette.tint} />
+          <ThemedText tone="textMuted">
+            {status === 'starting' ? 'Abrindo o microfone...' : 'Transcrevendo...'}
+          </ThemedText>
+        </View>
+      )}
+
+      <ThemedText tone="textMuted" style={styles.note}>
+        Até 3 minutos por áudio. Uma IA externa, no Groq, faz a transcrição e pode errar. O app não
+        guarda o áudio.
+      </ThemedText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { gap: spacing.sm },
+  line: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+  },
+  dot: { width: 12, height: 12, borderRadius: 6 },
+  note: { fontSize: 13, lineHeight: 18 },
+});
