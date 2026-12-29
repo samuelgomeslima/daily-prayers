@@ -24,6 +24,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Os dias em que você foi à missa.',
       'As datas das suas confissões e se o lembrete está ligado. Os pecados nunca vão para a conta.',
       'O número da sua conversa com o bot do Telegram, se você o conectar para receber o lembrete mensal, e quando cada lembrete foi enviado.',
+      'As respostas da IA que você denunciar, com o seu comentário. Na Doutrina, a pergunta vai junto. Quem mantém o app lê essas denúncias.',
       'Quantas vezes por dia você usou a IA, para respeitar o limite de uso.',
     ],
   },
@@ -32,14 +33,14 @@ export const PRIVACY_POLICY: PolicySection[] = [
     paragraphs: [],
     items: [
       'O exame de consciência: o que você marcou e escreveu nele nunca sai do aparelho.',
-      'O tema escolhido e a última retrospectiva de cada mês.',
+      'O tema escolhido, a sua permissão para o uso da IA e a última retrospectiva de cada mês.',
       'Uma cópia do que você marca, para o app funcionar sem internet. Sem conta, ela fica só ali. Se você entrar em uma conta nesse aparelho, ela passa para essa conta.',
     ],
   },
   {
     title: 'O que vai para a inteligência artificial',
     paragraphs: [
-      'Alguns recursos usam a IA de uma empresa externa, a Groq, dos Estados Unidos. Eles só enviam algo quando você os usa. O app não envia seu nome nem seu e-mail à Groq, e o servidor do app não guarda o conteúdo enviado.',
+      'Alguns recursos usam a IA de uma empresa externa, a Groq, dos Estados Unidos. O app pede sua permissão antes do primeiro uso, e você pode retirá-la em Configurações. Eles só enviam algo quando você os usa. O app não envia seu nome nem seu e-mail à Groq, e o servidor do app não guarda o conteúdo enviado.',
     ],
     items: [
       'Doutrina: a pergunta que você escreveu.',

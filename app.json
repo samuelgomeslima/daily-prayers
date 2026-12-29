@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "daily-prayers",
+    "name": "Daily Prayers",
     "slug": "daily-prayers",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -9,9 +9,17 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "bundleIdentifier": "br.com.santificaivos.app",
       "supportsTablet": true
     },
     "android": {
+      "package": "br.com.santificaivos.app",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#173A63",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

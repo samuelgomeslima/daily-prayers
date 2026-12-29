@@ -4,8 +4,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ReminderSettings } from '@/components/reminder-settings';
 import { ThemedText } from '@/components/themed-text';
+import { Button } from '@/components/ui/button';
 import { RowGroup } from '@/components/ui/link-row';
 import { spacing } from '@/constants/spacing';
+import { useAiConsent } from '@/contexts/ai-consent-context';
 import { type ThemePreference, useThemeSettings } from '@/contexts/theme-context';
 import { usePalette } from '@/hooks/use-palette';
 
@@ -21,6 +23,7 @@ const THEMES: { value: ThemePreference; label: string; description?: string }[] 
 
 export default function SettingsScreen() {
   const { preference, setPreference, isLoading } = useThemeSettings();
+  const { hasConsent, withdraw } = useAiConsent();
   const palette = usePalette();
 
   return (
@@ -57,6 +60,17 @@ export default function SettingsScreen() {
         A cor principal acompanha o tempo litúrgico e muda sozinha.
       </ThemedText>
       <ReminderSettings />
+      {hasConsent ? (
+        <>
+          <ThemedText type="subtitle" accessibilityRole="header">
+            Inteligência artificial
+          </ThemedText>
+          <ThemedText style={styles.description}>
+            Você permitiu, neste aparelho, que o app envie seus pedidos à IA da Groq.
+          </ThemedText>
+          <Button variant="outline" label="Retirar a permissão" onPress={withdraw} />
+        </>
+      ) : null}
     </ParallaxScrollView>
   );
 }

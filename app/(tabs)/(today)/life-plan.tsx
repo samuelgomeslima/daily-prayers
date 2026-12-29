@@ -145,7 +145,7 @@ export default function LifePlanScreen() {
         </Pressable>
         <Button
           variant="outline"
-          label={practices.length === 0 ? 'Montar o plano com a IA' : 'Atualizar o plano por áudio'}
+          label={practices.length === 0 ? 'Montar o plano com a IA' : 'Atualizar o plano com a IA'}
           onPress={() => setIsAssistantOpen(true)}
         />
 

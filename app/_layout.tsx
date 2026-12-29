@@ -13,6 +13,7 @@ import { type ReactNode, useEffect } from 'react';
 import { Platform } from 'react-native';
 import 'react-native-reanimated';
 
+import { AiConsentProvider } from '@/contexts/ai-consent-context';
 import { AuthProvider } from '@/contexts/auth-context';
 import { DevotionProvider } from '@/contexts/devotion-context';
 import { LiturgicalProvider } from '@/contexts/liturgical-context';
@@ -42,7 +43,9 @@ export default function RootLayout() {
 function AccountProviders({ children }: { children: ReactNode }) {
   return (
     <AuthProvider>
-      <DevotionProvider>{children}</DevotionProvider>
+      <AiConsentProvider>
+        <DevotionProvider>{children}</DevotionProvider>
+      </AiConsentProvider>
     </AuthProvider>
   );
 }

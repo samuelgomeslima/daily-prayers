@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { AiConsent } from '@/components/ai-consent';
 import { AuthForm } from '@/components/auth-form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -18,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { VoiceInput } from '@/components/voice-input';
 import { CONTENT_WIDTH } from '@/constants/spacing';
 import { Colors } from '@/constants/theme';
+import { useAiConsent } from '@/contexts/ai-consent-context';
 import { useAuth } from '@/contexts/auth-context';
 import { MAX_SEARCH_LENGTH, useNotesSearch } from '@/hooks/use-notes-search';
 import { usePalette } from '@/hooks/use-palette';
@@ -214,6 +216,7 @@ export default function NotesScreen() {
     [editingNoteId, resetForm],
   );
 
+  const { hasConsent: hasAiConsent } = useAiConsent();
   const {
     results: meaningResults,
     notice: searchNotice,
@@ -383,7 +386,7 @@ export default function NotesScreen() {
                 accessibilityLabel="Pesquisar anotações"
                 returnKeyType="search"
                 maxLength={MAX_SEARCH_LENGTH}
-                onSubmitEditing={() => void searchByMeaning()}
+                onSubmitEditing={() => hasAiConsent && void searchByMeaning()}
               />
               {searchTerm.trim() && notes.length > 0 ? (
                 <View style={styles.meaningSearch} accessibilityLiveRegion="polite">
@@ -407,11 +410,15 @@ export default function NotesScreen() {
                     </>
                   ) : (
                     <>
-                      <Button
+                      <AiConsent
                         label="Buscar pelo sentido"
-                        variant="outline"
-                        onPress={() => void searchByMeaning()}
-                      />
+                        sends="Ela recebe só o que você escreve na busca. Suas anotações não vão.">
+                        <Button
+                          label="Buscar pelo sentido"
+                          variant="outline"
+                          onPress={() => void searchByMeaning()}
+                        />
+                      </AiConsent>
                       <ThemedText tone="textMuted" style={styles.searchNote}>
                         Encontra também anotações que falam do assunto com outras palavras. Só o que
                         você escreve na busca vai para um serviço externo de IA. Suas anotações não vão.

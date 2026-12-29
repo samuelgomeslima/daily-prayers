@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
+import { AiConsent } from '@/components/ai-consent';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
@@ -20,7 +21,11 @@ const formatSeconds = (seconds: number) =>
 
 /** Records a voice message and hands over its text. Only in the browser, for now. */
 export function VoiceInput(props: VoiceInputProps) {
-  return Platform.OS === 'web' ? <BrowserVoiceInput {...props} /> : null;
+  return Platform.OS === 'web' ? (
+    <AiConsent label={props.label} sends="Ela recebe a gravação, para virar texto.">
+      <BrowserVoiceInput {...props} />
+    </AiConsent>
+  ) : null;
 }
 
 function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInputProps) {
