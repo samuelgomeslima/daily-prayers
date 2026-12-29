@@ -10,10 +10,10 @@ function deny(status, code, message) {
 }
 
 const signInRequired = () =>
-  deny(401, 'unauthorized', 'Entre na sua conta para usar os assistentes de IA.');
+  deny(401, 'unauthorized', 'Entre na sua conta para usar os recursos de IA.');
 
 /**
- * Checks the session and counts one request against the daily limits, which live in the
+ * Checks the session and counts one request against the limits, which live in the
  * database. Returns null to go on, or the response that must be sent instead. Call it last,
  * right before the paid request. Fails closed: when in doubt, nobody reaches the AI.
  *
@@ -50,7 +50,7 @@ async function authorizeAiRequest(request, context) {
     }
 
     if (allowed === false) {
-      return deny(429, 'daily_limit', 'O limite diário de perguntas foi atingido. Tente novamente amanhã.');
+      return deny(429, 'daily_limit', 'O limite de perguntas foi atingido. Tente novamente amanhã.');
     }
 
     context.error('Unexpected answer from consume_ai_quota.', response.status);

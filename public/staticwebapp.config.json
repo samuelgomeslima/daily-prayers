@@ -10,12 +10,12 @@
     },
     {
       "route": "/catechist",
-      "redirect": "/",
+      "redirect": "/doctrine",
       "statusCode": 302
     },
     {
       "route": "/chat",
-      "redirect": "/",
+      "redirect": "/doctrine",
       "statusCode": 302
     }
   ]
