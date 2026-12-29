@@ -47,7 +47,7 @@ export function useReminderChannels() {
     setData({ userId, channels: channels as Channels });
   }, [userId]);
 
-  /** Runs one change. Returns its data, or null when it fails. */
+  /** Runs one change. Returns its data, or null when it fails or the account changed. */
   const change = async <T,>(
     action: (id: string) => PromiseLike<{ data: T | null; error: unknown }>,
   ): Promise<T | null> => {
@@ -66,10 +66,15 @@ export function useReminderChannels() {
       }
 
       await reload();
-      return result.data;
+      // The link of one account must never show on the screen of another.
+      return activeUserRef.current === userId ? result.data : null;
     } catch (caught) {
       console.warn('Não foi possível mudar os lembretes.', caught);
-      setHasError(true);
+
+      if (activeUserRef.current === userId) {
+        setHasError(true);
+      }
+
       return null;
     } finally {
       setIsBusy(false);

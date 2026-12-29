@@ -10,6 +10,8 @@ import { useAuth } from '@/contexts/auth-context';
 import { usePalette } from '@/hooks/use-palette';
 import { useReminderChannels } from '@/hooks/use-reminder-channels';
 
+// A little less than the 15 minutes that create_telegram_link() gives.
+const TELEGRAM_LINK_MS = 14 * 60 * 1000;
 const TITLE = 'Lembrete mensal de confissão';
 // Only the web version paints the active thumb with a color of its own.
 const WEB_SWITCH_PROPS = Platform.OS === 'web' ? { activeThumbColor: '#ffffff' } : {};
@@ -42,6 +44,16 @@ export function ReminderSettings() {
 
   // The address works once, and belongs to one account.
   useEffect(() => setTelegramUrl(null), [isLinked, user?.id]);
+
+  // An expired address gives way to the button that makes another one.
+  useEffect(() => {
+    if (!telegramUrl) {
+      return;
+    }
+
+    const timer = setTimeout(() => setTelegramUrl(null), TELEGRAM_LINK_MS);
+    return () => clearTimeout(timer);
+  }, [telegramUrl]);
 
   if (!user) {
     return (
