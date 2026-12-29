@@ -8,6 +8,7 @@ type ConfessionData = {
   /** "YYYY-MM-DD", most recent first. */
   dates: string[];
   reminderEnabled: boolean;
+  emailEnabled: boolean;
 };
 
 async function fetchConfessions(userId: string): Promise<ConfessionData> {
@@ -17,7 +18,7 @@ async function fetchConfessions(userId: string): Promise<ConfessionData> {
       .from('confessions')
       .select('confessed_on')
       .order('confessed_on', { ascending: false }),
-    supabase.from('confession_settings').select('reminder_enabled').maybeSingle(),
+    supabase.from('confession_settings').select('reminder_enabled, email_enabled').maybeSingle(),
   ]);
   const error = confessions.error ?? settings.error;
 
@@ -29,6 +30,7 @@ async function fetchConfessions(userId: string): Promise<ConfessionData> {
     userId,
     dates: (confessions.data ?? []).map((row) => row.confessed_on as string),
     reminderEnabled: settings.data?.reminder_enabled ?? true,
+    emailEnabled: settings.data?.email_enabled ?? false,
   };
 }
 
@@ -112,6 +114,7 @@ export function useConfessions() {
     isSignedIn: Boolean(userId),
     dates: current?.dates ?? null,
     reminderEnabled: current?.reminderEnabled ?? true,
+    emailEnabled: current?.emailEnabled ?? false,
     error,
     isBusy,
     reload,
@@ -131,6 +134,10 @@ export function useConfessions() {
     setReminderEnabled: (enabled: boolean) =>
       change((id) =>
         getSupabase().from('confession_settings').upsert({ user_id: id, reminder_enabled: enabled }),
+      ),
+    setEmailEnabled: (enabled: boolean) =>
+      change((id) =>
+        getSupabase().from('confession_settings').upsert({ user_id: id, email_enabled: enabled }),
       ),
   };
 }

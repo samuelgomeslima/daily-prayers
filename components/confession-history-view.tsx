@@ -156,6 +156,9 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
           Para ser avisado mesmo com o app fechado, crie um evento mensal na sua agenda, a partir de{' '}
           {formatBrazilianDate(calendarStart)}.
         </ThemedText>
+        <Link href="/settings" withAnchor>
+          <ThemedText type="link">Receber também por e-mail</ThemedText>
+        </Link>
         <TextButton
           label="Adicionar ao Google Agenda"
           color={accentColor}
