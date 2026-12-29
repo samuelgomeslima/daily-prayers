@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, TextInput, View } from 'react-native';
 
 import { AiConsent } from '@/components/ai-consent';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { Screen } from '@/components/ui/screen';
+import { VoiceInput } from '@/components/voice-input';
 import { spacing } from '@/constants/spacing';
 import { FontFiles } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
@@ -39,6 +40,7 @@ function DoctrineContent() {
   const [documents, setDocuments] = useState<DoctrineDocument[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     let isCurrent = true;
@@ -52,10 +54,15 @@ function DoctrineContent() {
     };
   }, []);
 
-  const ask = useCallback(async () => {
-    const trimmed = question.trim();
+  const ask = async (text: string) => {
+    const trimmed = text.trim();
 
     if (!trimmed || !token || isAsking) {
+      return;
+    }
+
+    if (trimmed.length > MAX_QUESTION_LENGTH) {
+      setError(`A pergunta passou de ${MAX_QUESTION_LENGTH} letras. Encurte o texto e toque em Perguntar.`);
       return;
     }
 
@@ -75,18 +82,23 @@ function DoctrineContent() {
     } finally {
       setIsAsking(false);
     }
-  }, [isAsking, question, signOut, token]);
+  };
+
+  const handleVoice = (spoken: string) => {
+    setQuestion(spoken);
+    void ask(spoken);
+  };
 
   return (
     <Screen title="Doutrina" subtitle="Respostas a partir de documentos da Igreja">
       <Card style={styles.form}>
         {token ? (
-          <AiConsent sends="Ela recebe as perguntas que você escreve aqui.">
+          <AiConsent sends="Ela recebe as perguntas que você escreve ou grava aqui.">
             <TextInput
               accessibilityLabel="Sua pergunta"
               value={question}
               onChangeText={setQuestion}
-              maxLength={MAX_QUESTION_LENGTH}
+              editable={!isAsking && !isRecording}
               multiline
               placeholder="O que a Igreja ensina sobre a oração?"
               placeholderTextColor={palette.textMuted}
@@ -101,7 +113,15 @@ function DoctrineContent() {
                 <ThemedText tone="textMuted">Procurando nos documentos...</ThemedText>
               </View>
             ) : (
-              <Button label="Perguntar" onPress={() => void ask()} />
+              <>
+                {isRecording ? null : <Button label="Perguntar" onPress={() => void ask(question)} />}
+                <VoiceInput
+                  label="Perguntar por áudio"
+                  maxMinutes={1}
+                  onText={handleVoice}
+                  onBusyChange={setIsRecording}
+                />
+              </>
             )}
           </AiConsent>
         ) : (
@@ -114,7 +134,7 @@ function DoctrineContent() {
         ) : null}
         <ThemedText tone="textMuted" style={styles.note}>
           Uma IA escreve a resposta e pode errar, então confira os trechos citados. Cada pergunta é
-          respondida sozinha, sem lembrar da anterior. Não escreva pecados nem dados pessoais: a
+          respondida sozinha, sem lembrar da anterior. Não conte pecados nem dados pessoais: a
           pergunta é enviada a um serviço externo.
         </ThemedText>
       </Card>

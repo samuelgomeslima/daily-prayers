@@ -4,7 +4,7 @@ const { authorizeAiRequest } = require('../lib/ai-access');
 const { CRISIS_ANSWER, NOT_FOUND, askModel, needsHelp } = require('../lib/doctrine');
 const { createLibrary, readDocuments } = require('../lib/library');
 
-const MAX_QUESTION_LENGTH = 500;
+const MAX_QUESTION_LENGTH = 1000;
 
 let library;
 const getLibrary = () => (library ??= createLibrary(readDocuments()));

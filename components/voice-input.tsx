@@ -82,8 +82,8 @@ function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInp
       )}
 
       <ThemedText tone="textMuted" style={styles.note}>
-        Até {maxMinutes} minutos por áudio. Uma IA externa, no Groq, faz a transcrição e pode errar. O app não
-        guarda o áudio.
+        Até {maxMinutes === 1 ? '1 minuto' : `${maxMinutes} minutos`} por áudio. Uma IA
+        externa, no Groq, faz a transcrição e pode errar. O app não guarda o áudio.
       </ThemedText>
     </View>
   );

@@ -1,0 +1,49 @@
+{
+  "id": "leao-xiii-arcanum",
+  "title": "Arcanum Divinae, encíclica de Leão XIII sobre o matrimônio cristão",
+  "author": "Leão XIII",
+  "year": 1880,
+  "translation": "Tradução livre feita por IA a partir da versão inglesa de 1903, sem revisão da Igreja.",
+  "source": "https://archive.org/details/greatencyclicall00cathuoft",
+  "rights": "Leão XIII morreu em 1903. Versão inglesa publicada em 1903, em domínio público. Tradução feita para este aplicativo.",
+  "omitted": "Só 7 trechos escolhidos.",
+  "passages": [
+    {
+      "ref": "sobre a origem do matrimônio",
+      "heading": "Quem criou o casamento? Qual é a origem do matrimônio?",
+      "text": "Deus, no sexto dia da criação, tendo formado o homem do barro da terra e soprado em seu rosto o sopro da vida, deu-lhe uma companheira. [...] Quis assim, na sua altíssima providência, que este casal fosse o princípio natural do gênero humano. [...] Esta união do homem e da mulher, para corresponder melhor aos desígnios sapientíssimos de Deus, mostrou desde o princípio duas propriedades nobres, profundamente gravadas nela: a unidade e a perpetuidade."
+    },
+    {
+      "ref": "sobre o ensino de Jesus",
+      "heading": "O que Jesus ensinou sobre o casamento e o divórcio?",
+      "text": "No Evangelho vemos claramente que esta doutrina foi declarada e confirmada pela autoridade divina de Jesus Cristo. Ele atestou aos judeus e aos Apóstolos que o matrimônio, pela sua própria instituição, deve existir só entre dois, isto é, entre um homem e uma mulher; que dos dois se faz como que uma só carne; e que o vínculo do matrimônio é, por vontade de Deus, tão íntimo e forte que nenhum homem pode dissolvê-lo ou rompê-lo. [...] \"Não separe o homem o que Deus uniu.\""
+    },
+    {
+      "ref": "sobre o matrimônio como sacramento",
+      "heading": "Por que o matrimônio é um sacramento?",
+      "text": "Cristo nosso Senhor elevou o matrimônio à dignidade de sacramento; deu ao mesmo tempo aos esposos, protegidos e fortalecidos pela graça celeste que os seus méritos lhes alcançaram, o poder de chegar à santidade no estado do casamento; e, fazendo do matrimônio, de modo admirável, a imagem da sua união mística com a Igreja, não só aperfeiçoou o amor que é conforme à natureza, mas também uniu mais fortemente o homem e a mulher com o vínculo do amor celeste."
+    },
+    {
+      "ref": "sobre os deveres dos esposos",
+      "heading": "Quais são os deveres do marido e da esposa um com o outro?",
+      "text": "Os esposos têm o dever de se amar sempre com grandíssimo amor, de ser sempre fiéis à promessa do casamento e de se dar um ao outro uma ajuda constante e generosa. O marido é o chefe da família e a cabeça da mulher. A mulher [...] deve estar sujeita ao marido e obedecer-lhe, não como serva, mas como companheira, de modo que não faltem à sua obediência nem a honra nem a dignidade. [...] Haja sempre, em quem manda e em quem obedece, um amor vindo do céu que guie os dois nos seus deveres.",
+      "note": "Hoje a Igreja ensina que marido e mulher têm igual dignidade e que a submissão entre eles é recíproca, por amor a Cristo (São João Paulo II, Mulieris Dignitatem, n. 24)."
+    },
+    {
+      "ref": "sobre os bens do matrimônio",
+      "heading": "Para que serve o matrimônio? Que bens o casamento traz para a vida e a família?",
+      "text": "O matrimônio foi instituído não só para a propagação do gênero humano, mas também para que a vida dos esposos fosse melhor e mais feliz. Isto acontece de muitos modos: pela ajuda mútua com que aliviam os seus fardos; pelo amor constante e fiel; pela comunhão de todos os bens; e pela graça celeste que brota do sacramento. O matrimônio pode fazer também muito pelo bem das famílias: [...] fortalece a união dos corações dos pais e assegura a santa educação dos filhos."
+    },
+    {
+      "ref": "sobre os males do divórcio",
+      "heading": "Quais são os males do divórcio? Por que a Igreja é contra o divórcio?",
+      "text": "Mal se pode dizer quão grandes são os males que nascem do divórcio. Por ele os contratos matrimoniais se tornam instáveis; enfraquece-se o afeto mútuo; dão-se perigosos estímulos à infidelidade; prejudica-se a educação e a formação dos filhos; dá-se ocasião a que os lares se desfaçam; semeiam-se discórdias entre as famílias; diminui-se e rebaixa-se a dignidade da mulher, e as mulheres correm o risco de ser abandonadas [...].",
+      "note": "Sobre quem se divorciou e vive nova união, a Igreja pede hoje acolhida e acompanhamento, e lembra que não está excomungado (Francisco, Amoris Laetitia, n. 243). Para um caso concreto, converse com um sacerdote."
+    },
+    {
+      "ref": "sobre o contrato e o sacramento",
+      "heading": "Católico pode casar só no civil? O casamento civil basta para os cristãos?",
+      "text": "É certo que no matrimônio cristão o contrato não se pode separar do sacramento e que, por isso, não pode haver contrato verdadeiro e legítimo sem que seja também sacramento. Cristo nosso Senhor enriqueceu o matrimônio com a dignidade de sacramento; e o matrimônio é o próprio contrato, desde que seja feito segundo o direito."
+    }
+  ]
+}

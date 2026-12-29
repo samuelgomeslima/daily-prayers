@@ -28,7 +28,7 @@ export function DoctrineAnswerCard({ question, answer, sources }: DoctrineAnswer
           <ThemedText selectable tone="textMuted" style={styles.quote}>
             {text}
           </ThemedText>
-          {note ? <ThemedText style={styles.note}>Hoje: {note}</ThemedText> : null}
+          {note ? <ThemedText style={styles.note}>Nota: {note}</ThemedText> : null}
         </View>
       ))}
       {sources.length > 0 ? (
