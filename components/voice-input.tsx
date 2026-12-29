@@ -55,7 +55,7 @@ function BrowserVoiceInput({ label, onText, onBusyChange }: VoiceInputProps) {
         </>
       ) : status === 'failed' ? (
         <>
-          <Button label="Tentar transcrever de novo" onPress={() => void retry()} />
+          <Button label="Transcrever o áudio" onPress={() => void retry()} />
           <Button variant="outline" label="Descartar áudio" onPress={discard} />
         </>
       ) : (

@@ -1,3 +1,4 @@
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { MAX_RECORDING_SECONDS, toWav, transcribe } from '@/utils/voice';
@@ -29,6 +30,7 @@ export function useVoiceRecorder(onText: (text: string) => void) {
   const audioRef = useRef<Blob | null>(null);
   // Changes when the recording is discarded or the screen closes: older answers are ignored.
   const attemptRef = useRef(0);
+  const leftScreenRef = useRef(false);
 
   useEffect(() => {
     onTextRef.current = onText;
@@ -91,8 +93,12 @@ export function useVoiceRecorder(onText: (text: string) => void) {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const tracks = stream.getTracks();
 
-      if (!isCurrent()) {
+      if (!isCurrent() || leftScreenRef.current) {
         tracks.forEach((track) => track.stop());
+
+        if (isCurrent()) {
+          setStatus('idle');
+        }
         return;
       }
 
@@ -127,6 +133,13 @@ export function useVoiceRecorder(onText: (text: string) => void) {
           }
 
           audioRef.current = wav;
+
+          if (leftScreenRef.current) {
+            // Nobody asked to send it: wait for the person to come back and decide.
+            setStatus('failed');
+            setError('A gravação parou porque você saiu da tela. O áudio ainda não foi enviado.');
+            return;
+          }
         } catch (failure) {
           console.warn('Não foi possível ler a gravação.', failure);
 
@@ -178,7 +191,22 @@ export function useVoiceRecorder(onText: (text: string) => void) {
     return () => clearInterval(timer);
   }, [status, stop]);
 
-  // Leaving the screen turns the microphone off and forgets the audio.
+  // The tabs keep their screens open, so going to another one does not close this.
+  useFocusEffect(
+    useCallback(() => {
+      leftScreenRef.current = false;
+
+      return () => {
+        leftScreenRef.current = true;
+
+        if (recorderRef.current?.state === 'recording') {
+          recorderRef.current.stop();
+        }
+      };
+    }, []),
+  );
+
+  // Closing the screen turns the microphone off and forgets the audio.
   useEffect(
     () => () => {
       attemptRef.current += 1;
