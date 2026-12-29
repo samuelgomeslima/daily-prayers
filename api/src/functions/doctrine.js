@@ -1,7 +1,7 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
-const { NOT_FOUND, askModel } = require('../lib/doctrine');
+const { CRISIS_ANSWER, NOT_FOUND, askModel, needsHelp } = require('../lib/doctrine');
 const { createLibrary, readDocuments } = require('../lib/library');
 
 const MAX_QUESTION_LENGTH = 500;
@@ -29,18 +29,22 @@ app.http('doctrine', {
   authLevel: 'anonymous',
   route: 'doctrine',
   handler: async (request, context) => {
-    const apiKey = process.env.GROQ_API_KEY;
-
-    if (!apiKey) {
-      context.warn('Missing GROQ_API_KEY environment variable.');
-      return errorResponse(503, 'A busca nos documentos ainda não está configurada no servidor.');
-    }
-
     const body = await request.json().catch(() => null);
     const question = typeof body?.question === 'string' ? body.question.trim() : '';
 
     if (!question || question.length > MAX_QUESTION_LENGTH) {
       return errorResponse(400, `Envie uma pergunta com até ${MAX_QUESTION_LENGTH} caracteres.`);
+    }
+
+    if (needsHelp(question)) {
+      return { status: 200, jsonBody: { found: false, answer: CRISIS_ANSWER, sources: [] } };
+    }
+
+    const apiKey = process.env.GROQ_API_KEY;
+
+    if (!apiKey) {
+      context.warn('Missing GROQ_API_KEY environment variable.');
+      return errorResponse(503, 'A busca nos documentos ainda não está configurada no servidor.');
     }
 
     const passages = getLibrary().search(question);

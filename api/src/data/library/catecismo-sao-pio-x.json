@@ -1,0 +1,2126 @@
+{
+ "id": "catecismo-sao-pio-x",
+ "title": "Catecismo da Doutrina Cristã de São Pio X",
+ "author": "São Pio X",
+ "year": 1912,
+ "translation": "Tradução livre feita por IA a partir do italiano, sem revisão da Igreja.",
+ "source": "https://archive.org/details/compendio-della-dottrina-cristiana-di-s-pio-x-1905",
+ "rights": "Texto original em domínio público: o autor morreu em 1914. Tradução feita para este aplicativo.",
+ "omitted": "Ficaram de fora a fórmula 25 e as orações, e as perguntas 117, 124 a 131, 178, 194, 195, 197, 219 a 221, 226, 314, 339, 340, 390, 394, 400 e 409 a 411, porque a formulação ou a norma mudou depois, ou porque só valiam na Itália.",
+ "passages": [
+  {
+   "ref": "fórmula 13",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os dois mistérios principais da fé? 1, Unidade e Trindade de Deus; 2, Encarnação, Paixão e Morte de Nosso Senhor Jesus Cristo."
+  },
+  {
+   "ref": "fórmula 14",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os dois mandamentos da caridade? 1, Amarás o Senhor teu Deus com todo o teu coração, com toda a tua alma e com toda a tua mente. 2, Amarás o teu próximo como a ti mesmo."
+  },
+  {
+   "ref": "fórmula 15",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os dez mandamentos de Deus, ou Decálogo? Eu sou o Senhor teu Deus: 1, não terás outro Deus além de mim. 2, Não tomar o nome de Deus em vão. 3, Lembra-te de santificar as festas. 4, Honra teu pai e tua mãe. 5, Não matar. 6, Não cometer atos impuros. 7, Não roubar. 8, Não levantar falso testemunho. 9, Não desejar a mulher do próximo. 10, Não cobiçar os bens do próximo."
+  },
+  {
+   "ref": "fórmula 16",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os cinco preceitos gerais da Igreja? 1, Ouvir a Missa aos domingos e nas outras festas de guarda. 2, Não comer carne na sexta-feira e nos outros dias proibidos, e jejuar nos dias prescritos. 3, Confessar-se ao menos uma vez por ano e comungar ao menos na Páscoa. 4, Socorrer as necessidades da Igreja, contribuindo segundo as leis ou os costumes. 5, Não celebrar solenemente as núpcias nos tempos proibidos.",
+   "note": "Os preceitos atuais são os do Catecismo da Igreja Católica, n. 2041 a 2043. A proibição das núpcias solenes não está entre eles."
+  },
+  {
+   "ref": "fórmula 17",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os sete sacramentos? 1, Batismo; 2, Crisma; 3, Eucaristia; 4, Penitência; 5, Extrema-Unção; 6, Ordem; 7, Matrimônio."
+  },
+  {
+   "ref": "fórmula 18",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os sete dons do Espírito Santo? 1, Sabedoria; 2, entendimento; 3, conselho; 4, fortaleza; 5, ciência; 6, piedade; 7, temor de Deus."
+  },
+  {
+   "ref": "fórmula 19",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são as três virtudes teologais? 1, Fé; 2, esperança; 3, caridade."
+  },
+  {
+   "ref": "fórmula 20",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são as quatro virtudes cardeais? 1, Prudência; 2, justiça; 3, fortaleza; 4, temperança."
+  },
+  {
+   "ref": "fórmula 21",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são as sete obras de misericórdia corporais? 1, Dar de comer aos famintos; 2, dar de beber aos sedentos; 3, vestir os nus; 4, hospedar os peregrinos; 5, visitar os enfermos; 6, visitar os presos; 7, sepultar os mortos."
+  },
+  {
+   "ref": "fórmula 22",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são as sete obras de misericórdia espirituais? 1, Aconselhar os que duvidam; 2, ensinar os ignorantes; 3, admoestar os pecadores; 4, consolar os aflitos; 5, perdoar as ofensas; 6, suportar com paciência as pessoas incômodas; 7, rezar a Deus pelos vivos e pelos mortos."
+  },
+  {
+   "ref": "fórmula 23",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os sete vícios capitais? 1, Soberba; 2, avareza; 3, luxúria; 4, ira; 5, gula; 6, inveja; 7, preguiça."
+  },
+  {
+   "ref": "fórmula 24",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os seis pecados contra o Espírito Santo? 1, Desesperar da salvação; 2, presumir salvar-se sem mérito; 3, combater a verdade conhecida; 4, ter inveja da graça alheia; 5, obstinar-se nos pecados; 6, morrer sem arrependimento."
+  },
+  {
+   "ref": "fórmula 26",
+   "section": "Fórmulas para saber de cor",
+   "text": "Quais são os quatro Novíssimos? 1, Morte; 2, juízo; 3, inferno; 4, paraíso."
+  },
+  {
+   "ref": "pergunta 1",
+   "section": "Noções preliminares",
+   "text": "Quem nos criou? Deus nos criou."
+  },
+  {
+   "ref": "pergunta 2",
+   "section": "Noções preliminares",
+   "text": "Quem é Deus? Deus é o Ser perfeitíssimo, Criador e Senhor do céu e da terra."
+  },
+  {
+   "ref": "pergunta 3",
+   "section": "Noções preliminares",
+   "text": "Que significa \"perfeitíssimo\"? Perfeitíssimo significa que em Deus há toda perfeição, sem defeito e sem limites, ou seja, que Ele é poder, sabedoria e bondade infinita."
+  },
+  {
+   "ref": "pergunta 4",
+   "section": "Noções preliminares",
+   "text": "Que significa \"Criador\"? Criador significa que Deus fez do nada todas as coisas."
+  },
+  {
+   "ref": "pergunta 5",
+   "section": "Noções preliminares",
+   "text": "Que significa \"Senhor\"? Senhor significa que Deus é dono absoluto de todas as coisas."
+  },
+  {
+   "ref": "pergunta 6",
+   "section": "Noções preliminares",
+   "text": "Deus tem corpo como nós? Deus não tem corpo, mas é puríssimo espírito."
+  },
+  {
+   "ref": "pergunta 7",
+   "section": "Noções preliminares",
+   "text": "Onde está Deus? Deus está no céu, na terra e em todo lugar: Ele é o Imenso."
+  },
+  {
+   "ref": "pergunta 8",
+   "section": "Noções preliminares",
+   "text": "Deus sempre existiu? Deus sempre existiu e sempre existirá: Ele é o Eterno."
+  },
+  {
+   "ref": "pergunta 9",
+   "section": "Noções preliminares",
+   "text": "Deus sabe tudo? Deus sabe tudo, até os nossos pensamentos: Ele é o Onisciente."
+  },
+  {
+   "ref": "pergunta 10",
+   "section": "Noções preliminares",
+   "text": "Deus pode fazer tudo? Deus pode fazer tudo o que quer: Ele é o Onipotente."
+  },
+  {
+   "ref": "pergunta 11",
+   "section": "Noções preliminares",
+   "text": "Deus pode fazer também o mal? Deus não pode fazer o mal, porque não pode querê-lo, sendo bondade infinita; mas o tolera para deixar livres as criaturas, sabendo depois tirar o bem também do mal."
+  },
+  {
+   "ref": "pergunta 12",
+   "section": "Noções preliminares",
+   "text": "Deus cuida das coisas criadas? Deus tem cuidado e providência das coisas criadas, e as conserva e dirige todas ao próprio fim, com sabedoria, bondade e justiça infinita."
+  },
+  {
+   "ref": "pergunta 13",
+   "section": "Noções preliminares",
+   "text": "Para que fim Deus nos criou? Deus nos criou para conhecê-lo, amá-lo e servi-lo nesta vida, e para gozá-lo depois na outra, no paraíso."
+  },
+  {
+   "ref": "pergunta 14",
+   "section": "Noções preliminares",
+   "text": "Que é o paraíso? O paraíso é o gozo eterno de Deus, nossa felicidade, e, nele, de todos os outros bens, sem mal algum."
+  },
+  {
+   "ref": "pergunta 15",
+   "section": "Noções preliminares",
+   "text": "Quem merece o paraíso? Merece o paraíso quem é bom, isto é, quem ama e serve fielmente a Deus e morre na sua graça."
+  },
+  {
+   "ref": "pergunta 16",
+   "section": "Noções preliminares",
+   "text": "Os maus, que não servem a Deus e morrem em pecado mortal, o que merecem? Os maus, que não servem a Deus e morrem em pecado mortal, merecem o inferno."
+  },
+  {
+   "ref": "pergunta 17",
+   "section": "Noções preliminares",
+   "text": "Que é o inferno? O inferno é o sofrimento eterno da privação de Deus, nossa felicidade, e do fogo, com todos os outros males, sem bem algum."
+  },
+  {
+   "ref": "pergunta 18",
+   "section": "Noções preliminares",
+   "text": "Por que Deus premia os bons e castiga os maus? Deus premia os bons e castiga os maus porque é a justiça infinita."
+  },
+  {
+   "ref": "pergunta 19",
+   "section": "Noções preliminares",
+   "text": "Deus é um só? Deus é um só, mas em três Pessoas iguais e distintas, que são a Santíssima Trindade."
+  },
+  {
+   "ref": "pergunta 20",
+   "section": "Noções preliminares",
+   "text": "Como se chamam as três Pessoas da Santíssima Trindade? As três Pessoas da Santíssima Trindade se chamam Pai, Filho e Espírito Santo."
+  },
+  {
+   "ref": "pergunta 21",
+   "section": "Noções preliminares",
+   "text": "Das três Pessoas da Santíssima Trindade, alguma se encarnou e se fez homem? Das três Pessoas da Santíssima Trindade, encarnou-se e se fez homem a segunda, isto é, o Filho."
+  },
+  {
+   "ref": "pergunta 22",
+   "section": "Noções preliminares",
+   "text": "Como se chama o Filho de Deus feito homem? O Filho de Deus feito homem se chama Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 23",
+   "section": "Noções preliminares",
+   "text": "Quem é Jesus Cristo? Jesus Cristo é a segunda Pessoa da Santíssima Trindade, isto é, o Filho de Deus feito homem."
+  },
+  {
+   "ref": "pergunta 24",
+   "section": "Noções preliminares",
+   "text": "Jesus Cristo é Deus e homem? Sim, Jesus Cristo é verdadeiro Deus e verdadeiro homem."
+  },
+  {
+   "ref": "pergunta 25",
+   "section": "Noções preliminares",
+   "text": "Por que o Filho de Deus se fez homem? O Filho de Deus se fez homem para nos salvar, isto é, para nos redimir do pecado e reconquistar para nós o paraíso."
+  },
+  {
+   "ref": "pergunta 26",
+   "section": "Noções preliminares",
+   "text": "Que fez Jesus Cristo para nos salvar? Para nos salvar, Jesus Cristo satisfez pelos nossos pecados, sofrendo e sacrificando a si mesmo na Cruz, e nos ensinou a viver segundo Deus."
+  },
+  {
+   "ref": "pergunta 27",
+   "section": "Noções preliminares",
+   "text": "Para viver segundo Deus, que devemos fazer? Para viver segundo Deus, devemos crer nas verdades reveladas por Ele e observar os seus mandamentos, com o auxílio da sua graça, que se obtém mediante os sacramentos e a oração."
+  },
+  {
+   "ref": "pergunta 28",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Quais são as verdades reveladas por Deus? As verdades reveladas por Deus são principalmente as resumidas no Credo ou Símbolo dos Apóstolos, e se chamam verdades de fé, porque devemos crer nelas com plena fé, como ensinadas por Deus, que não se engana nem pode enganar."
+  },
+  {
+   "ref": "pergunta 29",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Que é o Credo ou Símbolo dos Apóstolos? O Credo ou Símbolo dos Apóstolos é uma profissão dos mistérios principais e de outras verdades reveladas por Deus por meio de Jesus Cristo e dos Apóstolos, e ensinadas pela Igreja."
+  },
+  {
+   "ref": "pergunta 30",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Que é mistério? Mistério é uma verdade superior, mas não contrária, à razão, na qual cremos porque Deus a revelou."
+  },
+  {
+   "ref": "pergunta 31",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Quais são os mistérios principais da fé professados no Credo? Os mistérios principais da fé professados no Credo são dois: a Unidade e Trindade de Deus; a Encarnação, Paixão e Morte de Nosso Senhor Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 32",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Professamos e exprimimos os dois mistérios principais da fé também de outra maneira? Professamos e exprimimos os dois mistérios principais da fé também com o sinal da Cruz, que por isso é o sinal do cristão."
+  },
+  {
+   "ref": "pergunta 33",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Como se faz o sinal da Cruz? O sinal da Cruz se faz levando a mão direita à testa e dizendo: Em nome do Pai; depois ao peito, dizendo: e do Filho; em seguida ao ombro esquerdo e ao direito, dizendo: e do Espírito Santo; e se termina com a palavra Amém."
+  },
+  {
+   "ref": "pergunta 34",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "No sinal da Cruz, como exprimimos os dois mistérios principais da fé? No sinal da Cruz, com as palavras exprimimos a Unidade e Trindade de Deus, e com a figura da cruz a Paixão e Morte de Nosso Senhor Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 35",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "É útil fazer o sinal da Cruz? É utilíssimo fazer o sinal da Cruz com frequência e devoção, porque é um ato exterior de fé que reaviva em nós essa virtude, vence o respeito humano e as tentações, e nos obtém graças de Deus."
+  },
+  {
+   "ref": "pergunta 36",
+   "section": "Parte I, O Credo. Capítulo I, Mistérios principais e sinal da santa Cruz",
+   "text": "Quando é bom fazer o sinal da Cruz? É sempre bom fazer o sinal da Cruz, mas especialmente antes e depois de todo ato de religião, antes e depois das refeições e do repouso, e nos perigos da alma e do corpo."
+  },
+  {
+   "ref": "pergunta 37",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Que significa \"Unidade de Deus\"? Unidade de Deus significa que há um só Deus."
+  },
+  {
+   "ref": "pergunta 38",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Que significa \"Trindade de Deus\"? Trindade de Deus significa que em Deus há três Pessoas iguais, realmente distintas: Pai, Filho e Espírito Santo."
+  },
+  {
+   "ref": "pergunta 39",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Que significa \"três Pessoas realmente distintas\"? Três Pessoas realmente distintas significa que em Deus uma Pessoa não é a outra, embora sejam as três um só Deus."
+  },
+  {
+   "ref": "pergunta 40",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Compreendemos como as três Pessoas divinas, embora realmente distintas, são um só Deus? Não compreendemos nem podemos compreender como as três Pessoas divinas, embora realmente distintas, são um só Deus: é um mistério."
+  },
+  {
+   "ref": "pergunta 41",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Qual é a primeira Pessoa da Santíssima Trindade? A primeira Pessoa da Santíssima Trindade é o Pai."
+  },
+  {
+   "ref": "pergunta 42",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Qual é a segunda Pessoa da Santíssima Trindade? A segunda Pessoa da Santíssima Trindade é o Filho."
+  },
+  {
+   "ref": "pergunta 43",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Qual é a terceira Pessoa da Santíssima Trindade? A terceira Pessoa da Santíssima Trindade é o Espírito Santo."
+  },
+  {
+   "ref": "pergunta 44",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Por que o Pai é a primeira Pessoa da Santíssima Trindade? O Pai é a primeira Pessoa da Santíssima Trindade porque não procede de outra pessoa, e dele procedem as outras duas, isto é, o Filho e o Espírito Santo."
+  },
+  {
+   "ref": "pergunta 45",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Por que o Filho é a segunda Pessoa da Santíssima Trindade? O Filho é a segunda Pessoa da Santíssima Trindade porque é gerado pelo Pai e é, junto com o Pai, princípio do Espírito Santo."
+  },
+  {
+   "ref": "pergunta 46",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Por que o Espírito Santo é a terceira Pessoa da Santíssima Trindade? O Espírito Santo é a terceira Pessoa da Santíssima Trindade porque procede do Pai e do Filho."
+  },
+  {
+   "ref": "pergunta 47",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Cada Pessoa da Santíssima Trindade é Deus? Sim, cada Pessoa da Santíssima Trindade é Deus."
+  },
+  {
+   "ref": "pergunta 48",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "Se cada Pessoa divina é Deus, as três Pessoas divinas são, então, três deuses? As três Pessoas divinas não são três deuses, mas um só Deus, porque têm a mesma e única natureza ou substância divina."
+  },
+  {
+   "ref": "pergunta 49",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "As três Pessoas divinas são iguais, ou há uma maior, mais poderosa e mais sábia? As três Pessoas divinas, sendo um só Deus, são iguais em tudo e têm igualmente em comum toda perfeição e toda operação, embora certas perfeições e as obras correspondentes se atribuam mais a uma Pessoa do que a outra, como o poder e a criação ao Pai."
+  },
+  {
+   "ref": "pergunta 50",
+   "section": "Parte I, O Credo. Capítulo II, Unidade e Trindade de Deus",
+   "text": "O Pai, ao menos, existiu antes do Filho e do Espírito Santo? O Pai não existiu antes do Filho e do Espírito Santo, porque as três Pessoas divinas, tendo em comum a única natureza divina, que é eterna, são igualmente eternas."
+  },
+  {
+   "ref": "pergunta 51",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Por que Deus é chamado \"Criador do céu e da terra\"? Deus é chamado Criador do céu e da terra, ou seja, do mundo, porque o fez do nada, e fazer do nada é criar."
+  },
+  {
+   "ref": "pergunta 52",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "O mundo é todo obra de Deus? O mundo é todo obra de Deus; e na sua grandeza, beleza e ordem maravilhosa nos mostra o poder, a sabedoria e a bondade infinita dele."
+  },
+  {
+   "ref": "pergunta 53",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Deus criou somente o que é material no mundo? Deus não criou somente o que é material no mundo, mas também os puros espíritos; e cria a alma de cada homem."
+  },
+  {
+   "ref": "pergunta 54",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Quem são os puros espíritos? Os puros espíritos são seres inteligentes sem corpo."
+  },
+  {
+   "ref": "pergunta 55",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Como sabemos que existem puros espíritos criados? Que existem puros espíritos criados, nós o sabemos pela fé."
+  },
+  {
+   "ref": "pergunta 56",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Quais puros espíritos criados a fé nos faz conhecer? A fé nos faz conhecer os puros espíritos bons, isto é, os Anjos, e os maus, isto é, os demônios."
+  },
+  {
+   "ref": "pergunta 57",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Quem são os Anjos? Os Anjos são os ministros invisíveis de Deus e também nossos guardas, pois Deus confiou cada homem a um deles."
+  },
+  {
+   "ref": "pergunta 58",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Temos deveres para com os Anjos? Para com os Anjos temos o dever da veneração; e para com o Anjo da Guarda temos também o de lhe ser gratos, de escutar as suas inspirações e de nunca ofender a sua presença com o pecado."
+  },
+  {
+   "ref": "pergunta 59",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Quem são os demônios? Os demônios são anjos que se rebelaram contra Deus por soberba e foram precipitados no inferno; por ódio a Deus, tentam o homem para o mal."
+  },
+  {
+   "ref": "pergunta 60",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Quem é o homem? O homem é um ser racional, composto de alma e corpo."
+  },
+  {
+   "ref": "pergunta 61",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Que é a alma? A alma é a parte espiritual do homem, pela qual ele vive, entende e é livre, e por isso é capaz de conhecer, amar e servir a Deus."
+  },
+  {
+   "ref": "pergunta 62",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "A alma do homem morre com o corpo? A alma do homem não morre com o corpo, mas vive eternamente, pois é espiritual."
+  },
+  {
+   "ref": "pergunta 63",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Que cuidado devemos ter com a alma? Devemos ter o máximo cuidado com a alma, porque ela é em nós a parte melhor e imortal, e só salvando a alma seremos eternamente felizes."
+  },
+  {
+   "ref": "pergunta 64",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "De que modo o homem é livre? O homem é livre enquanto pode fazer uma coisa ou não a fazer, ou fazer uma em vez de outra, como bem sentimos em nós mesmos."
+  },
+  {
+   "ref": "pergunta 65",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Se o homem é livre, pode fazer também o mal? O homem pode, ou seja, é capaz de fazer também o mal; mas não o deve fazer, justamente porque é mal; a liberdade deve ser usada só para o bem."
+  },
+  {
+   "ref": "pergunta 66",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Quem foram os primeiros homens? Os primeiros homens foram Adão e Eva, criados imediatamente por Deus; todos os outros descendem deles, que por isso são chamados os progenitores dos homens."
+  },
+  {
+   "ref": "pergunta 67",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "O homem foi criado fraco e miserável como somos agora? O homem não foi criado fraco e miserável como somos agora, mas em um estado feliz, com destino e dons superiores à natureza humana."
+  },
+  {
+   "ref": "pergunta 68",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Que destino o homem recebeu de Deus? O homem recebeu de Deus o altíssimo destino de ver e gozar eternamente a Ele, Bem infinito; e, como isso é de todo superior à capacidade da natureza, recebeu junto, para alcançá-lo, um poder sobrenatural que se chama graça."
+  },
+  {
+   "ref": "pergunta 69",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Além da graça, que mais Deus tinha dado ao homem? Além da graça, Deus tinha dado ao homem a isenção das fraquezas e misérias da vida e da necessidade de morrer, desde que não pecasse, como infelizmente fez Adão, cabeça da humanidade, provando do fruto proibido."
+  },
+  {
+   "ref": "pergunta 70",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Que pecado foi o de Adão? O pecado de Adão foi um pecado grave de soberba e de desobediência."
+  },
+  {
+   "ref": "pergunta 71",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Que danos causou o pecado de Adão? O pecado de Adão despojou a ele e a todos os homens da graça e de todos os outros dons sobrenaturais, tornando-os sujeitos ao pecado, ao demônio, à morte, à ignorância, às más inclinações e a todas as outras misérias, e excluindo-os do paraíso."
+  },
+  {
+   "ref": "pergunta 72",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Como se chama o pecado a que Adão sujeitou os homens com a sua culpa? O pecado a que Adão sujeitou os homens com a sua culpa se chama original porque, cometido no princípio da humanidade, se transmite com a natureza a todos os homens na sua origem."
+  },
+  {
+   "ref": "pergunta 73",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Em que consiste o pecado original? O pecado original consiste na privação da graça original, que segundo a disposição de Deus deveríamos ter, mas não temos, porque a cabeça da humanidade, com a sua desobediência, privou dela a si e a todos nós, seus descendentes."
+  },
+  {
+   "ref": "pergunta 74",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Como o pecado original é \"voluntário\" e, portanto, culpa para nós? O pecado original é voluntário e, portanto, culpa para nós só porque Adão o cometeu voluntariamente como cabeça da humanidade; e por isso Deus não castiga, mas simplesmente não premia com o paraíso quem tenha só o pecado original."
+  },
+  {
+   "ref": "pergunta 75",
+   "section": "Parte I, O Credo. Capítulo III, Criação do mundo, origem e queda do homem",
+   "text": "Por causa do pecado original, o homem deveria ficar excluído para sempre do paraíso? Por causa do pecado original, o homem deveria ficar excluído para sempre do paraíso, se Deus, para salvá-lo, não tivesse prometido e enviado do céu o próprio Filho, isto é, Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 76",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "De que modo o Filho de Deus se fez homem? O Filho de Deus se fez homem tomando um corpo e uma alma, como nós temos, no seio puríssimo de Maria Virgem, por obra do Espírito Santo."
+  },
+  {
+   "ref": "pergunta 77",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "O Filho de Deus, fazendo-se homem, deixou de ser Deus? O Filho de Deus, fazendo-se homem, não deixou de ser Deus, mas, permanecendo verdadeiro Deus, começou a ser também verdadeiro homem."
+  },
+  {
+   "ref": "pergunta 78",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Em Jesus Cristo há duas naturezas? Em Jesus Cristo há duas naturezas: a natureza divina e a natureza humana."
+  },
+  {
+   "ref": "pergunta 79",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Em Jesus Cristo, com as duas naturezas, há também duas pessoas? Em Jesus Cristo, com as duas naturezas, não há duas pessoas, mas uma só, a divina, do Filho de Deus."
+  },
+  {
+   "ref": "pergunta 80",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Como Jesus Cristo foi conhecido como Filho de Deus? Jesus Cristo foi conhecido como Filho de Deus porque Deus Pai o proclamou como tal no Batismo e na Transfiguração, dizendo: \"Este é o meu Filho amado, em quem pus a minha complacência\" (Mt 3,17; Lc 9,35); e porque o próprio Jesus se declarou como tal na sua vida terrena."
+  },
+  {
+   "ref": "pergunta 81",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Jesus Cristo sempre existiu? Jesus Cristo, como Deus, sempre existiu; como homem, começou a existir desde o momento da Encarnação."
+  },
+  {
+   "ref": "pergunta 82",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "De quem nasceu Jesus Cristo? Jesus Cristo nasceu de Maria sempre Virgem, que por isso se chama e é verdadeira Mãe de Deus."
+  },
+  {
+   "ref": "pergunta 83",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "São José não foi pai de Jesus Cristo? São José não foi pai verdadeiro de Jesus Cristo, mas pai putativo; isto é, como esposo de Maria e guarda dele, foi tido por seu pai sem o ser."
+  },
+  {
+   "ref": "pergunta 84",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Onde nasceu Jesus Cristo? Jesus Cristo nasceu em Belém, em um estábulo, e foi posto em uma manjedoura."
+  },
+  {
+   "ref": "pergunta 85",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Por que Jesus Cristo quis ser pobre? Jesus Cristo quis ser pobre para nos ensinar a ser humildes e a não pôr a felicidade nas riquezas, nas honras e nos prazeres do mundo."
+  },
+  {
+   "ref": "pergunta 86",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Que fez Jesus Cristo na sua vida terrena? Na sua vida terrena, Jesus Cristo nos ensinou com o exemplo e com a palavra a viver segundo Deus, e confirmou com os milagres a sua doutrina; por fim, para apagar o pecado, reconciliar-nos com Deus e reabrir-nos o paraíso, sacrificou-se na Cruz, \"único Mediador entre Deus e os homens\"."
+  },
+  {
+   "ref": "pergunta 87",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Que é milagre? Milagre é um fato sensível, superior a todas as forças e leis da natureza, e por isso tal que só pode vir de Deus, Senhor da natureza."
+  },
+  {
+   "ref": "pergunta 88",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Com que milagres, especialmente, Jesus Cristo confirmou a sua doutrina e demonstrou ser verdadeiro Deus? Jesus Cristo confirmou a sua doutrina e demonstrou ser verdadeiro Deus especialmente devolvendo em um instante a vista aos cegos, o ouvido aos surdos, a fala aos mudos, a saúde a toda espécie de enfermos, a vida aos mortos; mandando como senhor nos demônios e nas forças da natureza; e sobretudo com a sua ressurreição da morte."
+  },
+  {
+   "ref": "pergunta 89",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Jesus Cristo morreu como Deus ou como homem? Jesus Cristo morreu como homem, porque como Deus não podia sofrer nem morrer."
+  },
+  {
+   "ref": "pergunta 90",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Depois da morte, que foi de Jesus Cristo? Depois da morte, Jesus Cristo desceu com a alma ao Limbo, às almas dos justos mortos até então, para levá-las consigo ao paraíso; depois ressuscitou, retomando o seu corpo, que tinha sido sepultado."
+  },
+  {
+   "ref": "pergunta 91",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Quanto tempo ficou sepultado o corpo de Jesus Cristo? O corpo de Jesus Cristo ficou sepultado três dias não inteiros, da tarde da sexta-feira até a aurora do dia que agora se chama domingo de Páscoa."
+  },
+  {
+   "ref": "pergunta 92",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Que fez Jesus Cristo depois da sua ressurreição? Depois da sua ressurreição, Jesus Cristo permaneceu na terra quarenta dias; depois subiu ao céu, onde está sentado à direita de Deus Pai todo-poderoso."
+  },
+  {
+   "ref": "pergunta 93",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Por que Jesus Cristo, depois da sua ressurreição, permaneceu na terra quarenta dias? Depois da sua ressurreição, Jesus Cristo permaneceu na terra quarenta dias para mostrar que tinha verdadeiramente ressuscitado, para confirmar os discípulos na fé nele e instruí-los mais profundamente na sua doutrina."
+  },
+  {
+   "ref": "pergunta 94",
+   "section": "Parte I, O Credo. Capítulo IV, Encarnação, Paixão e Morte do Filho de Deus",
+   "text": "Agora Jesus Cristo está somente no céu? Agora Jesus Cristo não está somente no céu, mas como Deus está em todo lugar, e como Deus e homem está no céu e no Santíssimo Sacramento do altar."
+  },
+  {
+   "ref": "pergunta 95",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Jesus Cristo voltará algum dia visivelmente a esta terra? Jesus Cristo voltará visivelmente a esta terra no fim do mundo para julgar os vivos e os mortos, ou seja, todos os homens, bons e maus."
+  },
+  {
+   "ref": "pergunta 96",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Para nos julgar, Jesus Cristo esperará até o fim do mundo? Para nos julgar, Jesus Cristo não esperará até o fim do mundo, mas julgará cada um logo depois da morte."
+  },
+  {
+   "ref": "pergunta 97",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Há dois juízos? Há dois juízos: um particular, de cada alma, logo depois da morte; o outro universal, de todos os homens, no fim do mundo."
+  },
+  {
+   "ref": "pergunta 98",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "De que nos julgará Jesus Cristo? Jesus Cristo nos julgará do bem e do mal feitos em vida, também dos pensamentos e das omissões."
+  },
+  {
+   "ref": "pergunta 99",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Depois do juízo particular, que acontece com a alma? Depois do juízo particular, a alma, se está sem pecado e sem dívida de pena, vai para o paraíso; se tem algum pecado venial ou alguma dívida de pena, vai para o purgatório até que tenha satisfeito; se está em pecado mortal, como rebelde inconversível a Deus, vai para o inferno."
+  },
+  {
+   "ref": "pergunta 100",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Para onde vão as crianças mortas sem Batismo? As crianças mortas sem Batismo vão para o Limbo, onde não há prêmio sobrenatural nem pena; porque, tendo o pecado original, e só ele, não merecem o paraíso, mas tampouco o inferno e o purgatório.",
+   "note": "Hoje, o Catecismo da Igreja Católica (n. 1261) não afirma o Limbo e confia as crianças mortas sem Batismo à misericórdia de Deus."
+  },
+  {
+   "ref": "pergunta 101",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Que é o purgatório? O purgatório é o sofrimento temporário da privação de Deus e de outras penas que tiram da alma todo resto de pecado para torná-la digna de ver a Deus."
+  },
+  {
+   "ref": "pergunta 102",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Podemos socorrer e até libertar as almas das penas do purgatório? Podemos socorrer e até libertar as almas das penas do purgatório com os sufrágios, isto é, com orações, indulgências, esmolas e outras obras boas, e sobretudo com a santa Missa."
+  },
+  {
+   "ref": "pergunta 103",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "É certo que existem o paraíso e o inferno? É certo que existem o paraíso e o inferno: Deus o revelou, prometendo muitas vezes aos bons a vida eterna e a sua própria alegria, e ameaçando os maus com a perdição e o fogo eterno."
+  },
+  {
+   "ref": "pergunta 104",
+   "section": "Parte I, O Credo. Capítulo V, Vinda de Jesus Cristo no fim do mundo e os dois juízos",
+   "text": "Quanto durarão o paraíso e o inferno? O paraíso e o inferno durarão eternamente."
+  },
+  {
+   "ref": "pergunta 105",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Que é a Igreja? A Igreja é a sociedade dos verdadeiros cristãos, isto é, dos batizados que professam a fé e a doutrina de Jesus Cristo, participam dos seus sacramentos e obedecem aos Pastores estabelecidos por Ele."
+  },
+  {
+   "ref": "pergunta 106",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por quem foi fundada a Igreja? A Igreja foi fundada por Jesus Cristo, que reuniu os seus fiéis em uma sociedade, a submeteu aos Apóstolos com São Pedro por cabeça, e lhe deu o sacrifício, os sacramentos e o Espírito Santo que a vivifica."
+  },
+  {
+   "ref": "pergunta 107",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Qual é a Igreja de Jesus Cristo? A Igreja de Jesus Cristo é a Igreja Católica Romana, porque só ela é una, santa, católica e apostólica, como Ele a quis."
+  },
+  {
+   "ref": "pergunta 108",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por que a Igreja é una? A Igreja é una porque todos os seus membros tiveram, têm e terão sempre uma única fé, um único sacrifício, os mesmos sacramentos e a mesma cabeça visível, o Romano Pontífice, sucessor de São Pedro, formando assim todos um só corpo, o corpo místico de Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 109",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por que a Igreja é santa? A Igreja é santa porque são santos Jesus Cristo, sua cabeça invisível, e o Espírito que a vivifica; porque nela são santos a doutrina, o sacrifício e os sacramentos, e todos são chamados a se santificar; e porque muitos realmente foram santos, e o são e o serão."
+  },
+  {
+   "ref": "pergunta 110",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por que a Igreja é católica? A Igreja é católica, isto é, universal, porque foi instituída e é adequada para todos os homens e está espalhada por toda a terra."
+  },
+  {
+   "ref": "pergunta 111",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por que a Igreja é apostólica? A Igreja é apostólica porque está fundada sobre os Apóstolos e sobre a sua pregação, e é governada pelos seus sucessores, os Pastores legítimos, que sem interrupção e sem alteração continuam a transmitir a doutrina e o poder deles."
+  },
+  {
+   "ref": "pergunta 112",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Quem são os legítimos Pastores da Igreja? Os legítimos Pastores da Igreja são o Papa, ou Sumo Pontífice, e os Bispos unidos a ele."
+  },
+  {
+   "ref": "pergunta 113",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Quem é o Papa? O Papa é o sucessor de São Pedro na sede de Roma e no primado, ou seja, no apostolado e episcopado universal; portanto, a cabeça visível, Vigário de Jesus Cristo, cabeça invisível, de toda a Igreja, que por isso se chama Católica Romana."
+  },
+  {
+   "ref": "pergunta 114",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "O Papa e os Bispos unidos a ele, que constituem? O Papa e os Bispos unidos a ele constituem a Igreja docente, chamada assim porque recebeu de Jesus Cristo a missão de ensinar as verdades e as leis divinas a todos os homens, que só dela recebem o conhecimento pleno e seguro, necessário para viver de modo cristão."
+  },
+  {
+   "ref": "pergunta 115",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "A Igreja docente pode errar ao nos ensinar as verdades reveladas por Deus? A Igreja docente não pode errar ao nos ensinar as verdades reveladas por Deus: ela é infalível porque, como prometeu Jesus Cristo, \"o Espírito da verdade\" (Jo 15,26) a assiste continuamente."
+  },
+  {
+   "ref": "pergunta 116",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "O Papa, sozinho, pode errar ao nos ensinar as verdades reveladas por Deus? O Papa, sozinho, não pode errar ao nos ensinar as verdades reveladas por Deus, ou seja, é infalível como a Igreja, quando, como Pastor e Mestre de todos os cristãos, define doutrinas sobre a fé e os costumes."
+  },
+  {
+   "ref": "pergunta 118",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por que Jesus Cristo instituiu a Igreja? Jesus Cristo instituiu a Igreja para que os homens encontrassem nela a guia segura e os meios de santidade e de salvação eterna."
+  },
+  {
+   "ref": "pergunta 119",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Quais são os meios de santidade e de salvação eterna que se encontram na Igreja? Os meios de santidade e de salvação eterna que se encontram na Igreja são a verdadeira fé, o sacrifício e os sacramentos, e os auxílios espirituais mútuos, como a oração, o conselho, o exemplo."
+  },
+  {
+   "ref": "pergunta 120",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Os meios de santidade e de salvação eterna são comuns a todos os homens? Os meios de santidade e de salvação eterna são comuns a todos os homens que pertencem à Igreja, isto é, aos fiéis, que nos escritos apostólicos são chamados santos; por isso a união e participação deles nesses meios é comunhão de santos em coisas santas."
+  },
+  {
+   "ref": "pergunta 121",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Por que são chamados santos os fiéis que se encontram na Igreja? Os fiéis que se encontram na Igreja são chamados santos porque são consagrados a Deus, justificados ou santificados pelos sacramentos, e obrigados a viver como santos."
+  },
+  {
+   "ref": "pergunta 122",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Que significa \"comunhão dos santos\"? Comunhão dos santos significa que todos os fiéis, formando um só corpo em Jesus Cristo, aproveitam de todo o bem que existe e se faz nesse mesmo corpo, ou seja, na Igreja universal, desde que não sejam impedidos pelo apego ao pecado."
+  },
+  {
+   "ref": "pergunta 123",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Os bem-aventurados do paraíso e as almas do purgatório estão na comunhão dos santos? Os bem-aventurados do paraíso e as almas do purgatório também estão na comunhão dos santos, porque, unidos entre si e conosco pela caridade, recebem uns as nossas orações e as outras os nossos sufrágios, e todos nos retribuem com a sua intercessão junto de Deus."
+  },
+  {
+   "ref": "pergunta 132",
+   "section": "Parte I, O Credo. Capítulo VI, Igreja Católica e comunhão dos santos",
+   "text": "Quem está fora da Igreja se salva? Quem está fora da Igreja por própria culpa e morre sem dor perfeita não se salva; mas quem ali se encontre sem culpa própria e viva bem pode salvar-se com o amor de caridade, que une a Deus e, em espírito, também à Igreja, isto é, à alma dela.",
+   "note": "O ensinamento atual sobre a salvação de quem está fora da Igreja está no Catecismo da Igreja Católica, n. 846 a 848."
+  },
+  {
+   "ref": "pergunta 133",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Que significa \"remissão dos pecados\"? Remissão dos pecados significa que Jesus Cristo deu aos Apóstolos e aos seus sucessores o poder de perdoar na Igreja todo pecado."
+  },
+  {
+   "ref": "pergunta 134",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Na Igreja, como se perdoam os pecados? Na Igreja, os pecados se perdoam principalmente com os sacramentos do Batismo e da Penitência, instituídos por Jesus Cristo para esse fim."
+  },
+  {
+   "ref": "pergunta 135",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Que é o pecado? O pecado é uma ofensa feita a Deus, desobedecendo à sua lei."
+  },
+  {
+   "ref": "pergunta 136",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "De quantas espécies é o pecado? O pecado é de duas espécies: original e atual."
+  },
+  {
+   "ref": "pergunta 137",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Qual é o pecado original? O pecado original é o pecado que a humanidade cometeu em Adão, sua cabeça, e que de Adão todo homem contrai por descendência natural."
+  },
+  {
+   "ref": "pergunta 138",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Entre os filhos de Adão, alguém foi preservado do pecado original? Entre os filhos de Adão, foi preservada do pecado original somente Maria Santíssima, que, por ter sido escolhida para Mãe de Deus, foi \"cheia de graça\" (Lc 1,28) e, portanto, sem pecado desde o primeiro instante; por isso a Igreja celebra a sua Imaculada Conceição."
+  },
+  {
+   "ref": "pergunta 139",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Como se apaga o pecado original? O pecado original se apaga com o santo Batismo."
+  },
+  {
+   "ref": "pergunta 140",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Qual é o pecado atual? O pecado atual é o que é cometido voluntariamente por quem tem o uso da razão."
+  },
+  {
+   "ref": "pergunta 141",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "De quantos modos se comete o pecado atual? O pecado atual se comete de quatro modos, isto é, por pensamentos, palavras, obras e omissões."
+  },
+  {
+   "ref": "pergunta 142",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "De quantas espécies é o pecado atual? O pecado atual é de duas espécies: mortal e venial."
+  },
+  {
+   "ref": "pergunta 143",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Que é o pecado mortal? O pecado mortal é uma desobediência à lei de Deus em coisa grave, feita com plena advertência e consentimento deliberado."
+  },
+  {
+   "ref": "pergunta 144",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Por que o pecado grave se chama mortal? O pecado grave se chama mortal porque priva a alma da graça divina, que é a sua vida, tira-lhe os méritos e a capacidade de adquirir novos, e a torna digna de pena ou morte eterna no inferno."
+  },
+  {
+   "ref": "pergunta 145",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Se o pecado mortal torna o homem incapaz de merecer, é então inútil que o pecador faça boas obras? Não é inútil que o pecador faça boas obras; pelo contrário, deve fazê-las, seja para não se tornar pior, omitindo-as e caindo em novos pecados, seja para se dispor com elas, de algum modo, à conversão e à recuperação da graça de Deus."
+  },
+  {
+   "ref": "pergunta 146",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Como se recupera a graça de Deus, perdida pelo pecado mortal? A graça de Deus, perdida pelo pecado mortal, se recupera com uma boa confissão sacramental ou com a dor perfeita, que liberta dos pecados, embora permaneça a obrigação de confessá-los."
+  },
+  {
+   "ref": "pergunta 147",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Junto com a graça, recuperam-se também os méritos perdidos pelo pecado mortal? Junto com a graça, por suma misericórdia de Deus, recuperam-se também os méritos perdidos pelo pecado mortal."
+  },
+  {
+   "ref": "pergunta 148",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Que é o pecado venial? O pecado venial é uma desobediência à lei de Deus em coisa leve, ou também em coisa por si grave, mas sem toda a advertência e o consentimento."
+  },
+  {
+   "ref": "pergunta 149",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Por que o pecado não grave se chama venial? O pecado não grave se chama venial, isto é, perdoável, porque não tira a graça, e pode-se obter o seu perdão com o arrependimento e com boas obras, mesmo sem a confissão sacramental."
+  },
+  {
+   "ref": "pergunta 150",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "O pecado venial é danoso à alma? O pecado venial é danoso à alma porque a esfria no amor de Deus, a dispõe ao pecado mortal e a torna digna de penas temporárias nesta vida e na outra."
+  },
+  {
+   "ref": "pergunta 151",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Os pecados são todos iguais? Os pecados não são todos iguais; e, como alguns pecados veniais são menos leves do que outros, assim alguns pecados mortais são mais graves e funestos."
+  },
+  {
+   "ref": "pergunta 152",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Entre os pecados mortais, quais são mais graves e funestos? Entre os pecados mortais, são mais graves e funestos os pecados contra o Espírito Santo e os que bradam aos céus."
+  },
+  {
+   "ref": "pergunta 153",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Por que os pecados contra o Espírito Santo são dos mais graves e funestos? Os pecados contra o Espírito Santo são dos mais graves e funestos porque com eles o homem se opõe aos dons espirituais da verdade e da graça e, por isso, mesmo podendo, dificilmente se converte."
+  },
+  {
+   "ref": "pergunta 154",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Por que os pecados que bradam aos céus são dos mais graves e funestos? Os pecados que bradam aos céus são dos mais graves e funestos porque são diretamente contrários ao bem da humanidade e odiosíssimos, tanto que provocam, mais do que os outros, os castigos de Deus."
+  },
+  {
+   "ref": "pergunta 155",
+   "section": "Parte I, O Credo. Capítulo VII, Remissão dos pecados e pecado",
+   "text": "Que coisa ajuda particularmente a nos manter longe do pecado? Para nos manter longe do pecado, ajuda particularmente o pensamento de que Deus está em toda parte e vê o segredo dos corações, e a consideração dos Novíssimos, ou seja, do que nos espera no fim desta vida e no fim do mundo."
+  },
+  {
+   "ref": "pergunta 156",
+   "section": "Parte I, O Credo. Capítulo VIII, Ressurreição da carne e vida eterna",
+   "text": "Que nos espera no fim desta vida? No fim desta vida nos esperam as dores e a dissolução da morte e o juízo particular."
+  },
+  {
+   "ref": "pergunta 157",
+   "section": "Parte I, O Credo. Capítulo VIII, Ressurreição da carne e vida eterna",
+   "text": "Que nos espera no fim do mundo? No fim do mundo nos esperam a ressurreição da carne e o juízo universal."
+  },
+  {
+   "ref": "pergunta 158",
+   "section": "Parte I, O Credo. Capítulo VIII, Ressurreição da carne e vida eterna",
+   "text": "Que significa \"ressurreição da carne\"? Ressurreição da carne significa que o nosso corpo, por virtude de Deus, se recomporá e se reunirá à alma para participar, na vida eterna, do prêmio ou do castigo que ela mereceu."
+  },
+  {
+   "ref": "pergunta 159",
+   "section": "Parte I, O Credo. Capítulo VIII, Ressurreição da carne e vida eterna",
+   "text": "Que significa \"vida eterna\"? Vida eterna significa que o prêmio, como a pena, durará eternamente, e que a visão de Deus será a verdadeira vida e felicidade da alma, enquanto a privação dele será a máxima infelicidade e como uma morte eterna."
+  },
+  {
+   "ref": "pergunta 160",
+   "section": "Parte I, O Credo. Capítulo VIII, Ressurreição da carne e vida eterna",
+   "text": "Que significa a palavra \"Amém\"? A palavra Amém significa em verdade, assim é e assim seja; e com ela confirmamos ser verdadeiro tudo o que confessamos no Credo, e desejamos para nós a remissão dos pecados, a ressurreição para a glória e a vida eterna em Deus."
+  },
+  {
+   "ref": "pergunta 161",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Que são os mandamentos de Deus? Os mandamentos de Deus, ou Decálogo, são as leis morais que Deus deu a Moisés no Antigo Testamento, no monte Sinai, e que Jesus Cristo aperfeiçoou no Novo."
+  },
+  {
+   "ref": "pergunta 162",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Que nos impõe o Decálogo? O Decálogo nos impõe os mais estritos deveres de natureza para com Deus, nós mesmos e o próximo, como também os outros deveres que deles derivam, por exemplo, os do próprio estado."
+  },
+  {
+   "ref": "pergunta 163",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "A que se reduzem os nossos deveres para com Deus e para com o próximo? Os nossos deveres para com Deus e para com o próximo se reduzem à caridade, isto é, ao \"maior e primeiro mandamento\", do amor a Deus, e ao \"semelhante\", do amor ao próximo: \"destes dois mandamentos\", disse Jesus Cristo, \"dependem toda a Lei e os Profetas\" (Mt 22,38-40)."
+  },
+  {
+   "ref": "pergunta 164",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Por que o mandamento do amor a Deus é o maior mandamento? O mandamento do amor a Deus é o maior mandamento porque quem o observa, amando a Deus com toda a alma, observa certamente todos os outros mandamentos."
+  },
+  {
+   "ref": "pergunta 165",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Os mandamentos de Deus podem ser observados? Os mandamentos de Deus podem ser observados todos e sempre, mesmo nas mais fortes tentações, com a graça que Deus nunca nega a quem o invoca de coração."
+  },
+  {
+   "ref": "pergunta 166",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Somos obrigados a observar os mandamentos de Deus? Somos obrigados a observar os mandamentos de Deus porque são impostos por Ele, nosso Senhor supremo, e ditados pela natureza e pela sã razão."
+  },
+  {
+   "ref": "pergunta 167",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Quem transgride os mandamentos de Deus peca gravemente? Quem deliberadamente transgride mesmo um só mandamento de Deus em matéria grave peca gravemente contra Deus e, por isso, merece o inferno."
+  },
+  {
+   "ref": "pergunta 168",
+   "section": "Parte II, Moral cristã. Capítulo I, Mandamentos de Deus em geral",
+   "text": "Que se deve notar nos mandamentos? Nos mandamentos deve-se notar o que é ordenado e o que é proibido."
+  },
+  {
+   "ref": "pergunta 169",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Que nos ordena o primeiro mandamento, \"Eu sou o Senhor teu Deus: não terás outro Deus além de mim\"? O primeiro mandamento, Eu sou o Senhor teu Deus: não terás outro Deus além de mim, nos ordena ser religiosos, isto é, crer em Deus e amá-lo, adorá-lo e servi-lo como o único verdadeiro Deus, Criador e Senhor de tudo."
+  },
+  {
+   "ref": "pergunta 170",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Que nos proíbe o primeiro mandamento? O primeiro mandamento nos proíbe a impiedade, a superstição, a irreligiosidade; além disso, a apostasia, a heresia, a dúvida voluntária e a ignorância culpável das verdades da fé."
+  },
+  {
+   "ref": "pergunta 171",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Que é impiedade? Impiedade é a recusa a Deus de todo culto."
+  },
+  {
+   "ref": "pergunta 172",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Que é superstição? Superstição é o culto divino, ou de latria, prestado a quem não é Deus, ou também a Deus, mas de modo não conveniente: por isso, a idolatria ou o culto de falsas divindades e de criaturas; o recurso ao demônio, aos espíritos e a todo meio suspeito para obter coisas humanamente impossíveis; o uso de ritos inconvenientes, vãos ou proibidos pela Igreja."
+  },
+  {
+   "ref": "pergunta 173",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Que é irreligiosidade? Irreligiosidade é a irreverência a Deus e às coisas divinas, como tentar a Deus, o sacrilégio ou profanação de pessoa ou de coisa sagrada, a simonia ou compra e venda de coisas espirituais ou ligadas às espirituais."
+  },
+  {
+   "ref": "pergunta 174",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Se o culto das criaturas é superstição, como não é superstição o culto católico dos Anjos e dos Santos? O culto católico dos Anjos e dos Santos não é superstição, porque não é culto divino ou de adoração, devida só a Deus: não os adoramos como a Deus, mas os veneramos como amigos de Deus e pelos dons que têm dele; portanto, para honra do próprio Deus, que nos Anjos e nos Santos opera maravilhas."
+  },
+  {
+   "ref": "pergunta 175",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Quem são os Santos? Os Santos são aqueles que, praticando heroicamente as virtudes segundo os ensinamentos e os exemplos de Jesus Cristo, mereceram especial glória no céu e também na terra, onde, por autoridade da Igreja, são publicamente honrados e invocados."
+  },
+  {
+   "ref": "pergunta 176",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Por que veneramos também o corpo dos Santos? Veneramos também o corpo dos Santos porque lhes serviu para exercer virtudes heroicas, foi certamente templo do Espírito Santo e ressurgirá glorioso para a vida eterna."
+  },
+  {
+   "ref": "pergunta 177",
+   "section": "Parte II, Moral cristã. Primeiro mandamento",
+   "text": "Por que veneramos também as menores relíquias e as imagens dos Santos? Veneramos também as menores relíquias e as imagens dos Santos para memória e honra deles, referindo a eles toda a veneração, de modo inteiramente diferente dos idólatras, que prestam às imagens ou ídolos um culto divino."
+  },
+  {
+   "ref": "pergunta 179",
+   "section": "Parte II, Moral cristã. Segundo mandamento",
+   "text": "Que nos proíbe o segundo mandamento, \"Não tomar o nome de Deus em vão\"? O segundo mandamento, Não tomar o nome de Deus em vão, nos proíbe desonrar o nome de Deus: por isso, nomeá-lo sem respeito; blasfemar contra Deus, a Santíssima Virgem, os Santos e as coisas santas; fazer juramentos falsos, não necessários ou de qualquer modo ilícitos."
+  },
+  {
+   "ref": "pergunta 180",
+   "section": "Parte II, Moral cristã. Segundo mandamento",
+   "text": "Que é o juramento? O juramento é chamar a Deus como testemunha do que se afirma ou do que se promete; por isso, quem jura o mal e quem perjura ofende sumamente a Deus, que é a Santidade e a Verdade."
+  },
+  {
+   "ref": "pergunta 181",
+   "section": "Parte II, Moral cristã. Segundo mandamento",
+   "text": "A blasfêmia é grande pecado? A blasfêmia é grande pecado porque é injúria e escárnio de Deus ou dos seus Santos, e muitas vezes também horrível heresia."
+  },
+  {
+   "ref": "pergunta 182",
+   "section": "Parte II, Moral cristã. Segundo mandamento",
+   "text": "Que nos ordena o segundo mandamento? O segundo mandamento nos ordena ter sempre reverência pelo santo nome de Deus e cumprir os votos e as promessas juradas."
+  },
+  {
+   "ref": "pergunta 183",
+   "section": "Parte II, Moral cristã. Segundo mandamento",
+   "text": "Que é o voto? O voto é a promessa feita a Deus de algum bem agradável a Ele, ao qual nos obrigamos por religião."
+  },
+  {
+   "ref": "pergunta 184",
+   "section": "Parte II, Moral cristã. Terceiro mandamento",
+   "text": "Que nos ordena o terceiro mandamento, \"Lembra-te de santificar as festas\"? O terceiro mandamento, Lembra-te de santificar as festas, nos ordena honrar a Deus nos dias de festa com atos de culto exterior, dos quais, para os cristãos, o essencial é a santa Missa."
+  },
+  {
+   "ref": "pergunta 185",
+   "section": "Parte II, Moral cristã. Terceiro mandamento",
+   "text": "Por que devemos fazer atos de culto exterior? Não basta adorar a Deus, que é Espírito, interiormente no coração? Não basta adorar a Deus interiormente no coração, mas devemos também prestar-lhe o culto exterior ordenado, porque somos sujeitos a Deus em todo o ser, alma e corpo, e devemos dar bom exemplo; e também porque, de outro modo, se perde o espírito religioso."
+  },
+  {
+   "ref": "pergunta 186",
+   "section": "Parte II, Moral cristã. Terceiro mandamento",
+   "text": "Que nos proíbe o terceiro mandamento? O terceiro mandamento nos proíbe, nos dias de festa, as obras servis."
+  },
+  {
+   "ref": "pergunta 187",
+   "section": "Parte II, Moral cristã. Terceiro mandamento",
+   "text": "Que obras se chamam servis? Chamam-se obras servis os trabalhos manuais próprios dos artesãos e dos operários."
+  },
+  {
+   "ref": "pergunta 188",
+   "section": "Parte II, Moral cristã. Terceiro mandamento",
+   "text": "São todas proibidas nos dias de festa as obras servis? Nos dias de festa são proibidas todas as obras servis não necessárias à vida e ao serviço de Deus, e não justificadas pela piedade ou por outro motivo grave."
+  },
+  {
+   "ref": "pergunta 189",
+   "section": "Parte II, Moral cristã. Terceiro mandamento",
+   "text": "Como convém ocupar os dias de festa? Convém ocupar os dias de festa para o bem da alma, frequentando a pregação e o catecismo e fazendo alguma boa obra, e também para o repouso do corpo, longe de todo vício e dissipação."
+  },
+  {
+   "ref": "pergunta 190",
+   "section": "Parte II, Moral cristã. Quarto mandamento",
+   "text": "Que nos ordena o quarto mandamento, \"Honra teu pai e tua mãe\"? O quarto mandamento, Honra teu pai e tua mãe, nos ordena amar, respeitar e obedecer aos pais e a quem quer que tenha poder sobre nós, isto é, os nossos superiores em autoridade."
+  },
+  {
+   "ref": "pergunta 191",
+   "section": "Parte II, Moral cristã. Quarto mandamento",
+   "text": "Que nos proíbe o quarto mandamento? O quarto mandamento nos proíbe ofender os pais e os superiores em autoridade e desobedecer a eles."
+  },
+  {
+   "ref": "pergunta 192",
+   "section": "Parte II, Moral cristã. Quarto mandamento",
+   "text": "Por que devemos obedecer aos superiores em autoridade? Devemos obedecer aos superiores em autoridade porque \"não há poder que não venha de Deus; portanto, quem resiste ao poder resiste à ordem de Deus\" (Rm 13,1-2)."
+  },
+  {
+   "ref": "pergunta 193",
+   "section": "Parte II, Moral cristã. Quinto mandamento",
+   "text": "Que nos proíbe o quinto mandamento, \"Não matar\"? O quinto mandamento, Não matar, nos proíbe causar dano à vida, tanto natural como espiritual, do próximo e nossa; por isso nos proíbe o homicídio, o suicídio, o duelo, os ferimentos, as pancadas, as injúrias, as imprecações e o escândalo."
+  },
+  {
+   "ref": "pergunta 196",
+   "section": "Parte II, Moral cristã. Quinto mandamento",
+   "text": "Por que o duelo é pecado? O duelo é pecado porque é sempre um atentado de homicídio e também quase de suicídio, feito por vingança privada, em desprezo da lei e da justiça pública; além disso, porque com ele se entrega insensatamente a decisão do direito e do erro à força, à destreza e ao acaso."
+  },
+  {
+   "ref": "pergunta 198",
+   "section": "Parte II, Moral cristã. Quinto mandamento",
+   "text": "Que é escândalo? Escândalo é dar ao próximo, com qualquer ato mau, ocasião de pecar."
+  },
+  {
+   "ref": "pergunta 199",
+   "section": "Parte II, Moral cristã. Quinto mandamento",
+   "text": "O escândalo é pecado grave? O escândalo é pecado gravíssimo, e Deus pedirá contas do mal que se faz os outros cometerem com pérfidas incitações e com maus exemplos: \"ai do homem por culpa de quem vem o escândalo\" (Mt 18,7)."
+  },
+  {
+   "ref": "pergunta 200",
+   "section": "Parte II, Moral cristã. Quinto mandamento",
+   "text": "Que nos ordena o quinto mandamento? O quinto mandamento nos ordena querer bem a todos, também aos inimigos, e reparar o mal corporal e espiritual feito ao próximo."
+  },
+  {
+   "ref": "pergunta 201",
+   "section": "Parte II, Moral cristã. Sexto mandamento",
+   "text": "Que nos proíbe o sexto mandamento, \"Não cometer atos impuros\"? O sexto mandamento, Não cometer atos impuros, nos proíbe toda impureza: por isso, as ações, as palavras, os olhares, os livros, as imagens, os espetáculos imorais."
+  },
+  {
+   "ref": "pergunta 202",
+   "section": "Parte II, Moral cristã. Sexto mandamento",
+   "text": "Que nos ordena o sexto mandamento? O sexto mandamento nos ordena ser \"santos no corpo\", tendo o máximo respeito pela própria pessoa e pela dos outros, como obras de Deus e templos onde Ele habita com a presença e com a graça."
+  },
+  {
+   "ref": "pergunta 203",
+   "section": "Parte II, Moral cristã. Sétimo mandamento",
+   "text": "Que nos proíbe o sétimo mandamento, \"Não roubar\"? O sétimo mandamento, Não roubar, nos proíbe prejudicar o próximo nos seus bens: por isso proíbe os furtos, os estragos, as usuras, as fraudes nos contratos e nos serviços, e ajudar nesses danos."
+  },
+  {
+   "ref": "pergunta 204",
+   "section": "Parte II, Moral cristã. Sétimo mandamento",
+   "text": "Que nos ordena o sétimo mandamento? O sétimo mandamento nos ordena restituir os bens dos outros, reparar os danos causados com culpa, pagar as dívidas e o justo salário aos operários."
+  },
+  {
+   "ref": "pergunta 205",
+   "section": "Parte II, Moral cristã. Sétimo mandamento",
+   "text": "Quem, podendo, não restitui ou não repara, obterá perdão? Quem, podendo, não restitui ou não repara, não obterá perdão, mesmo que com palavras se declare arrependido."
+  },
+  {
+   "ref": "pergunta 206",
+   "section": "Parte II, Moral cristã. Oitavo mandamento",
+   "text": "Que nos proíbe o oitavo mandamento, \"Não levantar falso testemunho\"? O oitavo mandamento, Não levantar falso testemunho, nos proíbe toda falsidade e o dano injusto à fama alheia: por isso, além do falso testemunho, a calúnia, a mentira, a detração ou maledicência, a adulação, o juízo e a suspeita temerários."
+  },
+  {
+   "ref": "pergunta 207",
+   "section": "Parte II, Moral cristã. Oitavo mandamento",
+   "text": "Que nos ordena o oitavo mandamento? O oitavo mandamento nos ordena dizer a verdade no tempo e no lugar oportunos, e interpretar para o bem, quando possível, as ações do próximo."
+  },
+  {
+   "ref": "pergunta 208",
+   "section": "Parte II, Moral cristã. Oitavo mandamento",
+   "text": "Quem prejudicou o bom nome do próximo, acusando-o falsamente ou falando mal dele, a que está obrigado? Quem prejudicou o bom nome do próximo, acusando-o falsamente ou falando mal dele, deve reparar, quanto puder, o dano causado."
+  },
+  {
+   "ref": "pergunta 209",
+   "section": "Parte II, Moral cristã. Nono e décimo mandamentos",
+   "text": "Que nos proíbe o nono mandamento, \"Não desejar a mulher do próximo\"? O nono mandamento, Não desejar a mulher do próximo, nos proíbe os pensamentos e os desejos maus."
+  },
+  {
+   "ref": "pergunta 210",
+   "section": "Parte II, Moral cristã. Nono e décimo mandamentos",
+   "text": "Que nos ordena o nono mandamento? O nono mandamento nos ordena a perfeita pureza da alma e o máximo respeito, também no íntimo do coração, pelo santuário da família."
+  },
+  {
+   "ref": "pergunta 211",
+   "section": "Parte II, Moral cristã. Nono e décimo mandamentos",
+   "text": "Que nos proíbe o décimo mandamento, \"Não cobiçar os bens do próximo\"? O décimo mandamento, Não cobiçar os bens do próximo, nos proíbe a avidez desenfreada das riquezas, sem consideração pelos direitos e pelo bem do próximo."
+  },
+  {
+   "ref": "pergunta 212",
+   "section": "Parte II, Moral cristã. Nono e décimo mandamentos",
+   "text": "Que nos ordena o décimo mandamento? O décimo mandamento nos ordena ser justos e moderados no desejo de melhorar a própria condição, e sofrer com paciência as dificuldades e as outras misérias permitidas pelo Senhor para nosso mérito, porque ao reino de Deus devemos chegar \"através de muitas tribulações\" (At 14,21)."
+  },
+  {
+   "ref": "pergunta 213",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Que são os preceitos gerais da Igreja? Os preceitos gerais da Igreja são leis com as quais ela, aplicando os mandamentos de Deus, prescreve aos fiéis alguns atos de religião e determinadas abstinências."
+  },
+  {
+   "ref": "pergunta 214",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Como a Igreja tem autoridade para fazer leis e preceitos? A Igreja tem autoridade para fazer leis e preceitos porque a recebeu, na pessoa dos Apóstolos, de Jesus Cristo, o Homem-Deus; e por isso quem desobedece à Igreja desobedece ao próprio Deus."
+  },
+  {
+   "ref": "pergunta 215",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Na Igreja, quem pode fazer leis e preceitos? Na Igreja, podem fazer leis e preceitos o Papa e os Bispos, como sucessores dos Apóstolos, aos quais Jesus Cristo disse: \"Quem vos ouve, a mim ouve; e quem vos despreza, a mim despreza\" (Lc 10,16)."
+  },
+  {
+   "ref": "pergunta 216",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Que nos ordena o primeiro preceito, \"Ouvir a Missa aos domingos e nas outras festas de guarda\"? O primeiro preceito, Ouvir a Missa aos domingos e nas outras festas de guarda, nos ordena assistir devotamente à santa Missa nesses dias."
+  },
+  {
+   "ref": "pergunta 217",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Quem não ouve a Missa nos dias de preceito comete pecado grave? Quem, sem verdadeiro impedimento, não ouve a Missa nos dias de preceito, e quem não dá aos seus dependentes a possibilidade de ouvi-la, comete pecado grave e não cumpre o mandamento divino de santificar as festas."
+  },
+  {
+   "ref": "pergunta 218",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Que nos proíbe o segundo preceito com as palavras \"não comer carne na sexta-feira e nos outros dias proibidos\"? O segundo preceito, com as palavras não comer carne na sexta-feira e nos outros dias proibidos, nos proíbe comer carne na sexta-feira (dia da Paixão e Morte de Jesus Cristo) e em alguns dias de jejum.",
+   "note": "As regras mudaram. Hoje valem os cânones 1249 a 1253 do Código de Direito Canônico e as normas da CNBB, que permitem trocar a abstinência das sextas-feiras por outra prática de penitência."
+  },
+  {
+   "ref": "pergunta 222",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Por que a Igreja nos impõe abstinências e jejuns? A Igreja nos impõe, em conformidade com o exemplo e a doutrina de Jesus Cristo, abstinências e jejuns para penitência dos pecados, para mortificação da gula e das paixões, e por outras necessidades particulares."
+  },
+  {
+   "ref": "pergunta 223",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Que nos ordena o terceiro preceito, \"Confessar-se ao menos uma vez por ano e comungar ao menos na Páscoa\"? O terceiro preceito, Confessar-se ao menos uma vez por ano e comungar ao menos na Páscoa, nos ordena aproximar-nos da Penitência ao menos uma vez por ano, e da Eucaristia ao menos no tempo da Páscoa."
+  },
+  {
+   "ref": "pergunta 224",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Por que a Igreja, ao impor que nos confessemos e comunguemos uma vez por ano, acrescenta a palavra \"ao menos\"? A Igreja, ao impor que nos confessemos e comunguemos uma vez por ano, acrescenta a palavra ao menos para nos lembrar da utilidade, e até da necessidade, de receber com frequência esses sacramentos, como é o seu desejo."
+  },
+  {
+   "ref": "pergunta 225",
+   "section": "Parte II, Moral cristã. Capítulo II, Preceitos gerais da Igreja",
+   "text": "Que nos ordena o quarto preceito, \"Socorrer as necessidades da Igreja, contribuindo segundo as leis ou os costumes\"? O quarto preceito, Socorrer as necessidades da Igreja, contribuindo segundo as leis ou os costumes, nos ordena fazer as ofertas estabelecidas pela autoridade ou pelo uso, para o conveniente exercício do culto e para o honesto sustento dos ministros de Deus."
+  },
+  {
+   "ref": "pergunta 227",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Que é a virtude? A virtude é uma constante disposição da alma para fazer o bem."
+  },
+  {
+   "ref": "pergunta 228",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Quantas espécies de virtude há? Há duas espécies de virtude: as virtudes naturais, que adquirimos repetindo atos bons, como as que se chamam morais; e as virtudes sobrenaturais, que não podemos adquirir nem mesmo exercer só com as nossas forças, mas nos são dadas por Deus, e são as virtudes próprias do cristão."
+  },
+  {
+   "ref": "pergunta 229",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Quais são as virtudes próprias do cristão? As virtudes próprias do cristão são as virtudes sobrenaturais, e especialmente a fé, a esperança e a caridade, que se chamam teologais ou divinas porque têm o próprio Deus por objeto e por motivo."
+  },
+  {
+   "ref": "pergunta 230",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Como recebemos e exercemos as virtudes sobrenaturais? Recebemos as virtudes sobrenaturais junto com a graça santificante, por meio dos sacramentos ou pelo amor de caridade, e as exercemos com as graças atuais dos bons pensamentos e das inspirações com que Deus nos move e nos ajuda em todo ato bom."
+  },
+  {
+   "ref": "pergunta 231",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Entre as virtudes sobrenaturais, qual é a mais excelente? Entre as virtudes sobrenaturais, a mais excelente é a caridade, porque é inseparável da graça santificante, nos une intimamente a Deus e ao próximo, nos move à perfeita observância da Lei e a toda boa obra, e não cessará nunca: nela está a perfeição cristã."
+  },
+  {
+   "ref": "pergunta 232",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Que é a fé? A fé é aquela virtude sobrenatural pela qual cremos, pela autoridade de Deus, no que Ele revelou e nos propõe a crer por meio da Igreja."
+  },
+  {
+   "ref": "pergunta 233",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "O que Deus revelou e nos propõe a crer por meio da Igreja, onde se conserva? O que Deus revelou e nos propõe a crer por meio da Igreja se conserva na Sagrada Escritura e na Tradição."
+  },
+  {
+   "ref": "pergunta 234",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Que é a Sagrada Escritura? A Sagrada Escritura é a coleção dos livros escritos por inspiração de Deus no Antigo e no Novo Testamento, e recebidos pela Igreja como obra do próprio Deus."
+  },
+  {
+   "ref": "pergunta 235",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Que é a Tradição? A Tradição é o ensinamento de Jesus Cristo e dos Apóstolos, feito de viva voz e transmitido pela Igreja até nós sem alteração."
+  },
+  {
+   "ref": "pergunta 236",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Quem pode com autoridade fazer-nos conhecer inteiramente e no verdadeiro sentido as verdades contidas na Escritura e na Tradição? Só a Igreja pode com autoridade fazer-nos conhecer inteiramente e no verdadeiro sentido as verdades contidas na Escritura e na Tradição, porque só a ela Deus confiou o depósito da fé e enviou o Espírito Santo, que continuamente a assiste para que não erre."
+  },
+  {
+   "ref": "pergunta 237",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Basta crer em geral nas verdades reveladas por Deus? Não basta crer em geral nas verdades reveladas por Deus; em algumas, isto é, na existência de Deus remunerador e nos dois mistérios principais, deve-se crer também com expresso ato de fé."
+  },
+  {
+   "ref": "pergunta 238",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Que é a esperança? A esperança é aquela virtude sobrenatural pela qual confiamos em Deus e dele esperamos a vida eterna e as graças necessárias para merecê-la aqui embaixo com as boas obras."
+  },
+  {
+   "ref": "pergunta 239",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Por que motivo esperamos de Deus a vida eterna e as graças necessárias para merecê-la? Esperamos de Deus a vida eterna e as graças necessárias para merecê-la porque Ele, infinitamente bom e fiel, no-las prometeu pelos méritos de Jesus Cristo; por isso, quem desconfia ou desespera o ofende sumamente."
+  },
+  {
+   "ref": "pergunta 240",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Que é a caridade? A caridade é aquela virtude sobrenatural pela qual amamos a Deus por si mesmo sobre todas as coisas, e ao próximo como a nós mesmos por amor de Deus."
+  },
+  {
+   "ref": "pergunta 241",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Por que devemos amar a Deus? Devemos amar a Deus por si mesmo, como o sumo Bem, fonte de todo o nosso bem; e por isso devemos também amá-lo sobre todas as coisas, \"com todo o coração, com toda a alma, com toda a mente e com todas as forças\" (Mc 12,30)."
+  },
+  {
+   "ref": "pergunta 242",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Por que devemos amar o próximo? Devemos amar o próximo por amor de Deus, que no-lo ordena, e porque todo homem é criado à imagem de Deus, como nós, e é nosso irmão."
+  },
+  {
+   "ref": "pergunta 243",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes em geral e virtudes teologais",
+   "text": "Somos obrigados a amar também os inimigos? Somos obrigados a amar também os inimigos, perdoando as ofensas, porque também eles são nosso próximo, e porque Jesus Cristo nos deu disso expresso mandamento."
+  },
+  {
+   "ref": "pergunta 244",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Quando devemos fazer atos de fé, de esperança e de caridade? Devemos fazer atos de fé, de esperança e de caridade muitas vezes na vida e, em particular, quando temos tentações a vencer ou importantes deveres cristãos a cumprir, e nos perigos de morte."
+  },
+  {
+   "ref": "pergunta 245",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "É bom fazer com frequência atos de fé, de esperança e de caridade? É bom fazer com frequência atos de fé, de esperança e de caridade para conservar, aumentar e fortalecer virtudes tão necessárias, que são como as partes vitais do \"homem espiritual\"."
+  },
+  {
+   "ref": "pergunta 246",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Como devemos fazer atos de fé, de esperança e de caridade? Devemos fazer atos de fé, de esperança e de caridade com o coração, com a boca e com as obras, dando prova deles na nossa conduta."
+  },
+  {
+   "ref": "pergunta 247",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Como se dá prova da fé? Dá-se prova da fé confessando-a e defendendo-a, quando for preciso, sem temor e sem respeito humano, e vivendo segundo as suas máximas: \"a fé sem as obras é morta\" (Tg 2,26)."
+  },
+  {
+   "ref": "pergunta 248",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Como se dá prova da esperança? Dá-se prova da esperança não se perturbando com as misérias e contrariedades da vida, nem mesmo com as perseguições; mas vivendo resignados, seguros das promessas de Deus."
+  },
+  {
+   "ref": "pergunta 249",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Como se dá prova da caridade? Dá-se prova da caridade observando os mandamentos e exercendo as obras de misericórdia e, se Deus chama, seguindo os conselhos evangélicos."
+  },
+  {
+   "ref": "pergunta 250",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Que são os conselhos evangélicos? Os conselhos evangélicos são exortações que Jesus Cristo fez no Evangelho a uma vida mais perfeita, mediante a prática de virtudes não ordenadas."
+  },
+  {
+   "ref": "pergunta 251",
+   "section": "Parte II, Moral cristã. Capítulo III, Atos de fé, de esperança e de caridade e conselhos evangélicos",
+   "text": "Quais são os principais conselhos evangélicos? Os principais conselhos evangélicos são: a pobreza voluntária, a castidade perpétua e a obediência perfeita."
+  },
+  {
+   "ref": "pergunta 252",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que é a virtude moral? A virtude moral é o hábito de fazer o bem, adquirido repetindo atos bons."
+  },
+  {
+   "ref": "pergunta 253",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Quais são as principais virtudes morais? As principais virtudes morais são: a religião, que nos faz prestar a Deus o culto devido, e as quatro virtudes cardeais, prudência, justiça, fortaleza e temperança, que nos fazem honestos no viver."
+  },
+  {
+   "ref": "pergunta 254",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Por que as virtudes cardeais são chamadas assim? As virtudes cardeais são chamadas assim porque são o gonzo, isto é, o sustentáculo das outras virtudes morais."
+  },
+  {
+   "ref": "pergunta 255",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que é a prudência? A prudência é a virtude que dirige os atos ao devido fim e faz discernir e usar os meios bons."
+  },
+  {
+   "ref": "pergunta 256",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que é a justiça? A justiça é a virtude que faz dar a cada um o que lhe é devido."
+  },
+  {
+   "ref": "pergunta 257",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que é a fortaleza? A fortaleza é a virtude que faz enfrentar, sem temeridade e sem timidez, qualquer dificuldade ou perigo, e até a morte, pelo serviço de Deus e pelo bem do próximo."
+  },
+  {
+   "ref": "pergunta 258",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que é a temperança? A temperança é a virtude que refreia as paixões e os desejos, especialmente os sensuais, e modera o uso dos bens sensíveis."
+  },
+  {
+   "ref": "pergunta 259",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que são as paixões? As paixões são comoções ou movimentos violentos da alma que, se não são moderados pela razão, arrastam ao vício e, muitas vezes, também ao delito."
+  },
+  {
+   "ref": "pergunta 260",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Que é o vício? O vício é o hábito de fazer o mal, adquirido repetindo atos maus."
+  },
+  {
+   "ref": "pergunta 261",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Quais são os vícios principais? Os vícios principais são os sete vícios capitais, chamados assim porque são cabeça e origem dos outros vícios e pecados: soberba, avareza, luxúria, ira, gula, inveja e preguiça."
+  },
+  {
+   "ref": "pergunta 262",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Quais são as virtudes opostas aos vícios capitais? As virtudes opostas aos vícios capitais são: a humildade, a liberalidade, a castidade, a paciência, a sobriedade, a fraternidade e a diligência no serviço de Deus."
+  },
+  {
+   "ref": "pergunta 263",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Jesus Cristo recomendou em particular alguma virtude moral? Jesus Cristo recomendou em particular algumas virtudes morais, chamando bem-aventurado, nas oito Bem-aventuranças evangélicas, quem as exercer."
+  },
+  {
+   "ref": "pergunta 264",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Dizei as Bem-aventuranças evangélicas. Bem-aventurados os pobres em espírito, porque deles é o reino dos céus. Bem-aventurados os mansos, porque herdarão a terra. Bem-aventurados os que choram, porque serão consolados. Bem-aventurados os que têm fome e sede de justiça, porque serão saciados. Bem-aventurados os misericordiosos, porque encontrarão misericórdia. Bem-aventurados os puros de coração, porque verão a Deus. Bem-aventurados os pacíficos, porque serão chamados filhos de Deus. Bem-aventurados os perseguidos por amor da justiça, porque deles é o reino dos céus (Mt 5,3-10)."
+  },
+  {
+   "ref": "pergunta 265",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Por que Jesus Cristo, nas Bem-aventuranças evangélicas, chamou bem-aventuradas, contra a opinião do mundo, as pessoas humildes e atribuladas? Jesus Cristo, nas Bem-aventuranças evangélicas, chamou bem-aventuradas, contra a opinião do mundo, as pessoas humildes e atribuladas porque terão prêmio especial de Deus; e assim nos ensinou a imitá-las, sem fazer caso das falsas máximas do mundo."
+  },
+  {
+   "ref": "pergunta 266",
+   "section": "Parte II, Moral cristã. Capítulo III, Virtudes morais, vícios e Bem-aventuranças",
+   "text": "Podem ser verdadeiramente felizes os que seguem as máximas do mundo? Os que seguem as máximas do mundo não podem ser verdadeiramente felizes, porque não buscam a Deus, seu Senhor e sua verdadeira felicidade; e assim não têm a paz da consciência e caminham para a perdição."
+  },
+  {
+   "ref": "pergunta 267",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que são os sacramentos? Os sacramentos são sinais eficazes da graça, instituídos por Jesus Cristo para nos santificar."
+  },
+  {
+   "ref": "pergunta 268",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Por que os sacramentos são sinais eficazes da graça? Os sacramentos são sinais da graça porque, com a parte sensível que têm, significam ou indicam a graça invisível que conferem; e são sinais eficazes porque, significando a graça, realmente a conferem."
+  },
+  {
+   "ref": "pergunta 269",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que graça conferem os sacramentos? Os sacramentos conferem a graça santificante e a graça sacramental."
+  },
+  {
+   "ref": "pergunta 270",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que é a graça santificante? A graça santificante é aquele dom sobrenatural, inerente à nossa alma e por isso habitual, que nos torna santos, isto é, justos, amigos e filhos adotivos de Deus, irmãos de Jesus Cristo e herdeiros do paraíso."
+  },
+  {
+   "ref": "pergunta 271",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que é a graça sacramental? A graça sacramental é o direito às graças especiais necessárias para alcançar o fim próprio de cada sacramento."
+  },
+  {
+   "ref": "pergunta 272",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Quem deu aos sacramentos a virtude de conferir a graça? Jesus Cristo, o Homem-Deus, deu aos sacramentos a virtude de conferir a graça, que Ele mesmo nos mereceu com a sua Paixão e Morte."
+  },
+  {
+   "ref": "pergunta 273",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Como os sacramentos nos santificam? Os sacramentos nos santificam ou dando-nos a primeira graça santificante, que apaga o pecado, ou aumentando em nós a graça que já possuímos."
+  },
+  {
+   "ref": "pergunta 274",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que sacramentos nos dão a primeira graça? Dão-nos a primeira graça o Batismo e a Penitência, que se chamam sacramentos dos mortos porque dão a vida da graça às almas mortas pelo pecado."
+  },
+  {
+   "ref": "pergunta 275",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que sacramentos aumentam em nós a graça? Aumentam em nós a graça a Crisma, a Eucaristia, a Extrema-Unção, a Ordem e o Matrimônio, que se chamam sacramentos dos vivos porque quem os recebe já deve viver espiritualmente pela graça de Deus."
+  },
+  {
+   "ref": "pergunta 276",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Quem recebe um sacramento dos vivos sabendo que não está na graça de Deus comete pecado? Quem recebe um sacramento dos vivos sabendo que não está na graça de Deus comete gravíssimo pecado de sacrilégio, porque recebe indignamente uma coisa sagrada."
+  },
+  {
+   "ref": "pergunta 277",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que devemos fazer para conservar a graça dos sacramentos? Para conservar a graça dos sacramentos devemos corresponder com a nossa própria ação, fazendo o bem e fugindo do mal."
+  },
+  {
+   "ref": "pergunta 278",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Quais são os sacramentos mais necessários para se salvar? Os sacramentos mais necessários para se salvar são os sacramentos dos mortos, isto é, o Batismo e a Penitência, porque dão a primeira graça ou a vida espiritual."
+  },
+  {
+   "ref": "pergunta 279",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "O Batismo e a Penitência são igualmente necessários? O Batismo e a Penitência não são igualmente necessários, porque o Batismo é necessário a todos, já que todos nascem com o pecado original; a Penitência, porém, é necessária aos que, depois do Batismo, perderam a graça pecando mortalmente."
+  },
+  {
+   "ref": "pergunta 280",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Se o Batismo é necessário a todos, alguém pode salvar-se sem Batismo? Sem Batismo ninguém pode salvar-se; quando, porém, não se pode receber o Batismo de água, basta o Batismo de sangue, isto é, o martírio sofrido por Jesus Cristo, ou então o Batismo de desejo, que é o amor de caridade, desejoso dos meios de salvação instituídos por Deus.",
+   "note": "O Catecismo da Igreja Católica trata hoje deste tema nos n. 1257 a 1261, também para os catecúmenos e as crianças mortas sem Batismo."
+  },
+  {
+   "ref": "pergunta 281",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Quantas vezes se podem receber os sacramentos? Alguns sacramentos podem ser recebidos várias vezes; outros, uma só vez."
+  },
+  {
+   "ref": "pergunta 282",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que sacramentos se recebem uma só vez? Recebem-se uma só vez o Batismo, a Crisma e a Ordem."
+  },
+  {
+   "ref": "pergunta 283",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Por que o Batismo, a Crisma e a Ordem se recebem uma só vez? O Batismo, a Crisma e a Ordem se recebem uma só vez porque imprimem na alma um caráter permanente, operando uma consagração perpétua do homem a Jesus Cristo, que o distingue de quem não a tenha."
+  },
+  {
+   "ref": "pergunta 284",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que é o caráter? O caráter é um sinal distintivo espiritual que nunca se apaga."
+  },
+  {
+   "ref": "pergunta 285",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que caráter imprimem na alma o Batismo, a Crisma e a Ordem? O Batismo imprime na alma o caráter de cristão; a Crisma, o de soldado de Jesus Cristo; a Ordem, o de seu ministro."
+  },
+  {
+   "ref": "pergunta 286",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Quantas coisas se requerem para fazer um sacramento? Para fazer um sacramento requerem-se três coisas: a matéria, a forma e o ministro, que tenha a intenção de fazer o que faz a Igreja."
+  },
+  {
+   "ref": "pergunta 287",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que é a matéria do sacramento? Matéria do sacramento é o elemento sensível que se requer para fazê-lo, como a água no Batismo."
+  },
+  {
+   "ref": "pergunta 288",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Que é a forma do sacramento? Forma do sacramento são as palavras que o ministro deve proferir no ato mesmo de aplicar a matéria."
+  },
+  {
+   "ref": "pergunta 289",
+   "section": "Parte III, Meios da graça. Capítulo I, Sacramentos em geral",
+   "text": "Quem é o ministro do sacramento? Ministro do sacramento é a pessoa capaz que o faz ou confere, em nome e por autoridade de Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 290",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Que é o Batismo? O Batismo é o sacramento que nos faz cristãos, isto é, seguidores de Jesus Cristo, filhos de Deus e membros da Igreja."
+  },
+  {
+   "ref": "pergunta 291",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Qual é a matéria do Batismo? Matéria do Batismo é a água natural."
+  },
+  {
+   "ref": "pergunta 292",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Qual é a forma do Batismo? Forma do Batismo são as palavras: Eu te batizo em nome do Pai e do Filho e do Espírito Santo."
+  },
+  {
+   "ref": "pergunta 293",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Quem é ministro do Batismo? Ministro do Batismo é, de ordinário, o sacerdote; mas, em caso de necessidade, pode ser qualquer pessoa, também um herege ou infiel, desde que tenha a intenção de fazer o que faz a Igreja."
+  },
+  {
+   "ref": "pergunta 294",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Como se dá o Batismo? O Batismo se dá derramando a água sobre a cabeça do batizando e dizendo ao mesmo tempo as palavras da forma."
+  },
+  {
+   "ref": "pergunta 295",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Que efeitos produz o Batismo? O Batismo confere a primeira graça santificante e as virtudes sobrenaturais, tirando o pecado original e os atuais, se houver, com toda a dívida de pena devida por eles; imprime o caráter de cristão e torna capaz de receber os outros sacramentos."
+  },
+  {
+   "ref": "pergunta 296",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "O Batismo transforma o homem? O Batismo transforma o homem no espírito e o faz como que renascer, tornando-o um homem novo; por isso, então se lhe dá um nome conveniente, o de um Santo que lhe seja exemplo e protetor na vida de cristão."
+  },
+  {
+   "ref": "pergunta 297",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Quem recebe o Batismo, a que se obriga? Quem recebe o Batismo, tornando-se cristão, obriga-se a professar a fé e a observar a Lei de Jesus Cristo; e por isso renuncia a tudo o que a elas se opõe."
+  },
+  {
+   "ref": "pergunta 298",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "A que se renuncia ao receber o Batismo? Ao receber o Batismo, renuncia-se ao demônio, às suas obras e às suas pompas."
+  },
+  {
+   "ref": "pergunta 299",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Que se entende por obras e pompas do demônio? Por obras e pompas do demônio entendem-se os pecados, as vaidades do mundo e as suas máximas perversas, contrárias ao Evangelho."
+  },
+  {
+   "ref": "pergunta 300",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Como as crianças, no Batismo, renunciam ao demônio? As crianças, no Batismo, renunciam ao demônio por meio dos padrinhos."
+  },
+  {
+   "ref": "pergunta 301",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Quem são os padrinhos no Batismo? Os padrinhos no Batismo são os que apresentam à Igreja o batizando e respondem em seu nome, se é criança, assumindo, como pais espirituais, o cuidado da sua educação cristã, se nisso faltassem os pais; e por isso devem ser bons cristãos."
+  },
+  {
+   "ref": "pergunta 302",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Somos obrigados a manter as promessas e as renúncias feitas pelos padrinhos em nosso nome no Batismo? Somos obrigados a manter as promessas e as renúncias feitas pelos padrinhos em nosso nome no Batismo, porque elas nos impõem só o que Deus impõe a todos, e que nós mesmos deveríamos prometer para nos salvar."
+  },
+  {
+   "ref": "pergunta 303",
+   "section": "Parte III, Meios da graça. Capítulo II, Batismo",
+   "text": "Os pais, ou quem faz as suas vezes, quando devem mandar a criança ao Batismo? Os pais, ou quem faz as suas vezes, devem mandar a criança ao Batismo não mais tarde que oito ou dez dias; convém até assegurar-lhe logo a graça e a felicidade eterna, já que ela pode morrer muito facilmente.",
+   "note": "Hoje, o Código de Direito Canônico (cânon 867) pede que o Batismo seja nas primeiras semanas depois do nascimento e, em perigo de morte, sem demora."
+  },
+  {
+   "ref": "pergunta 304",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Que é a Crisma ou Confirmação? A Crisma ou Confirmação é o sacramento que nos faz perfeitos cristãos e soldados de Jesus Cristo, e nos imprime o caráter disso."
+  },
+  {
+   "ref": "pergunta 305",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Qual é a matéria da Crisma? Matéria da Crisma é o santo crisma, isto é, óleo misturado com bálsamo, consagrado pelo Bispo na quinta-feira santa."
+  },
+  {
+   "ref": "pergunta 306",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Qual é a forma da Crisma? Forma da Crisma são as palavras: Eu te assinalo com o sinal da Cruz e te confirmo com o crisma da salvação, em nome do Pai e do Filho e do Espírito Santo.",
+   "note": "O rito mudou em 1971. Hoje a fórmula é: Recebe, por este sinal, o Espírito Santo, o Dom de Deus."
+  },
+  {
+   "ref": "pergunta 307",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Quem é ministro da Crisma? Ministro da Crisma é o Bispo e, extraordinariamente, o sacerdote que tenha recebido do Papa essa faculdade."
+  },
+  {
+   "ref": "pergunta 308",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Como o Bispo administra a Crisma? O Bispo, estendidas as mãos sobre os crismandos, invoca o Espírito Santo; depois, com o santo crisma, unge em forma de cruz a testa de cada um, pronunciando as palavras da forma; em seguida lhe dá um leve tapa, dizendo: A paz esteja contigo; e no fim abençoa solenemente todos os crismados.",
+   "note": "O rito mudou em 1971, e o leve tapa não faz mais parte dele."
+  },
+  {
+   "ref": "pergunta 309",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "De que modo a Crisma nos faz perfeitos cristãos e soldados de Jesus Cristo? A Crisma nos faz perfeitos cristãos e soldados de Jesus Cristo dando-nos a abundância do Espírito Santo, isto é, da sua graça e dos seus dons, que nos confirmam ou fortalecem na fé e nas outras virtudes contra os inimigos espirituais."
+  },
+  {
+   "ref": "pergunta 310",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Com que idade é bom receber a Crisma? É bom receber a Crisma com cerca de sete anos de idade, porque então costumam começar as tentações, e se pode conhecer suficientemente a santidade e a graça deste sacramento.",
+   "note": "Hoje, a idade depende das normas da conferência dos bispos e de cada diocese (cânon 891)."
+  },
+  {
+   "ref": "pergunta 311",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Quem recebe a Crisma, que disposições deve ter? Quem recebe a Crisma deve estar na graça de Deus e, se tem o uso da razão, deve conhecer os mistérios principais da fé e aproximar-se do sacramento com devoção, profundamente compenetrado do que o rito significa."
+  },
+  {
+   "ref": "pergunta 312",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Que significa o santo crisma? O santo crisma, com o óleo, que se espalha e dá força, significa a graça abundante da Confirmação; e com o bálsamo, que é perfumado e preserva da corrupção, significa o bom odor das virtudes que o crismado deverá possuir, fugindo da corrupção dos vícios."
+  },
+  {
+   "ref": "pergunta 313",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Que significa a unção que se faz na testa em forma de cruz? A unção que se faz na testa em forma de cruz significa que o crismado, como forte soldado de Jesus Cristo, deverá trazer alta a fronte, sem se envergonhar da Cruz e sem ter medo dos inimigos da fé."
+  },
+  {
+   "ref": "pergunta 315",
+   "section": "Parte III, Meios da graça. Capítulo III, Crisma ou Confirmação",
+   "text": "Na Crisma há padrinhos? Na Crisma há padrinhos para os homens e madrinhas para as mulheres, que devem ser bons cristãos para edificar e assistir espiritualmente os crismados."
+  },
+  {
+   "ref": "pergunta 316",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Que é a Eucaristia? A Eucaristia é o sacramento que, sob as aparências do pão e do vinho, contém realmente o Corpo, Sangue, Alma e Divindade de Nosso Senhor Jesus Cristo, para alimento das almas."
+  },
+  {
+   "ref": "pergunta 317",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Qual é a matéria da Eucaristia? Matéria da Eucaristia é o pão de trigo e o vinho de uva."
+  },
+  {
+   "ref": "pergunta 318",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Qual é a forma da Eucaristia? Forma da Eucaristia são as palavras de Jesus Cristo: Isto é o meu Corpo; este é o Cálice do meu Sangue... derramado por vós e por muitos para remissão dos pecados."
+  },
+  {
+   "ref": "pergunta 319",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Quem é ministro da Eucaristia? Ministro da Eucaristia é o sacerdote, que, pronunciando na Missa as palavras de Jesus Cristo, muda o pão no Corpo e o vinho no Sangue dele."
+  },
+  {
+   "ref": "pergunta 320",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Quando Jesus Cristo instituiu a Eucaristia? Jesus Cristo instituiu a Eucaristia na última Ceia, antes da sua Paixão, quando consagrou o pão e o vinho e os distribuiu aos Apóstolos como seu Corpo e Sangue, ordenando que depois fizessem o mesmo em sua memória."
+  },
+  {
+   "ref": "pergunta 321",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Por que Jesus Cristo instituiu a Eucaristia? Jesus Cristo instituiu a Eucaristia para que fosse, na Missa, o sacrifício permanente do Novo Testamento e, na comunhão, o alimento das almas, em perpétua lembrança do seu amor e da sua Paixão e Morte."
+  },
+  {
+   "ref": "pergunta 322",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Na Eucaristia está o mesmo Jesus Cristo que está no céu, e que nasceu na terra de Maria Virgem? Na Eucaristia está o mesmo Jesus Cristo que está no céu, e que nasceu na terra de Maria Virgem."
+  },
+  {
+   "ref": "pergunta 323",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Por que credes que Jesus Cristo está verdadeiramente na Eucaristia? Creio que Jesus Cristo está verdadeiramente na Eucaristia porque Ele mesmo chamou seu Corpo e Sangue o pão e o vinho consagrados, e porque assim nos ensina a Igreja; mas é um mistério, e grande mistério."
+  },
+  {
+   "ref": "pergunta 324",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Que é a hóstia antes da consagração? A hóstia antes da consagração é pão."
+  },
+  {
+   "ref": "pergunta 325",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Depois da consagração, que é a hóstia? Depois da consagração, a hóstia é o verdadeiro Corpo de Nosso Senhor Jesus Cristo sob as aparências do pão."
+  },
+  {
+   "ref": "pergunta 326",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "No cálice, antes da consagração, que se contém? No cálice, antes da consagração, contém-se vinho com algumas gotas de água."
+  },
+  {
+   "ref": "pergunta 327",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Depois da consagração, que há no cálice? No cálice, depois da consagração, há o verdadeiro Sangue de Nosso Senhor Jesus Cristo sob as aparências do vinho."
+  },
+  {
+   "ref": "pergunta 328",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Quando o pão e o vinho se tornam Corpo e Sangue de Jesus? O pão e o vinho se tornam Corpo e Sangue de Jesus no momento da consagração."
+  },
+  {
+   "ref": "pergunta 329",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Depois da consagração, não há mais nada do pão e do vinho? Depois da consagração não há mais nem pão nem vinho, mas restam somente as suas espécies ou aparências, sem a substância."
+  },
+  {
+   "ref": "pergunta 330",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Que são as espécies ou aparências? As espécies ou aparências são tudo o que cai sob os sentidos, como a figura, a cor, o cheiro, o sabor do pão e do vinho."
+  },
+  {
+   "ref": "pergunta 331",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Sob as aparências do pão está só o Corpo de Jesus Cristo, ou sob as do vinho está só o seu Sangue? Não; sob as aparências do pão está Jesus Cristo todo, em Corpo, Sangue, Alma e Divindade; e assim também sob as do vinho."
+  },
+  {
+   "ref": "pergunta 332",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Quando se parte a hóstia em várias partes, parte-se o Corpo de Jesus Cristo? Quando se parte a hóstia em várias partes, não se parte o Corpo de Jesus Cristo, mas somente as espécies do pão; e o Corpo do Senhor permanece inteiro em cada parte."
+  },
+  {
+   "ref": "pergunta 333",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Jesus Cristo se encontra em todas as hóstias consagradas do mundo? Sim, Jesus Cristo se encontra em todas as hóstias consagradas do mundo."
+  },
+  {
+   "ref": "pergunta 334",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Por que se conserva nas igrejas a Santíssima Eucaristia? A Santíssima Eucaristia se conserva nas igrejas para que os fiéis a adorem, para que a recebam na comunhão e para que sintam nela a perpétua assistência e presença de Jesus Cristo na Igreja."
+  },
+  {
+   "ref": "pergunta 335",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Quantas coisas são necessárias para fazer uma boa comunhão? Para fazer uma boa comunhão são necessárias três coisas: 1ª, estar na graça de Deus; 2ª, saber e pensar a quem se vai receber; 3ª, estar em jejum desde a meia-noite.",
+   "note": "O jejum mudou. Hoje é de ao menos uma hora antes da comunhão, exceto de água e remédios (cânon 919)."
+  },
+  {
+   "ref": "pergunta 336",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Que significa \"estar na graça de Deus\"? Estar na graça de Deus significa ter a consciência limpa de todo pecado mortal."
+  },
+  {
+   "ref": "pergunta 337",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Quem comunga sabendo que está em pecado mortal recebe Jesus Cristo? Quem comunga sabendo que está em pecado mortal recebe Jesus Cristo, mas não a sua graça; pelo contrário, cometendo um horrível sacrilégio, torna-se merecedor de condenação."
+  },
+  {
+   "ref": "pergunta 338",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Que significa \"saber e pensar a quem se vai receber\"? Saber e pensar a quem se vai receber significa aproximar-se de Nosso Senhor Jesus Cristo na Eucaristia com fé viva, com ardente desejo e com profunda humildade e modéstia."
+  },
+  {
+   "ref": "pergunta 341",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Há obrigação de receber a comunhão? Há obrigação de receber a comunhão todo ano na Páscoa e, em perigo de morte, como viático que sustente a alma na viagem para a eternidade."
+  },
+  {
+   "ref": "pergunta 342",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Com que idade começa a obrigação da comunhão pascal? A obrigação da comunhão pascal começa na idade em que se é capaz de fazê-la com suficientes disposições, isto é, de ordinário, por volta dos sete anos."
+  },
+  {
+   "ref": "pergunta 343",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "É coisa boa e útil comungar com frequência? É coisa ótima e utilíssima comungar com frequência, até todos os dias, desde que se faça sempre com as devidas disposições."
+  },
+  {
+   "ref": "pergunta 344",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Depois da comunhão, quanto tempo Jesus Cristo permanece em nós? Depois da comunhão, Jesus Cristo permanece em nós enquanto duram as espécies eucarísticas."
+  },
+  {
+   "ref": "pergunta 345",
+   "section": "Parte III, Meios da graça. Capítulo IV, Eucaristia",
+   "text": "Que efeitos produz a Eucaristia em quem a recebe dignamente? A Eucaristia, em quem a recebe dignamente, conserva e aumenta a graça, que é a vida da alma, como faz o alimento para a vida do corpo; perdoa os pecados veniais e preserva dos mortais; dá consolação e conforto espiritual, aumentando a caridade e a esperança da vida eterna, da qual é penhor."
+  },
+  {
+   "ref": "pergunta 346",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "A Eucaristia é só um sacramento? A Eucaristia não é só um sacramento, mas é também o sacrifício permanente do Novo Testamento, e como tal se chama a santa Missa."
+  },
+  {
+   "ref": "pergunta 347",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "Que é o sacrifício? O sacrifício é a oferta pública a Deus de uma coisa que se destrói para professar que Ele é o Criador e Senhor supremo, a quem tudo inteiramente é devido."
+  },
+  {
+   "ref": "pergunta 348",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "Que é a santa Missa? A santa Missa é o sacrifício do Corpo e do Sangue de Jesus Cristo que, sob as espécies do pão e do vinho, é oferecido pelo sacerdote a Deus sobre o altar, em memória e renovação do sacrifício da Cruz."
+  },
+  {
+   "ref": "pergunta 349",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "O sacrifício da Missa é o mesmo sacrifício da Cruz? O sacrifício da Missa é o mesmo sacrifício da Cruz; só há diferença no modo de realizá-lo."
+  },
+  {
+   "ref": "pergunta 350",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "Que diferença há entre o sacrifício da Cruz e o da Missa? Entre o sacrifício da Cruz e o da Missa há esta diferença: na Cruz, Jesus Cristo se sacrificou dando voluntariamente o próprio Sangue, e mereceu para nós toda graça; já no altar Ele, sem derramar sangue, se sacrifica e se aniquila misticamente pelo ministério do sacerdote, e nos aplica os méritos do sacrifício da Cruz."
+  },
+  {
+   "ref": "pergunta 351",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "Para que fins se oferece a Deus a Missa? A Missa se oferece a Deus para prestar-lhe o culto supremo de latria ou adoração, para agradecer-lhe os seus benefícios, para aplacá-lo e dar-lhe satisfação pelos nossos pecados, e para obter graças, em proveito dos fiéis vivos e defuntos."
+  },
+  {
+   "ref": "pergunta 352",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "A Missa não se oferece também aos Santos? A Missa não se oferece aos Santos, mas só a Deus, mesmo quando se celebra em honra dos Santos: o sacrifício cabe só ao Criador e Senhor supremo."
+  },
+  {
+   "ref": "pergunta 353",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "Somos obrigados a ouvir a Missa? Somos obrigados a ouvir a Missa aos domingos e nas outras festas de guarda; é útil, porém, assistir a ela com frequência, para participar do maior ato da religião, sumamente agradável a Deus e meritório."
+  },
+  {
+   "ref": "pergunta 354",
+   "section": "Parte III, Meios da graça. Capítulo IV, Santo Sacrifício da Missa",
+   "text": "Qual é o modo mais conveniente de assistir à Missa? O modo mais conveniente de assistir à Missa é oferecê-la a Deus em união com o sacerdote, pensando no sacrifício da Cruz, isto é, na Paixão e Morte do Senhor, e comungando: a comunhão é união real com a Vítima imolada, e é por isso a maior participação no santo Sacrifício."
+  },
+  {
+   "ref": "pergunta 355",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Que é a Penitência? A Penitência ou Confissão é o sacramento instituído por Jesus Cristo para perdoar os pecados cometidos depois do Batismo."
+  },
+  {
+   "ref": "pergunta 356",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Quando o sacramento da Penitência foi instituído por Jesus Cristo? O sacramento da Penitência foi instituído por Jesus Cristo quando disse aos Apóstolos e, neles, aos seus sucessores: \"Recebei o Espírito Santo: a quem perdoardes os pecados, ser-lhes-ão perdoados; e a quem os retiverdes, ser-lhes-ão retidos\" (Jo 20,22-23)."
+  },
+  {
+   "ref": "pergunta 357",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Quem é ministro da Penitência? Ministro da Penitência é o sacerdote aprovado pelo Bispo."
+  },
+  {
+   "ref": "pergunta 358",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Quantas e quais coisas se requerem para fazer uma boa confissão? Para fazer uma boa confissão requerem-se cinco coisas: 1ª, o exame de consciência; 2ª, a dor dos pecados; 3ª, o propósito de não os cometer mais; 4ª, a confissão; 5ª, a satisfação ou penitência."
+  },
+  {
+   "ref": "pergunta 359",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Como se faz o exame de consciência? O exame de consciência se faz trazendo à memória os pecados cometidos por pensamentos, palavras, obras e omissões, contra os mandamentos de Deus, os preceitos da Igreja e as obrigações do próprio estado, a começar da última confissão bem feita."
+  },
+  {
+   "ref": "pergunta 360",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "No exame, devemos procurar o número dos pecados? No exame, devemos procurar com diligência também o número dos pecados mortais."
+  },
+  {
+   "ref": "pergunta 361",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Que é a dor? A dor ou arrependimento é aquele desgosto e ódio dos pecados cometidos que nos faz propor não pecar mais."
+  },
+  {
+   "ref": "pergunta 362",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "De quantas espécies é a dor? A dor é de duas espécies: perfeita, ou contrição, e imperfeita, ou atrição."
+  },
+  {
+   "ref": "pergunta 363",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Que é a dor perfeita ou contrição? A dor perfeita ou contrição é o desgosto dos pecados cometidos porque são ofensa a Deus nosso Pai, infinitamente bom e amável, e causa da Paixão e Morte do nosso Redentor Jesus Cristo, Filho de Deus."
+  },
+  {
+   "ref": "pergunta 364",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Por que a contrição é dor perfeita? A contrição é dor perfeita porque nasce de um motivo perfeito, isto é, do amor filial a Deus ou caridade, e porque nos obtém logo o perdão dos pecados, embora permaneça a obrigação de confessá-los."
+  },
+  {
+   "ref": "pergunta 365",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Que é a dor imperfeita ou atrição? A dor imperfeita ou atrição é o desgosto dos pecados cometidos pelo temor dos castigos eternos e temporais, ou também pela feiura do pecado."
+  },
+  {
+   "ref": "pergunta 366",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Por que a atrição é dor imperfeita? A atrição é dor imperfeita porque nasce de motivos menos perfeitos e próprios de servos mais do que de filhos, e porque não nos obtém o perdão dos pecados senão mediante o sacramento."
+  },
+  {
+   "ref": "pergunta 367",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "É necessário ter dor de todos os pecados cometidos? É necessário ter dor de todos os pecados mortais cometidos, sem exceção; e convém tê-la também dos veniais."
+  },
+  {
+   "ref": "pergunta 368",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Por que é necessário ter dor de todos os pecados mortais? É necessário ter dor de todos os pecados mortais porque com qualquer um deles se ofendeu gravemente a Deus, se perdeu a sua graça e se merece ficar separado dele para sempre."
+  },
+  {
+   "ref": "pergunta 369",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Que é o propósito? O propósito é a vontade resoluta de nunca mais cometer pecados e de fugir das suas ocasiões."
+  },
+  {
+   "ref": "pergunta 370",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Que é a ocasião do pecado? A ocasião do pecado é o que nos põe em perigo de pecar, seja pessoa ou coisa."
+  },
+  {
+   "ref": "pergunta 371",
+   "section": "Parte III, Meios da graça. Capítulo V, Penitência e exame de consciência",
+   "text": "Somos obrigados a fugir das ocasiões dos pecados? Somos obrigados a fugir das ocasiões dos pecados porque somos obrigados a fugir do pecado: quem não foge delas acaba por cair, pois \"quem ama o perigo nele perecerá\" (Eclo 3,27)."
+  },
+  {
+   "ref": "pergunta 372",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Que é a confissão? A confissão é a acusação dos pecados feita ao sacerdote confessor para receber a sua absolvição."
+  },
+  {
+   "ref": "pergunta 373",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Que pecados somos obrigados a confessar? Somos obrigados a confessar todos os pecados mortais ainda não confessados ou mal confessados; é útil, porém, confessar também os veniais."
+  },
+  {
+   "ref": "pergunta 374",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Como devemos acusar os pecados mortais? Devemos acusar os pecados mortais plenamente, sem nos deixar vencer por uma falsa vergonha e calar algum, declarando a sua espécie, o número e também as circunstâncias que acrescentassem uma nova malícia grave."
+  },
+  {
+   "ref": "pergunta 375",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Quem não se lembra do número exato dos pecados mortais, que deve fazer? Quem não se lembra do número exato dos pecados mortais deve dar a entender o número que lhe parece mais próximo da verdade."
+  },
+  {
+   "ref": "pergunta 376",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Por que não devemos deixar-nos vencer pela vergonha e calar algum pecado mortal? Não devemos deixar-nos vencer pela vergonha e calar algum pecado mortal porque nos confessamos a Jesus Cristo na pessoa do confessor, e este não pode revelar nenhum pecado, mesmo à custa da vida; e porque, de outro modo, não obtendo o perdão, seremos envergonhados diante de todos no juízo universal."
+  },
+  {
+   "ref": "pergunta 377",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Quem, por vergonha ou por outro motivo, calasse um pecado mortal, faria uma boa confissão? Quem, por vergonha ou por outro motivo não justo, calasse um pecado mortal não faria uma boa confissão, mas cometeria um sacrilégio."
+  },
+  {
+   "ref": "pergunta 378",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Que deve fazer quem sabe que não se confessou bem? Quem sabe que não se confessou bem deve refazer as confissões mal feitas e acusar-se dos sacrilégios cometidos."
+  },
+  {
+   "ref": "pergunta 379",
+   "section": "Parte III, Meios da graça. Capítulo V, Confissão dos pecados",
+   "text": "Quem, sem culpa, omitiu ou esqueceu um pecado mortal fez uma boa confissão? Quem, sem culpa, omitiu ou esqueceu um pecado mortal fez uma boa confissão; mas lhe resta a obrigação de acusar-se dele depois."
+  },
+  {
+   "ref": "pergunta 380",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Que é a absolvição? A absolvição é a sentença com que o sacerdote, em nome de Jesus Cristo, perdoa os pecados ao penitente, dizendo: Eu te absolvo dos teus pecados em nome do Pai e do Filho e do Espírito Santo. Amém."
+  },
+  {
+   "ref": "pergunta 381",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Perdoados os pecados com a absolvição, é também perdoada toda a pena merecida? Perdoados os pecados com a absolvição, é perdoada a pena eterna merecida com o pecado mortal; mas, se não se tem uma contrição perfeitíssima, resta ordinariamente a cumprir, nesta vida ou na outra, uma pena temporária."
+  },
+  {
+   "ref": "pergunta 382",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Que é a satisfação ou penitência sacramental? A satisfação ou penitência sacramental é a boa obra imposta pelo confessor para castigo e correção do pecador, e para desconto da pena temporária merecida pecando."
+  },
+  {
+   "ref": "pergunta 383",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Quando convém fazer a penitência sacramental? Convém fazer a penitência sacramental o quanto antes, se o confessor não marcou o tempo para ela."
+  },
+  {
+   "ref": "pergunta 384",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "A penitência sacramental basta para nos livrar de toda a pena temporária merecida com o pecado? A penitência sacramental não basta, de ordinário, para nos livrar de toda a pena temporária merecida com o pecado, e por isso convém suprir com outras obras de penitência e de piedade e com indulgências."
+  },
+  {
+   "ref": "pergunta 385",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Quais são as obras de penitência e de piedade? As obras de penitência e de piedade são: os jejuns, as mortificações, os atos de misericórdia espiritual e corporal, as orações, e o uso piedoso daquelas coisas bentas e daquelas cerimônias sagradas que se chamam sacramentais, como a água benta e as várias bênçãos."
+  },
+  {
+   "ref": "pergunta 386",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Que é a indulgência? A indulgência é uma remissão da pena temporária devida pelos pecados, que a Igreja concede sob certas condições a quem está em graça, aplicando-lhe os méritos e as satisfações superabundantes de Jesus Cristo, de Nossa Senhora e dos Santos, que constituem o tesouro da Igreja."
+  },
+  {
+   "ref": "pergunta 387",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "De quantas espécies é a indulgência? A indulgência é de duas espécies: plenária e parcial."
+  },
+  {
+   "ref": "pergunta 388",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Qual é a indulgência plenária? A indulgência plenária é a que perdoa toda a pena temporária devida pelos pecados."
+  },
+  {
+   "ref": "pergunta 389",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Qual é a indulgência parcial? A indulgência parcial é a que perdoa somente uma parte da pena temporária devida pelos pecados."
+  },
+  {
+   "ref": "pergunta 391",
+   "section": "Parte III, Meios da graça. Capítulo V, Absolvição, satisfação e indulgências",
+   "text": "Que se requer para ganhar as indulgências? Para ganhar as indulgências requer-se estar em estado de graça e cumprir bem as obras prescritas."
+  },
+  {
+   "ref": "pergunta 392",
+   "section": "Parte III, Meios da graça. Capítulo VI, Extrema-Unção",
+   "text": "Que é a Extrema-Unção? A Extrema-Unção, chamada também Santos Óleos, é o sacramento instituído para alívio espiritual e também corporal dos cristãos gravemente enfermos.",
+   "note": "Hoje este sacramento se chama Unção dos Enfermos. Pode ser recebido quando começa o perigo por doença ou velhice, e não só no fim da vida (Catecismo da Igreja Católica, n. 1514)."
+  },
+  {
+   "ref": "pergunta 393",
+   "section": "Parte III, Meios da graça. Capítulo VI, Extrema-Unção",
+   "text": "Quem é ministro da Extrema-Unção? Ministro da Extrema-Unção é o sacerdote pároco, ou outro sacerdote que tenha a permissão dele.",
+   "note": "Hoje este sacramento se chama Unção dos Enfermos. Pode ser recebido quando começa o perigo por doença ou velhice, e não só no fim da vida (Catecismo da Igreja Católica, n. 1514)."
+  },
+  {
+   "ref": "pergunta 395",
+   "section": "Parte III, Meios da graça. Capítulo VI, Extrema-Unção",
+   "text": "Que efeitos produz a Extrema-Unção? A Extrema-Unção aumenta a graça santificante; apaga os pecados veniais, e também os mortais que o enfermo, com atrição, não pudesse confessar; dá força para suportar com paciência o mal, resistir às tentações e morrer santamente, e ajuda também a recuperar a saúde, se for bom para a alma.",
+   "note": "Hoje este sacramento se chama Unção dos Enfermos. Pode ser recebido quando começa o perigo por doença ou velhice, e não só no fim da vida (Catecismo da Igreja Católica, n. 1514)."
+  },
+  {
+   "ref": "pergunta 396",
+   "section": "Parte III, Meios da graça. Capítulo VI, Extrema-Unção",
+   "text": "Quando se podem dar os Santos Óleos? Os Santos Óleos podem ser dados quando a doença é perigosa; e é bom dá-los logo depois da confissão e do Viático, enquanto o doente conserva a consciência.",
+   "note": "Hoje este sacramento se chama Unção dos Enfermos. Pode ser recebido quando começa o perigo por doença ou velhice, e não só no fim da vida (Catecismo da Igreja Católica, n. 1514)."
+  },
+  {
+   "ref": "pergunta 397",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Que é a Ordem? A Ordem é o sacramento que dá o poder de realizar as ações sagradas referentes à Eucaristia e à salvação das almas, e imprime o caráter de ministros de Deus."
+  },
+  {
+   "ref": "pergunta 398",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Quem é ministro da Ordem? Ministro da Ordem é o Bispo, que dá o Espírito Santo e o poder sagrado impondo as mãos e entregando os objetos sagrados próprios da Ordem, dizendo as palavras da forma prescrita."
+  },
+  {
+   "ref": "pergunta 399",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Por que o sacramento que faz os ministros de Deus se chama Ordem? O sacramento que faz os ministros de Deus se chama Ordem porque compreende vários graus de ministros, um subordinado ao outro, dos quais resulta a sagrada Hierarquia."
+  },
+  {
+   "ref": "pergunta 401",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "É grande a dignidade do Sacerdócio? A dignidade do Sacerdócio é grandíssima pelo seu poder sobre o Corpo real de Jesus Cristo, que torna presente na Eucaristia, e sobre o corpo místico dele, a Igreja, que governa, com a missão sublime de conduzir os homens à santidade e à vida bem-aventurada."
+  },
+  {
+   "ref": "pergunta 402",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Que fim deve ter quem entra nas Ordens? Quem entra nas Ordens deve ter por fim somente a glória de Deus e a salvação das almas."
+  },
+  {
+   "ref": "pergunta 403",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Pode cada um entrar nas Ordens por seu arbítrio? Ninguém pode entrar nas Ordens por seu arbítrio, mas deve ser chamado por Deus por meio do próprio Bispo, isto é, deve ter a vocação, com as virtudes e com as aptidões para o sagrado ministério que ela requer."
+  },
+  {
+   "ref": "pergunta 404",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Quem entrasse no Sacerdócio sem vocação faria mal? Quem entrasse no Sacerdócio sem vocação faria muito mal, porque dificilmente poderia observar os seus altíssimos deveres, com evidente perigo de escândalos públicos e de perdição eterna."
+  },
+  {
+   "ref": "pergunta 405",
+   "section": "Parte III, Meios da graça. Capítulo VII, Ordem",
+   "text": "Que deveres têm os fiéis para com os chamados às Ordens? Os fiéis têm o dever de deixar aos filhos e dependentes plena liberdade de seguir a vocação; além disso, de pedir a Deus bons pastores e ministros, e de jejuar para esse fim nas quatro Têmporas; por fim, de venerar os ordenados como pessoas consagradas a Deus."
+  },
+  {
+   "ref": "pergunta 406",
+   "section": "Parte III, Meios da graça. Capítulo VIII, Matrimônio",
+   "text": "Que é o Matrimônio? O Matrimônio é o sacramento que une o homem e a mulher indissoluvelmente, como estão unidos Jesus Cristo e a Igreja sua esposa, e lhes dá a graça de conviver santamente e de educar cristãmente os filhos."
+  },
+  {
+   "ref": "pergunta 407",
+   "section": "Parte III, Meios da graça. Capítulo VIII, Matrimônio",
+   "text": "Quem é ministro do Matrimônio? Ministros do Matrimônio são os esposos que o contraem."
+  },
+  {
+   "ref": "pergunta 408",
+   "section": "Parte III, Meios da graça. Capítulo VIII, Matrimônio",
+   "text": "Como se contrai o Matrimônio? O Matrimônio se contrai exprimindo o mútuo consentimento diante do pároco, ou de um sacerdote seu delegado, e de ao menos duas testemunhas."
+  },
+  {
+   "ref": "pergunta 412",
+   "section": "Parte III, Meios da graça. Capítulo VIII, Matrimônio",
+   "text": "Os esposos, ao contrair o Matrimônio, devem estar na graça de Deus? Os esposos, ao contrair o Matrimônio, devem estar na graça de Deus; de outro modo, cometem um sacrilégio."
+  },
+  {
+   "ref": "pergunta 413",
+   "section": "Parte III, Meios da graça. Capítulo VIII, Matrimônio",
+   "text": "Que deveres têm os esposos? Os esposos têm o dever de conviver santamente, de ajudar-se com afeto constante nas necessidades espirituais e temporais, e de educar bem os filhos, cuidando da alma não menos que do corpo, e formando-os antes de tudo na religião e na virtude com a palavra e com o exemplo."
+  },
+  {
+   "ref": "pergunta 414",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Que é a oração? A oração é uma piedosa elevação da alma a Deus para bem conhecê-lo, adorá-lo, agradecer-lhe e pedir-lhe aquilo de que precisamos."
+  },
+  {
+   "ref": "pergunta 415",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "De quantas espécies é a oração? A oração é de duas espécies: mental e vocal."
+  },
+  {
+   "ref": "pergunta 416",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Qual é a oração mental? A oração mental é a que se faz só com a mente e com o coração: tais são a meditação das verdades cristãs e a contemplação."
+  },
+  {
+   "ref": "pergunta 417",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Qual é a oração vocal? A oração vocal, chamada mais comumente prece, é a que se faz com as palavras acompanhadas da mente e do coração."
+  },
+  {
+   "ref": "pergunta 418",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Como se deve rezar? Deve-se rezar refletindo que estamos na presença da infinita majestade de Deus e precisamos da sua misericórdia; por isso devemos ser humildes, atentos e devotos."
+  },
+  {
+   "ref": "pergunta 419",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "É necessário rezar? É necessário rezar, e rezar com frequência, porque Deus o ordena, e, ordinariamente, só se rezamos Ele concede as graças espirituais e temporais."
+  },
+  {
+   "ref": "pergunta 420",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Por que Deus concede as graças que pedimos? Deus concede as graças que pedimos porque Ele, que é fidelíssimo, prometeu ouvir-nos se lhe rezarmos com confiança e perseverança em nome de Jesus Cristo."
+  },
+  {
+   "ref": "pergunta 421",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Por que devemos rezar a Deus em nome de Jesus Cristo? Devemos rezar a Deus em nome de Jesus Cristo porque só dele, seu Filho e único Mediador entre Deus e os homens, recebem valor as nossas orações e boas obras; por isso a Igreja costuma terminar as orações com estas palavras ou outras equivalentes: por vosso Filho Jesus Cristo, Nosso Senhor."
+  },
+  {
+   "ref": "pergunta 422",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Por que nem sempre somos atendidos nas nossas orações? Nem sempre somos atendidos nas nossas orações ou porque rezamos mal, ou porque pedimos coisas não úteis ao nosso verdadeiro bem, isto é, ao bem espiritual."
+  },
+  {
+   "ref": "pergunta 423",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Que coisas devemos pedir a Deus? Devemos pedir a Deus a sua glória e, para nós, a vida eterna e as graças, também temporais, como nos ensinou Jesus Cristo no Pai-Nosso."
+  },
+  {
+   "ref": "pergunta 424",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Que é o Pai-Nosso? O Pai-Nosso é a oração ensinada e recomendada por Jesus Cristo, que por isso se chama Oração dominical ou do Senhor, e é a mais excelente de todas."
+  },
+  {
+   "ref": "pergunta 425",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Por que o Pai-Nosso é a oração mais excelente? O Pai-Nosso é a oração mais excelente porque saiu da mente e do Coração de Jesus, e contém em sete breves pedidos o que devemos pedir a Deus como seus filhos e como irmãos entre nós."
+  },
+  {
+   "ref": "pergunta 426",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Que devemos pedir como bons filhos de Deus? Como bons filhos de Deus, devemos pedir que em todo o mundo se conheça e se honre o seu nome e se propague o seu reino, a Igreja, e que por todos se cumpra a sua santíssima vontade: e isso se pede nos três primeiros pedidos do Pai-Nosso."
+  },
+  {
+   "ref": "pergunta 427",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Como irmãos entre nós, que devemos pedir? Como irmãos entre nós, devemos pedir o alimento corporal e espiritual, o perdão dos pecados, a defesa das tentações e a libertação do mal: e isso se pede, para nós e para todos os homens, nos últimos quatro pedidos do Pai-Nosso."
+  },
+  {
+   "ref": "pergunta 428",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Por que Jesus Cristo nos faz invocar a Deus como \"Pai nosso\"? Jesus Cristo nos faz invocar a Deus como Pai nosso para nos lembrar que Deus é verdadeiramente pai de todos, especialmente de nós cristãos, que no Batismo fomos adotados por Ele como seus filhos; e para nos inspirar para com Ele grande amor e confiança."
+  },
+  {
+   "ref": "pergunta 429",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Se Deus ouve quem reza bem, por que invocamos também Nossa Senhora, os Anjos e os Santos? Invocamos também Nossa Senhora, os Anjos e os Santos para que, sendo caros ao Senhor e compassivos conosco, nos ajudem nos nossos pedidos com a sua poderosa intercessão."
+  },
+  {
+   "ref": "pergunta 430",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Por que os Anjos, os Santos e Nossa Senhora são poderosos intercessores junto de Deus? Os Anjos e os Santos são poderosos intercessores junto de Deus porque são seus servos fiéis, e até amigos prediletos; Nossa Senhora é poderosíssima porque é Mãe de Deus e cheia de graça; por isso a invocamos com tanta frequência, tanto mais que Jesus Cristo no-la deixou por Mãe."
+  },
+  {
+   "ref": "pergunta 431",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Com que oração, especialmente, invocamos Nossa Senhora? Invocamos Nossa Senhora especialmente com a Ave-Maria ou Saudação angélica, chamada assim porque começa com a saudação que lhe fez o Arcanjo Gabriel ao anunciar-lhe que tinha sido escolhida para Mãe de Deus."
+  },
+  {
+   "ref": "pergunta 432",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Que pedimos a Nossa Senhora com a Ave-Maria? Com a Ave-Maria pedimos a Nossa Senhora a sua materna intercessão por nós na vida e na morte."
+  },
+  {
+   "ref": "pergunta 433",
+   "section": "Parte III, Meios da graça. Seção II, Oração",
+   "text": "Invocar Nossa Senhora e os Santos não demonstra, talvez, desconfiança em Jesus Cristo, o único Mediador, como se não bastassem os seus méritos para nos obter as graças? Invocar Nossa Senhora e os Santos não demonstra nenhuma desconfiança em Jesus Cristo, o único Mediador; pelo contrário, demonstra uma fé maior nos seus méritos, tão grandes e eficazes que por eles, e só por eles, Nossa Senhora e os Santos têm de Deus a graça, os méritos e o poder de intercessão."
+  }
+ ]
+}

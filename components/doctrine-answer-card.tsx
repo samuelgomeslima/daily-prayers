@@ -17,7 +17,7 @@ export function DoctrineAnswerCard({ question, answer, sources }: DoctrineAnswer
         {question}
       </ThemedText>
       <ThemedText selectable>{answer}</ThemedText>
-      {sources.map(({ title, ref, text, source }, index) => (
+      {sources.map(({ title, ref, text, note, source }, index) => (
         <View key={index} style={[styles.source, { borderLeftColor: palette.tint }]}>
           <ExternalLink href={source}>
             <ThemedText tone="tint" style={styles.reference}>
@@ -27,6 +27,7 @@ export function DoctrineAnswerCard({ question, answer, sources }: DoctrineAnswer
           <ThemedText selectable tone="textMuted" style={styles.quote}>
             {text}
           </ThemedText>
+          {note ? <ThemedText style={styles.note}>Hoje: {note}</ThemedText> : null}
         </View>
       ))}
     </Card>
@@ -37,5 +38,6 @@ const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.md },
   source: { borderLeftWidth: 3, paddingLeft: spacing.md, gap: 2 },
   reference: { fontSize: 14, lineHeight: 20, fontWeight: '800' },
+  note: { fontSize: 14, lineHeight: 20, fontWeight: '700' },
   quote: { fontSize: 15, lineHeight: 22 },
 });

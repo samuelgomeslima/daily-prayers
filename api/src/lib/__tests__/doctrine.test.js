@@ -1,8 +1,8 @@
 const { describe, it, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 
-const { NOT_FOUND, askModel, buildMessages, withSources } = require('../doctrine');
-const { createLibrary } = require('../library');
+const { NOT_FOUND, askModel, buildMessages, needsHelp, withSources } = require('../doctrine');
+const { createLibrary, readDocuments } = require('../library');
 
 const library = createLibrary([
   {
@@ -85,5 +85,42 @@ describe('askModel', () => {
   it('passes on the status when Groq refuses', async () => {
     global.fetch = async () => new Response('slow down', { status: 429 });
     await assert.rejects(askModel('oração', [], 'key'), { status: 429 });
+  });
+});
+
+describe('needsHelp', () => {
+  it('recognizes someone who may be in danger', () => {
+    for (const question of ['Suicídio é pecado?', 'não quero mais viver', 'Penso em tirar a própria vida']) {
+      assert.ok(needsHelp(question), question);
+    }
+    assert.ok(!needsHelp('Como viver melhor a missa?'));
+  });
+});
+
+describe('the library in the app', () => {
+  const real = createLibrary(readDocuments());
+
+  it('says where each document comes from and why it may be used', () => {
+    for (const { title, source, rights } of real.documents) {
+      assert.ok(title && rights && source.startsWith('https://'));
+    }
+  });
+
+  for (const [question, ref] of [
+    ['Como fazer uma boa confissão?', 'pergunta 358'],
+    ['Posso faltar à missa de domingo?', 'pergunta 217'],
+    ['Quais são os sete pecados capitais?', 'fórmula 23'],
+    ['O padre pode contar meus pecados?', 'pergunta 376'],
+    ['Bebê que morre sem ser batizado vai para o céu?', 'pergunta 100'],
+    ['Por que rezar para Maria?', 'pergunta 432'],
+  ]) {
+    it(`finds the passage for "${question}"`, () => {
+      assert.ok(real.search(question).some((passage) => passage.ref === ref));
+    });
+  }
+
+  it('brings the note about a rule that changed', () => {
+    const [first] = real.search('Quantas horas de jejum antes da comunhão?');
+    assert.match(first.note, /uma hora/);
   });
 });

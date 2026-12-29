@@ -9,12 +9,22 @@ export type DoctrineDocument = {
   title: string;
   author?: string;
   year?: number;
+  /** Who translated the text, and what was left out of it. */
+  translation?: string;
+  omitted?: string;
   source: `https://${string}`;
 };
 
 export type DoctrineAnswer = {
   answer: string;
-  sources: { title: string; ref: string; text: string; source: `https://${string}` }[];
+  sources: {
+    title: string;
+    ref: string;
+    text: string;
+    /** What changed in the Church since the document was written. */
+    note?: string;
+    source: `https://${string}`;
+  }[];
 };
 
 export class SessionExpiredError extends Error {}

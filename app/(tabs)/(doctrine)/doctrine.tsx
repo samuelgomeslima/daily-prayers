@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { Screen } from '@/components/ui/screen';
 import { spacing } from '@/constants/spacing';
+import { FontFiles } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { usePalette } from '@/hooks/use-palette';
 import {
@@ -69,7 +70,7 @@ export default function DoctrineScreen() {
   }, [isAsking, question, signOut, token]);
 
   return (
-    <Screen title="Doutrina" subtitle="Respostas tiradas dos documentos da Igreja">
+    <Screen title="Doutrina" subtitle="Respostas a partir de documentos da Igreja">
       <Card style={styles.form}>
         {token ? (
           <>
@@ -116,14 +117,19 @@ export default function DoctrineScreen() {
 
       {documents.length > 0 ? (
         <RowGroup title="Documentos da biblioteca">
-          {documents.map(({ id, title, author, year, source }) => (
+          {documents.map(({ id, title, year, translation, omitted, source }) => (
             <LinkRow
               key={id}
               title={title}
-              description={[author, year].filter(Boolean).join(', ')}
+              description={[year && `${year}.`, translation, omitted].filter(Boolean).join(' ')}
               url={source}
             />
           ))}
+          <LinkRow
+            title="Catecismo da Igreja Católica"
+            description="O texto atual, no site do Vaticano. Ele não está na biblioteca: confira nele o que vale hoje."
+            url="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html"
+          />
         </RowGroup>
       ) : null}
     </Screen>
@@ -141,7 +147,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 22,
     textAlignVertical: 'top',
-    ...Platform.select({ web: { fontFamily: 'inherit' } }),
+    ...Platform.select({ web: { fontFamily: FontFiles.regular } }),
   },
   loading: {
     minHeight: 44,

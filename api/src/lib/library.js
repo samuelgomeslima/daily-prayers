@@ -15,15 +15,46 @@ const STOPWORDS = new Set(
   fala explique igreja catolica catolico deve devo fazer faz`.split(/\s+/),
 );
 
+// What people write, and the words that the documents use for it.
+const SYNONYMS = {
+  bebe: 'crianca',
+  capitais: 'vicios capitais',
+  ceu: 'paraiso',
+  divorciar: 'matrimonio indissoluvelmente',
+  divorcio: 'matrimonio indissoluvelmente',
+  faltar: 'preceito',
+  casamento: 'matrimonio',
+  casar: 'matrimonio',
+  comungar: 'comunhao',
+  confirmacao: 'crisma',
+  hostia: 'eucaristia',
+  maria: 'nossa senhora',
+  mentir: 'mentira falsidade',
+  morrer: 'morte',
+  padre: 'sacerdote confessor',
+  perdoar: 'perdao ofensas',
+  reconciliacao: 'penitencia confissao',
+  roubar: 'furtos',
+  uncao: 'extrema uncao',
+};
+
 /** Word stems without accents, so that "orações" finds "oração". */
 function tokenize(text) {
+  return wordsOf(text).map(stem);
+}
+
+function wordsOf(text) {
   return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((word) => word.length > 1 && !STOPWORDS.has(word))
-    .map(stem);
+    .filter((word) => word.length > 1 && !STOPWORDS.has(word));
+}
+
+/** The words of a question, with the ones that the documents would use. */
+function tokenizeQuestion(question) {
+  return wordsOf(question).flatMap((word) => tokenize(`${word} ${SYNONYMS[word] ?? ''}`));
 }
 
 function stem(word) {
@@ -41,16 +72,16 @@ function stem(word) {
 }
 
 /**
- * Prepares the search. Each document is { id, title, author, year, translation, source, rights,
- * passages: [{ ref, text }] }. The whole library stays in memory: it is a few megabytes of text.
+ * Prepares the search. Each document is { id, title, author, year, translation, source, rights, omitted,
+ * passages: [{ ref, section, text, note }] }, where the note says what changed since then. The whole library stays in memory: it is a few megabytes of text.
  */
 function createLibrary(documents) {
   const passages = documents.flatMap((document) =>
-    document.passages.map(({ ref, text }) => {
+    document.passages.map(({ ref, section = '', text, note }) => {
       const counts = new Map();
-      const tokens = tokenize(`${document.title} ${ref} ${text}`);
+      const tokens = tokenize(`${section} ${text}`);
       tokens.forEach((token) => counts.set(token, (counts.get(token) ?? 0) + 1));
-      return { document, ref, text, counts, length: tokens.length };
+      return { document, ref, text, note, counts, length: tokens.length };
     }),
   );
 
@@ -62,8 +93,8 @@ function createLibrary(documents) {
   );
 
   /** The best passages for a question, from the most to the least relevant. */
-  function search(question, { limit = 6, perDocument = 4, maxCharacters = 8000 } = {}) {
-    const terms = [...new Set(tokenize(question))].filter((term) => frequency.has(term));
+  function search(question, { limit = 8, perDocument = 8, maxCharacters = 8000 } = {}) {
+    const terms = [...new Set(tokenizeQuestion(question))].filter((term) => frequency.has(term));
     const ranked = passages
       .map((passage) => ({ passage, score: scoreOf(passage, terms) }))
       .filter(({ score }) => score > 0)
@@ -87,13 +118,14 @@ function createLibrary(documents) {
       }
     }
 
-    return chosen.map(({ document, ref, text }) => ({
+    return chosen.map(({ document, ref, text, note }) => ({
       title: document.title,
       author: document.author,
       year: document.year,
       source: document.source,
       ref,
       text,
+      note,
     }));
   }
 
