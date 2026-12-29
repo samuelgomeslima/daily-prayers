@@ -152,12 +152,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
 
     // From here on the account is gone, so a failure on this device must not look like it is not.
-    const erase = () =>
-      eraseDeviceData(accountId).catch((failure) =>
-        console.warn('Não foi possível limpar este aparelho.', failure),
-      );
-
-    await erase();
+    await eraseDeviceData(accountId).catch((failure) =>
+      console.warn('Não foi possível limpar este aparelho.', failure),
+    );
     const { error: signOutError } = await getSupabase().auth.signOut({ scope: 'local' });
 
     if (signOutError) {
@@ -165,9 +162,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       setSession(null);
       setSavedUser(null);
     }
-
-    // Again, for what a screen was still saving.
-    await erase();
   }, [accountId]);
 
   // Token renewals must not look like a new user to the screens, hence the primitive values.

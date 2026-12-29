@@ -14,7 +14,7 @@ function load(storage) {
   const loaded = new Module(filename);
   loaded.require = () => ({ __esModule: true, default: storage });
   loaded._compile(outputText, filename);
-  return loaded.exports.eraseDeviceData;
+  return loaded.exports;
 }
 
 it('erases only what belongs to the deleted account', async () => {
@@ -29,13 +29,21 @@ it('erases only what belongs to the deleted account', async () => {
     'other-site/ana',
   ];
   let removed;
-  const erase = load({
+  const saved = [];
+  const { eraseDeviceData, saveOnDevice } = load({
+    setItem: async (key) => saved.push(key),
     getAllKeys: async () => keys,
     multiRemove: async (list) => {
       removed = list;
     },
   });
 
-  await erase('ana');
+  await saveOnDevice(keys[0], '{}');
+  await eraseDeviceData('ana');
   assert.deepEqual(removed, keys.slice(0, 4));
+
+  // A write that arrives late must not bring the data back.
+  await saveOnDevice(keys[1], '{}');
+  await saveOnDevice(keys[5], '{}');
+  assert.deepEqual(saved, [keys[0], keys[5]]);
 });

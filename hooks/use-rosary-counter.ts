@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
+import { saveOnDevice } from '@/utils/device-data';
 import { getSupabase } from '@/utils/supabase';
 
 type RosaryStats = {
@@ -51,7 +52,7 @@ function updatePending(userId: string, change: (pending: Completion[]) => Comple
     const pending = change(await readPending(userId));
 
     if (pending.length > 0) {
-      await AsyncStorage.setItem(pendingKey(userId), JSON.stringify(pending));
+      await saveOnDevice(pendingKey(userId), JSON.stringify(pending));
     } else {
       await AsyncStorage.removeItem(pendingKey(userId));
     }
