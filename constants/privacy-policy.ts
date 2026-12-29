@@ -23,6 +23,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Seu plano de vida e o que você cumpriu dele.',
       'Os dias em que você foi à missa.',
       'As datas das suas confissões e se o lembrete está ligado. Os pecados nunca vão para a conta.',
+      'O número da sua conversa com o bot do Telegram, se você o conectar para receber o lembrete mensal, e quando cada lembrete foi enviado.',
       'Quantas vezes por dia você usou a IA, para respeitar o limite de uso.',
     ],
   },
@@ -57,6 +58,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Supabase: guarda as contas e os dados, em servidores no Brasil.',
       'Microsoft Azure: hospeda o site e o servidor do app.',
       'Groq: processa os pedidos de IA. Pelas regras dela, os pedidos não são guardados por padrão, mas podem ficar por até 30 dias, nos Estados Unidos, para investigar falhas ou abusos.',
+      'Telegram: só se você conectar o bot. Ele entrega o lembrete mensal de confissão e recebe o que você escrever ao bot. Essas conversas ficam nos servidores do Telegram, fora do Brasil. Para parar, desconecte em Configurações ou envie /parar ao bot.',
     ],
   },
   {
