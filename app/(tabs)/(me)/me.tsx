@@ -32,6 +32,12 @@ export default function MeScreen() {
           description="Tema claro ou escuro"
           href="/settings"
         />
+        <LinkRow
+          icon="info.circle.fill"
+          title="Privacidade"
+          description="Que dados o app guarda e como apagá-los"
+          href="/privacy"
+        />
       </RowGroup>
     </Screen>
   );

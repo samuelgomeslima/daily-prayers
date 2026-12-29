@@ -1,5 +1,7 @@
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Link } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, TextInput } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -20,6 +22,7 @@ export function AuthForm({ title, description }: AuthFormProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [hasConsent, setHasConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -54,6 +57,11 @@ export function AuthForm({ title, description }: AuthFormProps) {
 
     if (isRegister && password.length < MIN_PASSWORD_LENGTH) {
       setError(`A senha deve ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`);
+      return;
+    }
+
+    if (isRegister && !hasConsent) {
+      setError('Para criar a conta, marque que você concorda em guardar seus dados.');
       return;
     }
 
@@ -112,6 +120,28 @@ export function AuthForm({ title, description }: AuthFormProps) {
         autoComplete={isRegister ? 'new-password' : 'current-password'}
         textContentType={isRegister ? 'newPassword' : 'password'}
       />
+      {isRegister ? (
+        <View style={styles.consent}>
+          <Pressable
+            accessibilityRole="checkbox"
+            aria-checked={hasConsent}
+            onPress={() => setHasConsent(!hasConsent)}
+            style={styles.consentRow}>
+            <MaterialIcons
+              name={hasConsent ? 'check-box' : 'check-box-outline-blank'}
+              size={24}
+              color={hasConsent ? accentColor : mutedText}
+            />
+            <ThemedText style={styles.consentText}>
+              Concordo que o app guarde na minha conta minhas orações, missas, datas de confissão e
+              anotações, que revelam minha religião.
+            </ThemedText>
+          </Pressable>
+          <Link href="/privacy" accessibilityRole="link">
+            <ThemedText type="link">Ler a política de privacidade</ThemedText>
+          </Link>
+        </View>
+      ) : null}
       {error ? (
         <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
           {error}
@@ -163,6 +193,9 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
   },
+  consent: { gap: 8 },
+  consentRow: { flexDirection: 'row', gap: 12 },
+  consentText: { flex: 1, fontSize: 14, lineHeight: 20 },
   error: {
     fontSize: 14,
   },

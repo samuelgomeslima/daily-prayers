@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useState } from 'react';
 import {
   ActivityIndicator,
@@ -9,6 +10,7 @@ import {
 } from 'react-native';
 
 import { AuthForm } from '@/components/auth-form';
+import { DeleteAccountCard } from '@/components/delete-account-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
@@ -17,12 +19,14 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 
 export default function AccountScreen() {
   const { user, isInitializing, signOut } = useAuth();
+  const [wasDeleted, setWasDeleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
 
   const handleSignOut = async () => {
     setError(null);
+    setWasDeleted(false);
 
     try {
       await signOut();
@@ -40,39 +44,55 @@ export default function AccountScreen() {
         {isInitializing && !user ? (
           <ActivityIndicator size="large" color={accentColor} />
         ) : user ? (
-          <ThemedView
-            style={[styles.card, { borderColor }]}
-            lightColor={Colors.light.surface}
-            darkColor={Colors.dark.surface}>
-            <ThemedText type="subtitle" style={styles.title}>
-              Sua conta
-            </ThemedText>
-            <ThemedText>Você entrou como {user.email}.</ThemedText>
-            <ThemedText style={styles.hint}>
-              Seus terços e suas anotações ficam salvos na sua conta e aparecem em qualquer aparelho.
-            </ThemedText>
-            {error ? (
-              <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
-                {error}
+          <>
+            <ThemedView
+              style={[styles.card, { borderColor }]}
+              lightColor={Colors.light.surface}
+              darkColor={Colors.dark.surface}>
+              <ThemedText type="subtitle" style={styles.title}>
+                Sua conta
+              </ThemedText>
+              <ThemedText>Você entrou como {user.email}.</ThemedText>
+              <ThemedText style={styles.hint}>
+                Seus terços e suas anotações ficam salvos na sua conta e aparecem em qualquer
+                aparelho.
+              </ThemedText>
+              {error ? (
+                <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
+                  {error}
+                </ThemedText>
+              ) : null}
+              <Pressable
+                accessibilityRole="button"
+                onPress={handleSignOut}
+                style={({ pressed }) => [
+                  styles.button,
+                  { borderColor: accentColor },
+                  pressed && styles.pressed,
+                ]}>
+                <ThemedText style={[styles.buttonLabel, { color: accentColor }]}>
+                  Sair da conta
+                </ThemedText>
+              </Pressable>
+            </ThemedView>
+            <DeleteAccountCard onDeleted={() => setWasDeleted(true)} />
+          </>
+        ) : (
+          <>
+            {wasDeleted ? (
+              <ThemedText accessibilityRole="alert" style={styles.notice}>
+                Sua conta e os dados dela foram excluídos.
               </ThemedText>
             ) : null}
-            <Pressable
-              accessibilityRole="button"
-              onPress={handleSignOut}
-              style={({ pressed }) => [
-                styles.button,
-                { borderColor: accentColor },
-                pressed && styles.pressed,
-              ]}>
-              <ThemedText style={[styles.buttonLabel, { color: accentColor }]}>Sair da conta</ThemedText>
-            </Pressable>
-          </ThemedView>
-        ) : (
-          <AuthForm
-            title="Entre na sua conta"
-            description="Salve seus terços e suas anotações e acompanhe tudo em qualquer aparelho."
-          />
+            <AuthForm
+              title="Entre na sua conta"
+              description="Salve seus terços e suas anotações e acompanhe tudo em qualquer aparelho."
+            />
+          </>
         )}
+        <Link href="/privacy" accessibilityRole="link">
+          <ThemedText type="link">Política de privacidade</ThemedText>
+        </Link>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -87,6 +107,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+    gap: 20,
+  },
+  notice: {
+    maxWidth: 420,
+    textAlign: 'center',
   },
   card: {
     width: '100%',
@@ -96,8 +121,7 @@ const styles = StyleSheet.create({
     padding: 24,
     gap: 16,
   },
-  title: {
-  },
+  title: {},
   hint: {
     lineHeight: 20,
     opacity: 0.75,

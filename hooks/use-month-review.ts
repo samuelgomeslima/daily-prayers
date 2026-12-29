@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/auth-context';
 import { useDevotion } from '@/contexts/devotion-context';
 import { fetchRosariesSince } from '@/hooks/use-rosary-counter';
 import { postToAi, SessionExpiredError } from '@/utils/ai-request';
+import { saveOnDevice } from '@/utils/device-data';
 import { fromDayKey, toDayKey } from '@/utils/life-plan';
 import { buildMonthFacts, type MonthFacts, reviewMonths, reviewsKey } from '@/utils/month-review';
 
@@ -134,7 +135,7 @@ export function useMonthReview(month: string) {
         ),
       );
       setReviews(next);
-      await AsyncStorage.setItem(reviewsKey(userId), JSON.stringify(next)).catch((failure) =>
+      await saveOnDevice(reviewsKey(userId), JSON.stringify(next)).catch((failure) =>
         console.warn('Não foi possível guardar a retrospectiva.', failure),
       );
     } catch (failure) {

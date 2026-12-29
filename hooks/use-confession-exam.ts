@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useAuth } from '@/contexts/auth-context';
+import { saveOnDevice } from '@/utils/device-data';
 import { toDateKey } from '@/utils/confession-dates';
 
 type Exam = {
@@ -50,7 +51,7 @@ async function openExam(owner: string): Promise<Exam> {
     updatedOn: own.updatedOn > guest.updatedOn ? own.updatedOn : guest.updatedOn,
   };
 
-  await AsyncStorage.setItem(examKey(owner), JSON.stringify(merged));
+  await saveOnDevice(examKey(owner), JSON.stringify(merged));
   await AsyncStorage.removeItem(examKey(GUEST));
   return merged;
 }
@@ -115,7 +116,7 @@ export function useConfessionExam() {
     const isEmpty = next.exam.marked.length === 0 && next.exam.note === '';
 
     enqueue(() =>
-      isEmpty ? AsyncStorage.removeItem(key) : AsyncStorage.setItem(key, JSON.stringify(next.exam)),
+      isEmpty ? AsyncStorage.removeItem(key) : saveOnDevice(key, JSON.stringify(next.exam)),
     )
       .then(() => setHasError(false))
       .catch(() => setHasError(true));

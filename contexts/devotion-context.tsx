@@ -13,6 +13,7 @@ import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
 import { createId } from '@/hooks/use-rosary-counter';
+import { saveOnDevice } from '@/utils/device-data';
 import {
   addChanges,
   currentRows,
@@ -53,7 +54,7 @@ function enqueue<T>(task: () => Promise<T>): Promise<T> {
 function updateData(owner: string, change: (data: DevotionData) => DevotionData) {
   return enqueue(async () => {
     const data = change(await readData(owner));
-    await AsyncStorage.setItem(storageKey(owner), JSON.stringify(data));
+    await saveOnDevice(storageKey(owner), JSON.stringify(data));
     return data;
   });
 }
@@ -76,7 +77,7 @@ function loadData(owner: string) {
 
     if (guest.length + legacy.length > 0) {
       data = addChanges(data, [...guest, ...legacy]);
-      await AsyncStorage.setItem(storageKey(owner), JSON.stringify(data));
+      await saveOnDevice(storageKey(owner), JSON.stringify(data));
 
       if (guest.length > 0) {
         await AsyncStorage.removeItem(storageKey(GUEST));
@@ -97,7 +98,7 @@ function forgetData(owner: string) {
 
     if (Object.keys(pending).length > 0) {
       const data: DevotionData = { rows: emptySnapshot(), pending };
-      await AsyncStorage.setItem(storageKey(owner), JSON.stringify(data));
+      await saveOnDevice(storageKey(owner), JSON.stringify(data));
     } else {
       await AsyncStorage.removeItem(storageKey(owner));
     }
