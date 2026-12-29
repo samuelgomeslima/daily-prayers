@@ -1,8 +1,16 @@
 import { Platform } from 'react-native';
 
 import { buildApiUrl } from '@/utils/api-endpoint';
+import { type Language, SOURCE_LANGUAGE } from '@/utils/languages';
 
 export class SessionExpiredError extends Error {}
+
+let requestLanguage: Language = SOURCE_LANGUAGE;
+
+/** The language in which the AI answers. */
+export function setRequestLanguage(language: Language) {
+  requestLanguage = language;
+}
 
 export function aiEndpoint(path: string) {
   const url = Platform.OS === 'web' ? `/api/${path}` : buildApiUrl(path);
@@ -14,7 +22,10 @@ export function aiEndpoint(path: string) {
   return url;
 }
 
-/** Sends JSON, or a file as it is, to the AI. The message of the error is ready to show. */
+/**
+ * Sends JSON, or a file as it is, to the AI. The message of the error is ready to show, in
+ * Portuguese: the screens put it in the language of the person.
+ */
 export async function postToAi<T>(path: string, token: string, body: object): Promise<T> {
   const url = aiEndpoint(path);
   const isFile = body instanceof Blob;
@@ -26,6 +37,7 @@ export async function postToAi<T>(path: string, token: string, body: object): Pr
       headers: {
         'Content-Type': isFile ? body.type : 'application/json',
         'X-Session-Token': token,
+        'X-Language': requestLanguage,
       },
       body: isFile ? body : JSON.stringify(body),
     });

@@ -48,27 +48,36 @@ export function countRosaries(items: PrayedChaplet[], now: Date) {
   return { all, byCounter };
 }
 
+// The titles may be in any language of the app.
 const CHAPLET_WORDS: [RegExp, string][] = [
-  [/misericordia/, 'divine-mercy-chaplet'],
-  [/sao jose/, 'saint-joseph-chaplet'],
-  [/imaculado/, 'immaculate-heart-chaplet'],
-  [/bizantino|chotki/, 'byzantine-chaplet'],
-  [/terco missionario/, 'missionary-chaplet'],
+  [/misericordia|mercy/, 'divine-mercy-chaplet'],
+  [/sao jose|(saint|st\.?) joseph|san giuseppe/, 'saint-joseph-chaplet'],
+  [/imaculado|immaculate|immacolato/, 'immaculate-heart-chaplet'],
+  [/bizantin|byzantine|chotki/, 'byzantine-chaplet'],
+  [/terco missionario|missionary|rosario missionario/, 'missionary-chaplet'],
 ];
+
+const CHAPLET = /\b(terco|chaplet|coroncina|corona|rosario|rosary)\b/;
+/**
+ * In Portuguese the "Rosário", with its accent, is the full one, and the daily chaplet is the
+ * "terço". In English and in Italian the daily one is the rosary, and the full one says so.
+ */
+const FULL = /\bros\u00e1rio\b|\b(full|whole|complete) rosary\b|\brosario (completo|intero)\b/;
 
 /**
  * The chaplet that a practice of the life plan asks for, by its title: the id of a chaplet,
  * "today" for the mysteries of the day, or null when it is not a chaplet.
  */
 export function chapletOfPractice(title: string): string | null {
-  const text = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const written = title.normalize('NFC').toLowerCase();
+  const text = written.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  if (!/\b(terco|rosario)\b/.test(text)) {
+  if (!CHAPLET.test(text)) {
     return null;
   }
 
   const known = CHAPLET_WORDS.find(([words]) => words.test(text));
-  return known?.[1] ?? (/\bterco\b/.test(text) ? 'today' : FULL_ROSARY);
+  return known?.[1] ?? (FULL.test(written) && !/\bterco\b/.test(text) ? FULL_ROSARY : 'today');
 }
 
 /**

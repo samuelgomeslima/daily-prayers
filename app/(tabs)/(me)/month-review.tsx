@@ -12,9 +12,10 @@ import { Card } from '@/components/ui/card';
 import { spacing } from '@/constants/spacing';
 import { useAuth } from '@/contexts/auth-context';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useMonthReview } from '@/hooks/use-month-review';
 import { usePalette } from '@/hooks/use-palette';
-import { MONTH_NAMES } from '@/utils/life-plan';
+import { capitalize, MONTHS } from '@/utils/languages';
 import { hasRecords, reviewMonths } from '@/utils/month-review';
 
 /** In the first days of a month, the one to look back on is the month that just ended. */
@@ -23,10 +24,10 @@ const FIRST_DAYS = 7;
 const SENT_TO_AI =
   'Ela recebe só as quantidades e os nomes das orações e dos terços do aplicativo.';
 
-const monthName = (month: string) => MONTH_NAMES[Number(month.slice(5)) - 1];
 
 /** The key starts the screen over, so that nobody sees the review of another account. */
 export default function MonthReviewScreen() {
+  const { t } = useLanguage();
   const { user, token } = useAuth();
 
   return (
@@ -35,7 +36,7 @@ export default function MonthReviewScreen() {
         <MonthReview key={user?.id} />
       ) : (
         <Card style={styles.card}>
-          <SignInPrompt text="Entre na sua conta para ver a retrospectiva do mês." />
+          <SignInPrompt text={t('Entre na sua conta para ver a retrospectiva do mês.')} />
         </Card>
       )}
     </ParallaxScrollView>
@@ -43,6 +44,8 @@ export default function MonthReviewScreen() {
 }
 
 function MonthReview() {
+  const { language, t } = useLanguage();
+  const monthName = (month: string) => MONTHS[language][Number(month.slice(5)) - 1];
   const palette = usePalette();
   const { today } = useDevotion();
   const [current, previous] = reviewMonths(today);
@@ -59,8 +62,10 @@ function MonthReview() {
         {[previous, current].map((option) => (
           <View key={option} style={styles.month}>
             <Button
-              label={`${monthName(option)[0].toUpperCase()}${monthName(option).slice(1)}`}
-              accessibilityLabel={`Ver ${monthName(option)}${option === month ? ', selecionado' : ''}`}
+              label={capitalize(monthName(option))}
+              accessibilityLabel={option === month
+                  ? t('Ver {month}, selecionado', { month: monthName(option) })
+                  : t('Ver {month}', { month: monthName(option) })}
               variant={option === month ? 'filled' : 'outline'}
               onPress={() => setChosen(option)}
             />
@@ -70,14 +75,14 @@ function MonthReview() {
 
       <Card style={styles.card}>
         <ThemedText type="subtitle" accessibilityRole="header">
-          {month === current ? 'O mês até agora' : 'O mês que passou'}
+          {month === current ? t('O mês até agora') : t('O mês que passou')}
         </ThemedText>
 
         {facts ? (
           <View style={styles.stats}>
-            <Stat label="Dias de oração" value={facts.prayerDays} />
-            <Stat label="Terços" value={facts.rosaries} />
-            <Stat label="Missas" value={facts.masses} />
+            <Stat label={t('Dias de oração')} value={facts.prayerDays} />
+            <Stat label={t('Terços')} value={facts.rosaries} />
+            <Stat label={t('Missas')} value={facts.masses} />
           </View>
         ) : null}
 
@@ -92,36 +97,33 @@ function MonthReview() {
         {!facts ? (
           review.hasLoadError ? (
             <>
-              <ThemedText accessibilityRole="alert">
-                Não foi possível ler seus registros. Verifique sua internet.
-              </ThemedText>
-              <Button label="Tentar de novo" variant="outline" onPress={() => void review.retry()} />
+              <ThemedText accessibilityRole="alert">{t('Não foi possível ler seus registros. Verifique sua internet.')}</ThemedText>
+              <Button label={t('Tentar de novo')} variant="outline" onPress={() => void review.retry()} />
             </>
           ) : (
             <ActivityIndicator color={palette.tint} />
           )
         ) : !hasRecords(facts) ? (
-          <ThemedText tone="textMuted">
-            Nada registrado em {monthName(month)}. O que você marcar nas orações, nos terços e
-            nas missas aparece aqui.
-          </ThemedText>
+          <ThemedText tone="textMuted">{t('Nada registrado em {month}. O que você marcar nas orações, nos terços e nas missas aparece aqui.', { month: monthName(month) })}</ThemedText>
         ) : review.isWriting ? (
           <View style={styles.loading} accessibilityLiveRegion="polite">
             <ActivityIndicator color={palette.tint} />
-            <ThemedText tone="textMuted">Escrevendo...</ThemedText>
+            <ThemedText tone="textMuted">{t('Escrevendo...')}</ThemedText>
           </View>
         ) : review.isBusy || !review.canWrite ? null : !text ? (
-          <AiConsent label="Escrever a retrospectiva" sends={SENT_TO_AI}>
-            <Button label="Escrever a retrospectiva" onPress={() => void review.write()} />
+          <AiConsent label={t('Escrever a retrospectiva')} sends={t(SENT_TO_AI)}>
+            <Button label={t('Escrever a retrospectiva')} onPress={() => void review.write()} />
           </AiConsent>
         ) : review.isOutdated ? (
           <>
             <ThemedText tone="textMuted" style={styles.note}>
-              Seus registros mudaram depois deste texto.
+              {review.isInOtherLanguage
+                ? t('Este texto foi escrito em outro idioma.')
+                : t('Seus registros mudaram depois deste texto.')}
             </ThemedText>
-            <AiConsent label="Escrever de novo" sends={SENT_TO_AI}>
+            <AiConsent label={t('Escrever de novo')} sends={t(SENT_TO_AI)}>
               <Button
-                label="Escrever de novo"
+                label={t('Escrever de novo')}
                 variant="outline"
                 onPress={() => void review.write()}
               />
@@ -131,16 +133,12 @@ function MonthReview() {
 
         {error ? (
           <ThemedText accessibilityRole="alert" style={styles.note}>
-            {error}
+            {t(error)}
           </ThemedText>
         ) : null}
       </Card>
 
-      <ThemedText tone="textMuted" style={styles.note}>
-        Uma IA escreve o texto e pode errar; os números acima vêm dos seus registros. Um serviço
-        externo recebe só as quantidades e os nomes das orações e dos terços do aplicativo.
-        Anotações, confissões e exame de consciência não são enviados.
-      </ThemedText>
+      <ThemedText tone="textMuted" style={styles.note}>{t('Uma IA escreve o texto e pode errar; os números acima vêm dos seus registros. Um serviço externo recebe só as quantidades e os nomes das orações e dos terços do aplicativo. Anotações, confissões e exame de consciência não são enviados.')}</ThemedText>
     </>
   );
 }

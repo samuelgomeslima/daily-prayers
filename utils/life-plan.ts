@@ -1,6 +1,8 @@
 // Dates and schedule rules shared by the life plan, the prayer marks and the Mass calendar.
 // A day is always a "YYYY-MM-DD" key on the person's own calendar, never a moment in UTC.
 
+import { type Language, SHORT_WEEKDAYS, type Translate } from '@/utils/languages';
+
 export type PracticeCategory = 'prayer' | 'reading' | 'sacrament' | 'other';
 export type PracticeFrequency = 'daily' | 'weekly' | 'monthly';
 
@@ -18,23 +20,6 @@ export type Practice = {
   tracker: 'mass' | 'confession' | null;
   created_at: string;
 };
-
-export const WEEKDAY_NAMES = ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'];
-export const WEEKDAY_LETTERS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
-export const MONTH_NAMES = [
-  'janeiro',
-  'fevereiro',
-  'março',
-  'abril',
-  'maio',
-  'junho',
-  'julho',
-  'agosto',
-  'setembro',
-  'outubro',
-  'novembro',
-  'dezembro',
-];
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -55,12 +40,6 @@ export function addDays(day: string, amount: number): string {
 }
 
 export const weekdayOf = (day: string) => fromDayKey(day).getDay();
-
-/** "seg., 28 de dezembro" */
-export function formatDay(day: string): string {
-  const date = fromDayKey(day);
-  return `${WEEKDAY_NAMES[date.getDay()]}, ${date.getDate()} de ${MONTH_NAMES[date.getMonth()]}`;
-}
 
 /** The weeks of a month, from Sunday to Saturday, with null outside of the month. */
 export function monthWeeks(year: number, month: number): (string | null)[][] {
@@ -118,20 +97,20 @@ export function marksInPeriod(practice: Schedule, day: string, doneDays: string[
   return doneDays.filter((done) => done >= start && done <= end).sort();
 }
 
-export function describeSchedule(practice: Schedule): string {
+export function describeSchedule(practice: Schedule, language: Language, t: Translate): string {
   if (practice.frequency === 'daily') {
-    return 'Todos os dias';
+    return t('Todos os dias');
   }
 
   if (practice.frequency === 'monthly') {
-    return 'Uma vez por mês';
+    return t('Uma vez por mês');
   }
 
   return practice.weekdays.length === 0
-    ? 'Uma vez por semana'
+    ? t('Uma vez por semana')
     : [...practice.weekdays]
         .sort()
-        .map((weekday) => WEEKDAY_NAMES[weekday])
+        .map((weekday) => SHORT_WEEKDAYS[language][weekday])
         .join(', ');
 }
 

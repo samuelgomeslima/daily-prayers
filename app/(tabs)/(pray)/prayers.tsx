@@ -10,12 +10,13 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ReadingSheet } from '@/components/ui/reading-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { bilingualPrayers, type BilingualPrayer } from '@/constants/bilingual-prayers';
+import { type Prayer, prayersIn } from '@/constants/prayers';
 import { spacing } from '@/constants/spacing';
 import { Colors, Fonts } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
-import { formatDay } from '@/utils/life-plan';
+import { formatDay } from '@/utils/languages';
 
 const normalizeText = (value: string) =>
   value
@@ -24,10 +25,11 @@ const normalizeText = (value: string) =>
     .replace(/[\u0300-\u036f]/g, '');
 
 export default function PrayersScreen() {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedPrayer, setSelectedPrayer] = useState<BilingualPrayer | null>(null);
-  const [modalLanguage, setModalLanguage] = useState<'portuguese' | 'latin'>('portuguese');
+  const [selectedPrayer, setSelectedPrayer] = useState<Prayer | null>(null);
+  const [modalLanguage, setModalLanguage] = useState<'own' | 'latin'>('own');
   const { isReady, today, prayersByDay, setPrayer } = useDevotion();
   // Null follows today, also when the day turns with the app open.
   const [pastDay, setPastDay] = useState<string | null>(null);
@@ -35,29 +37,28 @@ export default function PrayersScreen() {
   const prayedIds = prayersByDay[day] ?? [];
   const isSelectedPrayed = selectedPrayer !== null && prayedIds.includes(selectedPrayer.id);
 
-  const handleSelectPrayer = (prayer: BilingualPrayer) => {
+  const handleSelectPrayer = (prayer: Prayer) => {
     setSelectedPrayer(prayer);
-    setModalLanguage('portuguese');
+    setModalLanguage('own');
   };
 
+  const prayers = prayersIn(language);
   const filteredPrayers = useMemo(() => {
     const normalizedQuery = normalizeText(searchQuery.trim());
 
     if (!normalizedQuery) {
-      return bilingualPrayers;
+      return prayers;
     }
 
-    return bilingualPrayers.filter((prayer) => {
-      const combinedText = `${prayer.title}\n${prayer.portuguese}\n${prayer.latin}`;
+    return prayers.filter((prayer) => {
+      const combinedText = `${prayer.title}\n${prayer.text}\n${prayer.latin}`;
       return normalizeText(combinedText).includes(normalizedQuery);
     });
-  }, [searchQuery]);
+  }, [prayers, searchQuery]);
 
   return (
     <ParallaxScrollView>
-      <ThemedText tone="textMuted" style={styles.lead}>
-        Reze em português ou em latim e marque o que rezou.
-      </ThemedText>
+      <ThemedText tone="textMuted" style={styles.lead}>{t('Reze em português ou em latim e marque o que rezou.')}</ThemedText>
 
       {isReady ? (
         <>
@@ -67,9 +68,7 @@ export default function PrayersScreen() {
             lightColor={Colors.light.surface}
             darkColor={Colors.dark.surface}
           >
-            <ThemedText type="subtitle">
-              Minhas orações
-            </ThemedText>
+            <ThemedText type="subtitle">{t('Minhas orações')}</ThemedText>
             <DayStrip
               today={today}
               selected={day}
@@ -77,12 +76,12 @@ export default function PrayersScreen() {
               isMarked={(other) => (prayersByDay[other]?.length ?? 0) > 0}
             />
             <ThemedText style={styles.marksSummary}>
-              {day === today ? 'Hoje' : formatDay(day)}:{' '}
+              {day === today ? t('Hoje') : formatDay(day, language)}:{' '}
               {prayedIds.length === 0
-                ? 'nenhuma oração marcada. Toque no círculo ao lado de uma oração.'
+                ? t('nenhuma oração marcada. Toque no círculo ao lado de uma oração.')
                 : prayedIds.length === 1
-                  ? '1 oração marcada.'
-                  : `${prayedIds.length} orações marcadas.`}
+                  ? t('1 oração marcada.')
+                  : t('{count} orações marcadas.', { count: prayedIds.length })}
             </ThemedText>
           </ThemedView>
         </>
@@ -96,7 +95,7 @@ export default function PrayersScreen() {
         <TextInput
           value={searchQuery}
           onChangeText={setSearchQuery}
-          placeholder="Busque por título ou trecho"
+          placeholder={t('Busque por título ou trecho')}
           placeholderTextColor={palette.textMuted}
           selectionColor={palette.tint}
           autoCapitalize="none"
@@ -108,7 +107,7 @@ export default function PrayersScreen() {
               color: palette.text,
             },
           ]}
-          accessibilityLabel="Buscar orações"
+          accessibilityLabel={t('Buscar orações')}
         />
       </ThemedView>
 
@@ -118,9 +117,7 @@ export default function PrayersScreen() {
           lightColor={Colors.light.surface}
           darkColor={Colors.dark.surface}
         >
-          <ThemedText style={styles.emptyStateText}>
-            Nenhuma oração encontrada. Ajuste sua busca e tente novamente.
-          </ThemedText>
+          <ThemedText style={styles.emptyStateText}>{t('Nenhuma oração encontrada. Ajuste sua busca e tente novamente.')}</ThemedText>
         </ThemedView>
       ) : (
         <View style={styles.prayerList}>
@@ -142,7 +139,7 @@ export default function PrayersScreen() {
               >
                 <Pressable
                   accessibilityRole="checkbox"
-                  accessibilityLabel={`Rezei ${prayer.title}`}
+                  accessibilityLabel={t('Rezei {title}', { title: prayer.title })}
                   aria-checked={prayed}
                   disabled={!isReady}
                   onPress={() => void setPrayer(day, prayer.id, !prayed)}
@@ -156,7 +153,7 @@ export default function PrayersScreen() {
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Visualizar a oração ${prayer.title}`}
+                  accessibilityLabel={t('Visualizar a oração {title}', { title: prayer.title })}
                   onPress={() => handleSelectPrayer(prayer)}
                   style={({ pressed }) => [
                     styles.prayerPressable,
@@ -179,23 +176,21 @@ export default function PrayersScreen() {
       <ReadingSheet
         visible={selectedPrayer !== null}
         title={selectedPrayer?.title ?? ''}
-        closeLabel="Fechar oração"
+        closeLabel={t('Fechar oração')}
         onClose={() => setSelectedPrayer(null)}
         header={
           <View style={styles.languageToggleContainer}>
-              {(['portuguese', 'latin'] as const).map((language) => (
+              {(['own', 'latin'] as const).map((option) => (
                 <Pressable
-                  key={language}
+                  key={option}
                   accessibilityRole="button"
-                  accessibilityLabel={`Ler oração em ${
-                    language === 'portuguese' ? 'português' : 'latim'
-                  }`}
-                  onPress={() => setModalLanguage(language)}
+                  accessibilityLabel={option === 'own' ? t('Ler oração em português') : t('Ler oração em latim')}
+                  onPress={() => setModalLanguage(option)}
                   style={({ pressed }) => [
                     styles.languageToggleButton,
                     {
                       backgroundColor:
-                        modalLanguage === language ? palette.headerSelected : 'transparent',
+                        modalLanguage === option ? palette.headerSelected : 'transparent',
                       borderColor: palette.headerSelected,
                     },
                     pressed && styles.languageToggleButtonPressed,
@@ -206,11 +201,11 @@ export default function PrayersScreen() {
                       styles.languageToggleText,
                       {
                         color:
-                          modalLanguage === language ? palette.onHeaderSelected : palette.onHeader,
+                          modalLanguage === option ? palette.onHeaderSelected : palette.onHeader,
                       },
                     ]}
                   >
-                    {language === 'portuguese' ? 'Português' : 'Latim'}
+                    {option === 'own' ? t('Português') : t('Latim')}
                   </ThemedText>
                 </Pressable>
               ))}
@@ -221,16 +216,22 @@ export default function PrayersScreen() {
             <Button
               size="large"
               variant={isSelectedPrayed ? 'outline' : 'filled'}
-              label={`${isSelectedPrayed ? 'Desmarcar' : 'Marcar como rezada'}${
-                day === today ? '' : ` em ${formatDay(day)}`
-              }`}
+              label={
+                day === today
+                  ? isSelectedPrayed
+                    ? t('Desmarcar')
+                    : t('Marcar como rezada')
+                  : isSelectedPrayed
+                    ? t('Desmarcar em {day}', { day: formatDay(day, language) })
+                    : t('Marcar como rezada em {day}', { day: formatDay(day, language) })
+              }
               onPress={() => void setPrayer(day, selectedPrayer.id, !isSelectedPrayed)}
             />
           ) : null
         }>
         <ScrollView contentContainerStyle={styles.modalContent}>
           <ThemedText style={styles.prayerText}>
-            {modalLanguage === 'portuguese' ? selectedPrayer?.portuguese : selectedPrayer?.latin}
+            {modalLanguage === 'own' ? selectedPrayer?.text : selectedPrayer?.latin}
           </ThemedText>
         </ScrollView>
       </ReadingSheet>

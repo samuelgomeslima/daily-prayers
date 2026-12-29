@@ -4,10 +4,12 @@ import { Pressable, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 /** Says where the marks are being saved when it is not in the person's account. */
 export function DevotionNotice() {
+  const { t } = useLanguage();
   const { isReady, isSignedIn, problem, refresh } = useDevotion();
   const accentColor = useThemeColor({}, 'tint');
   const surfaceColor = useThemeColor({}, 'surface');
@@ -24,18 +26,18 @@ export function DevotionNotice() {
       darkColor={surfaceColor}>
       <ThemedText accessibilityRole={problem ? 'alert' : undefined} style={styles.text}>
         {problem === 'storage'
-          ? 'Não foi possível guardar a última marcação neste aparelho. Ela pode se perder.'
+          ? t('Não foi possível guardar a última marcação neste aparelho. Ela pode se perder.')
           : problem === 'offline'
-            ? 'Sem conexão com o servidor. Suas marcações estão guardadas neste aparelho e serão enviadas depois.'
-            : 'Suas marcações estão só neste aparelho. Entre na sua conta para não perdê-las.'}
+            ? t('Sem conexão com o servidor. Suas marcações estão guardadas neste aparelho e serão enviadas depois.')
+            : t('Suas marcações estão só neste aparelho. Entre na sua conta para não perdê-las.')}
       </ThemedText>
       {!isSignedIn ? (
         <Link withAnchor href="/account">
-          <ThemedText style={[styles.link, { color: accentColor }]}>Entrar ou criar conta</ThemedText>
+          <ThemedText style={[styles.link, { color: accentColor }]}>{t('Entrar ou criar conta')}</ThemedText>
         </Link>
       ) : problem === 'offline' ? (
         <Pressable accessibilityRole="button" onPress={() => void refresh()}>
-          <ThemedText style={[styles.link, { color: accentColor }]}>Tentar de novo</ThemedText>
+          <ThemedText style={[styles.link, { color: accentColor }]}>{t('Tentar de novo')}</ThemedText>
         </Pressable>
       ) : null}
     </ThemedView>

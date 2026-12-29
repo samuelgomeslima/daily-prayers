@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LogoBadge } from '@/components/logo-badge';
 import { ThemedText } from '@/components/themed-text';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { useLanguage } from '@/contexts/language-context';
 import { useIsWide } from '@/hooks/use-is-wide';
 import { usePalette } from '@/hooks/use-palette';
 
@@ -23,6 +24,7 @@ export const AREAS: Record<string, Area> = {
 
 /** A bar at the bottom of the phone, or a menu at the side of a wide window. */
 export function AppTabBar({ state, navigation }: BottomTabBarProps) {
+  const { t } = useLanguage();
   const palette = usePalette();
   const insets = useSafeAreaInsets();
   const isWide = useIsWide();
@@ -62,7 +64,7 @@ export function AppTabBar({ state, navigation }: BottomTabBarProps) {
         href={area.href}
         role="link"
         aria-current={isFocused ? 'page' : undefined}
-        aria-label={area.title}
+        aria-label={t(area.title)}
         onPress={press}
         style={StyleSheet.flatten([
           isWide ? styles.sideItem : styles.bottomItem,
@@ -77,7 +79,7 @@ export function AppTabBar({ state, navigation }: BottomTabBarProps) {
             isFocused && styles.focusedLabel,
             { color },
           ]}>
-          {area.title}
+          {t(area.title)}
         </ThemedText>
       </PlatformPressable>
     );
@@ -90,9 +92,7 @@ export function AppTabBar({ state, navigation }: BottomTabBarProps) {
         style={[styles.side, { backgroundColor: palette.header, paddingTop: insets.top + 24 }]}>
         <View style={styles.brand}>
           <LogoBadge size={52} />
-          <ThemedText style={[styles.brandName, { color: palette.onHeader }]}>
-            Santificai-vos
-          </ThemedText>
+          <ThemedText style={[styles.brandName, { color: palette.onHeader }]}>Santificai-vos</ThemedText>
         </View>
         {items}
       </View>

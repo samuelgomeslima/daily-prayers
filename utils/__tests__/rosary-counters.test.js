@@ -68,6 +68,18 @@ describe('chapletOfPractice', () => {
     ['Santo Rosário', 'dominican-rosary'],
     ['Obra de misericórdia', null],
     ['Rezar na terça', null],
+    ['Rosary', 'today'],
+    ['Family rosary at night', 'today'],
+    ['Full Rosary', 'dominican-rosary'],
+    ['Divine Mercy Chaplet', 'divine-mercy-chaplet'],
+    ['Chaplet of Saint Joseph', 'saint-joseph-chaplet'],
+    ['Work of mercy', null],
+    ['Santo Rosario', 'today'],
+    ['Rosario completo', 'dominican-rosary'],
+    ['Coroncina della Divina Misericordia', 'divine-mercy-chaplet'],
+    ['Coroncina di San Giuseppe', 'saint-joseph-chaplet'],
+    ['Coroncina al Cuore Immacolato di Maria', 'immaculate-heart-chaplet'],
+    ['Opera di misericordia', null],
   ]) {
     it(`${title}: ${expected}`, () => assert.equal(chapletOfPractice(title), expected));
   }

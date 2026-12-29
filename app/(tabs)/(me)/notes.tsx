@@ -21,9 +21,11 @@ import { CONTENT_WIDTH } from '@/constants/spacing';
 import { Colors } from '@/constants/theme';
 import { useAiConsent } from '@/contexts/ai-consent-context';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { MAX_SEARCH_LENGTH, useNotesSearch } from '@/hooks/use-notes-search';
 import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import type { Language } from '@/utils/languages';
 import { getSupabase } from '@/utils/supabase';
 
 type NoteRow = {
@@ -54,7 +56,7 @@ function toNote(row: NoteRow): Note {
   };
 }
 
-function formatUpdatedAt(value: string) {
+function formatUpdatedAt(value: string, language: Language) {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
@@ -62,13 +64,13 @@ function formatUpdatedAt(value: string) {
   }
 
   try {
-    const datePart = date.toLocaleDateString('pt-BR', {
+    const datePart = date.toLocaleDateString(language, {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
     });
 
-    const timePart = date.toLocaleTimeString('pt-BR', {
+    const timePart = date.toLocaleTimeString(language, {
       hour: '2-digit',
       minute: '2-digit',
     });
@@ -85,6 +87,7 @@ function sortNotes(notes: Note[]) {
 }
 
 export default function NotesScreen() {
+  const { language, t } = useLanguage();
   const { user, isInitializing } = useAuth();
   const userId = user?.id ?? null;
 
@@ -255,7 +258,7 @@ export default function NotesScreen() {
 
       return (
         <Pressable
-          accessibilityHint="Toque para carregar a anotação no formulário"
+          accessibilityHint={t('Toque para carregar a anotação no formulário')}
           accessibilityRole="button"
           accessibilityState={{ selected: isActive }}
           disabled={isDictating}
@@ -271,10 +274,10 @@ export default function NotesScreen() {
           ]}>
           <View style={styles.noteCardHeader}>
             <ThemedText style={styles.noteTitle} numberOfLines={1}>
-              {item.title || 'Sem título'}
+              {item.title || t('Sem título')}
             </ThemedText>
             <ThemedText style={[styles.noteMeta, { color: mutedText }]}>
-              {formatUpdatedAt(item.updatedAt)}
+              {formatUpdatedAt(item.updatedAt, language)}
             </ThemedText>
           </View>
           {item.content ? (
@@ -283,13 +286,11 @@ export default function NotesScreen() {
             </ThemedText>
           ) : null}
           {words ? (
-            <ThemedText style={[styles.foundWords, { color: accentColor }]} numberOfLines={2}>
-              Encontrada por: {words.slice(0, 5).join(', ')}
-            </ThemedText>
+            <ThemedText style={[styles.foundWords, { color: accentColor }]} numberOfLines={2}>{t('Encontrada por: {words}', { words: words.slice(0, 5).join(', ') })}</ThemedText>
           ) : null}
           <View style={styles.noteActions}>
             <Pressable
-              accessibilityHint="Remove a anotação da lista"
+              accessibilityHint={t('Remove a anotação da lista')}
               accessibilityRole="button"
               disabled={isDictating && isActive}
               onPress={() => handleDeleteNote(item.id)}
@@ -305,18 +306,16 @@ export default function NotesScreen() {
                 style={[
                   styles.deleteButtonLabel,
                   { color: palette.danger },
-                ]}>
-                Excluir
-              </ThemedText>
+                ]}>{t('Excluir')}</ThemedText>
             </Pressable>
             {isActive ? (
-              <ThemedText style={[styles.editingBadge, { color: accentColor }]}>Editando</ThemedText>
+              <ThemedText style={[styles.editingBadge, { color: accentColor }]}>{t('Editando')}</ThemedText>
             ) : null}
           </View>
         </Pressable>
       );
     },
-    [accentColor, borderColor, editingNoteId, foundWords, handleDeleteNote, handleSelectNote, isDictating, mutedText, overlayColor, palette, surface],
+    [accentColor, borderColor, editingNoteId, foundWords, handleDeleteNote, handleSelectNote, isDictating, language, mutedText, overlayColor, palette, surface, t],
   );
 
   if (isInitializing && !user) {
@@ -335,8 +334,8 @@ export default function NotesScreen() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
         <ThemedView style={[styles.container, styles.centered, styles.authContainer]}>
           <AuthForm
-            title="Acesse suas anotações"
-            description="Entre na sua conta para salvar anotações e vê-las em qualquer aparelho."
+            title={t('Acesse suas anotações')}
+            description={t('Entre na sua conta para salvar anotações e vê-las em qualquer aparelho.')}
           />
         </ThemedView>
       </KeyboardAvoidingView>
@@ -364,18 +363,18 @@ export default function NotesScreen() {
           }
           ListHeaderComponent={
             <View style={styles.header}>
-              <ThemedText style={[styles.lead, { color: mutedText }]}>Guarde reflexões e intenções de oração para retomar depois.</ThemedText>
+              <ThemedText style={[styles.lead, { color: mutedText }]}>{t('Guarde reflexões e intenções de oração para retomar depois.')}</ThemedText>
               {notesError ? (
                 <ThemedView style={[styles.errorBanner, { borderColor: `${palette.tint}40` }]}
                   lightColor={Colors.light.surface}
                   darkColor={Colors.dark.surface}>
-                  <ThemedText tone="danger" style={[styles.errorMessage, { textAlign: 'left' }]}>{notesError}</ThemedText>
+                  <ThemedText tone="danger" style={[styles.errorMessage, { textAlign: 'left' }]}>{t(notesError)}</ThemedText>
                 </ThemedView>
               ) : null}
               <TextInput
                 value={searchTerm}
                 onChangeText={setSearchTerm}
-                placeholder="Pesquisar anotações"
+                placeholder={t('Pesquisar anotações')}
                 placeholderTextColor={placeholderColor}
                 style={[
                   styles.input,
@@ -383,7 +382,7 @@ export default function NotesScreen() {
                 ]}
                 autoCapitalize="sentences"
                 autoCorrect
-                accessibilityLabel="Pesquisar anotações"
+                accessibilityLabel={t('Pesquisar anotações')}
                 returnKeyType="search"
                 maxLength={MAX_SEARCH_LENGTH}
                 onSubmitEditing={() => hasAiConsent && void searchByMeaning()}
@@ -393,36 +392,33 @@ export default function NotesScreen() {
                   {isSearching ? (
                     <View style={styles.searching}>
                       <ActivityIndicator color={accentColor} />
-                      <ThemedText tone="textMuted">Procurando pelo sentido...</ThemedText>
+                      <ThemedText tone="textMuted">{t('Procurando pelo sentido...')}</ThemedText>
                     </View>
                   ) : meaningResults ? (
                     <>
                       {searchNotice ? (
-                        <ThemedText style={styles.searchNote}>{searchNotice}</ThemedText>
+                        <ThemedText style={styles.searchNote}>{t(searchNotice)}</ThemedText>
                       ) : null}
                       {meaningResults.length > 0 ? (
                         <ThemedText tone="textMuted" style={styles.searchNote}>
                           {meaningResults.length === 1
-                            ? '1 anotação encontrada.'
-                            : `${meaningResults.length} anotações encontradas, da mais próxima do assunto à mais distante.`}
+                            ? t('1 anotação encontrada.')
+                            : t('{count} anotações encontradas, da mais próxima do assunto à mais distante.', { count: meaningResults.length })}
                         </ThemedText>
                       ) : null}
                     </>
                   ) : (
                     <>
                       <AiConsent
-                        label="Buscar pelo sentido"
-                        sends="Ela recebe só o que você escreve na busca. Suas anotações não vão.">
+                        label={t('Buscar pelo sentido')}
+                        sends={t('Ela recebe só o que você escreve na busca. Suas anotações não vão.')}>
                         <Button
-                          label="Buscar pelo sentido"
+                          label={t('Buscar pelo sentido')}
                           variant="outline"
                           onPress={() => void searchByMeaning()}
                         />
                       </AiConsent>
-                      <ThemedText tone="textMuted" style={styles.searchNote}>
-                        Encontra também anotações que falam do assunto com outras palavras. Só o que
-                        você escreve na busca vai para um serviço externo de IA. Suas anotações não vão.
-                      </ThemedText>
+                      <ThemedText tone="textMuted" style={styles.searchNote}>{t('Encontra também anotações que falam do assunto com outras palavras. Só o que você escreve na busca vai para um serviço externo de IA. Suas anotações não vão.')}</ThemedText>
                     </>
                   )}
                 </View>
@@ -432,37 +428,37 @@ export default function NotesScreen() {
                 lightColor={Colors.light.surface}
                 darkColor={Colors.dark.surface}>
                 <ThemedText type="subtitle" style={styles.formTitle}>
-                  {editingNoteId ? 'Editar anotação' : 'Nova anotação'}
+                  {editingNoteId ? t('Editar anotação') : t('Nova anotação')}
                 </ThemedText>
                 <TextInput
                   value={title}
                   onChangeText={setTitle}
-                  placeholder="Título da anotação"
+                  placeholder={t('Título da anotação')}
                   placeholderTextColor={placeholderColor}
                   style={[
                     styles.input,
                     { backgroundColor: surface, borderColor, color: inputText },
                   ]}
-                  accessibilityLabel="Título da anotação"
+                  accessibilityLabel={t('Título da anotação')}
                   autoCapitalize="sentences"
                   autoCorrect
                 />
                 <TextInput
                   value={content}
                   onChangeText={setContent}
-                  placeholder="Escreva aqui suas anotações"
+                  placeholder={t('Escreva aqui suas anotações')}
                   placeholderTextColor={placeholderColor}
                   style={[
                     styles.textarea,
                     { backgroundColor: surface, borderColor, color: inputText },
                   ]}
-                  accessibilityLabel="Conteúdo da anotação"
+                  accessibilityLabel={t('Conteúdo da anotação')}
                   multiline
                   textAlignVertical="top"
                 />
                 <VoiceInput
                   key={userId}
-                  label="Gravar áudio"
+                  label={t('Gravar áudio')}
                   maxMinutes={10}
                   onText={handleSpokenText}
                   onBusyChange={setIsDictating}
@@ -481,7 +477,7 @@ export default function NotesScreen() {
                         },
                         pressed && styles.secondaryButtonPressed,
                       ]}>
-                      <ThemedText style={styles.secondaryButtonLabel}>Cancelar</ThemedText>
+                      <ThemedText style={styles.secondaryButtonLabel}>{t('Cancelar')}</ThemedText>
                     </Pressable>
                   ) : null}
                   <Pressable
@@ -495,7 +491,7 @@ export default function NotesScreen() {
                       isSaveDisabled && styles.primaryButtonDisabled,
                     ]}>
                     <ThemedText tone="onTint" style={styles.primaryButtonLabel}>
-                      {isSaving ? 'Salvando...' : editingNoteId ? 'Atualizar anotação' : 'Salvar anotação'}
+                      {isSaving ? t('Salvando...') : editingNoteId ? t('Atualizar anotação') : t('Salvar anotação')}
                     </ThemedText>
                   </Pressable>
                 </View>
@@ -511,11 +507,11 @@ export default function NotesScreen() {
                 <ActivityIndicator size="small" color={accentColor} />
               ) : (
                 <>
-                  <ThemedText style={styles.emptyStateTitle}>Nenhuma anotação encontrada</ThemedText>
+                  <ThemedText style={styles.emptyStateTitle}>{t('Nenhuma anotação encontrada')}</ThemedText>
                   <ThemedText style={[styles.emptyStateSubtitle, { color: mutedText }]}>
                     {searchTerm
-                      ? 'Tente ajustar os termos de busca para localizar uma anotação existente.'
-                      : 'Escreva sua primeira anotação acima para organizar pensamentos e inspirações.'}
+                      ? t('Tente ajustar os termos de busca para localizar uma anotação existente.')
+                      : t('Escreva sua primeira anotação acima para organizar pensamentos e inspirações.')}
                   </ThemedText>
                 </>
               )}

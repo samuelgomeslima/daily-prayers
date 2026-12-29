@@ -15,9 +15,11 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 export default function AccountScreen() {
+  const { t } = useLanguage();
   const { user, isInitializing, signOut } = useAuth();
   const [wasDeleted, setWasDeleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,17 +51,12 @@ export default function AccountScreen() {
               style={[styles.card, { borderColor }]}
               lightColor={Colors.light.surface}
               darkColor={Colors.dark.surface}>
-              <ThemedText type="subtitle" style={styles.title}>
-                Sua conta
-              </ThemedText>
-              <ThemedText>Você entrou como {user.email}.</ThemedText>
-              <ThemedText style={styles.hint}>
-                Seus terços e suas anotações ficam salvos na sua conta e aparecem em qualquer
-                aparelho.
-              </ThemedText>
+              <ThemedText type="subtitle" style={styles.title}>{t('Sua conta')}</ThemedText>
+              <ThemedText>{t('Você entrou como {email}.', { email: user.email })}</ThemedText>
+              <ThemedText style={styles.hint}>{t('Seus terços e suas anotações ficam salvos na sua conta e aparecem em qualquer aparelho.')}</ThemedText>
               {error ? (
                 <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
-                  {error}
+                  {t(error)}
                 </ThemedText>
               ) : null}
               <Pressable
@@ -70,9 +67,7 @@ export default function AccountScreen() {
                   { borderColor: accentColor },
                   pressed && styles.pressed,
                 ]}>
-                <ThemedText style={[styles.buttonLabel, { color: accentColor }]}>
-                  Sair da conta
-                </ThemedText>
+                <ThemedText style={[styles.buttonLabel, { color: accentColor }]}>{t('Sair da conta')}</ThemedText>
               </Pressable>
             </ThemedView>
             <DeleteAccountCard onDeleted={() => setWasDeleted(true)} />
@@ -80,18 +75,16 @@ export default function AccountScreen() {
         ) : (
           <>
             {wasDeleted ? (
-              <ThemedText accessibilityRole="alert" style={styles.notice}>
-                Sua conta e os dados dela foram excluídos.
-              </ThemedText>
+              <ThemedText accessibilityRole="alert" style={styles.notice}>{t('Sua conta e os dados dela foram excluídos.')}</ThemedText>
             ) : null}
             <AuthForm
-              title="Entre na sua conta"
-              description="Salve seus terços e suas anotações e acompanhe tudo em qualquer aparelho."
+              title={t('Entre na sua conta')}
+              description={t('Salve seus terços e suas anotações e acompanhe tudo em qualquer aparelho.')}
             />
           </>
         )}
         <Link href="/privacy" accessibilityRole="link">
-          <ThemedText type="link">Política de privacidade</ThemedText>
+          <ThemedText type="link">{t('Política de privacidade')}</ThemedText>
         </Link>
       </ScrollView>
     </KeyboardAvoidingView>

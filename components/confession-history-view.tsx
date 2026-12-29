@@ -4,19 +4,20 @@ import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Switch, Te
 
 import { Card, TextButton } from '@/components/confession-exam-view';
 import { ThemedText } from '@/components/themed-text';
+import { useLanguage } from '@/contexts/language-context';
 import type { Confessions } from '@/hooks/use-confessions';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import {
   buildCalendarFile,
   buildGoogleCalendarUrl,
   describeReminder,
-  formatBrazilianDate,
   getCalendarStart,
   getReminder,
-  maskBrazilianDate,
-  parseBrazilianDate,
+  maskDate,
+  parseDate,
   toDateKey,
 } from '@/utils/confession-dates';
+import { formatDate } from '@/utils/languages';
 
 // Only the web version paints the active thumb with a color of its own.
 const WEB_SWITCH_PROPS = Platform.OS === 'web' ? { activeThumbColor: '#ffffff' } : {};
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
+  const { language, t } = useLanguage();
   const { dates, error, isBusy } = confessions;
   const [text, setText] = useState('');
   const [message, setMessage] = useState<string | null>(null);
@@ -41,16 +43,13 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
     return confessions.isInitializing ? (
       <ActivityIndicator color={accentColor} />
     ) : (
-      <Card title="Minhas confissões">
-        <ThemedText style={styles.text}>
-          Entre na sua conta para guardar as datas das suas confissões e receber o lembrete mensal. O
-          exame de consciência funciona sem conta.
-        </ThemedText>
+      <Card title={t('Minhas confissões')}>
+        <ThemedText style={styles.text}>{t('Entre na sua conta para guardar as datas das suas confissões e receber o lembrete mensal. O exame de consciência funciona sem conta.')}</ThemedText>
         <Link withAnchor href="/account" asChild>
           <Pressable
             accessibilityRole="button"
             style={StyleSheet.flatten([styles.button, { backgroundColor: accentColor }])}>
-            <ThemedText tone="onTint" style={styles.buttonLabel}>Entrar ou criar conta</ThemedText>
+            <ThemedText tone="onTint" style={styles.buttonLabel}>{t('Entrar ou criar conta')}</ThemedText>
           </Pressable>
         </Link>
       </Card>
@@ -70,7 +69,7 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
 
     if (await confessions.record(date)) {
       setText('');
-      setMessage(`Confissão de ${formatBrazilianDate(date)} registrada.`);
+      setMessage(t('Confissão de {date} registrada.', { date: formatDate(date, language) }));
       onRecorded(date);
     }
   };
@@ -87,56 +86,53 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
 
   return (
     <>
-      <Card title="Registrar confissão">
+      <Card title={t('Registrar confissão')}>
         <Pressable
           accessibilityRole="button"
           disabled={isBusy}
           onPress={() => record(today)}
           style={[styles.button, { backgroundColor: accentColor }, isBusy && styles.dimmed]}>
-          <ThemedText tone="onTint" style={styles.buttonLabel}>Eu me confessei hoje</ThemedText>
+          <ThemedText tone="onTint" style={styles.buttonLabel}>{t('Eu me confessei hoje')}</ThemedText>
         </Pressable>
         <View style={styles.row}>
           <TextInput
-            accessibilityLabel="Data de outra confissão"
-            placeholder="Outra data: DD/MM/AAAA"
+            accessibilityLabel={t('Data de outra confissão')}
+            placeholder={t('Outra data: DD/MM/AAAA')}
             placeholderTextColor={placeholderColor}
             value={text}
-            onChangeText={(value) => setText(maskBrazilianDate(value))}
-            onSubmitEditing={() => record(parseBrazilianDate(text, today))}
+            onChangeText={(value) => setText(maskDate(value))}
+            onSubmitEditing={() => record(parseDate(text, today, language))}
             keyboardType="number-pad"
             style={[styles.input, { borderColor, color: textColor }]}
           />
           <TextButton
-            label="Registrar"
+            label={t('Registrar')}
             color={accentColor}
             disabled={isBusy}
-            onPress={() => record(parseBrazilianDate(text, today))}
+            onPress={() => record(parseDate(text, today, language))}
           />
         </View>
         {message ? (
           <ThemedText accessibilityLiveRegion="polite" style={styles.text}>
-            {message}
+            {t(message)}
           </ThemedText>
         ) : null}
         {error ? (
           <View style={styles.row}>
             <ThemedText accessibilityRole="alert" style={[styles.text, styles.flex]}>
-              {error}
+              {t(error)}
             </ThemedText>
-            <TextButton label="Atualizar" color={accentColor} onPress={() => void confessions.reload()} />
+            <TextButton label={t('Atualizar')} color={accentColor} onPress={() => void confessions.reload()} />
           </View>
         ) : null}
-        <ThemedText style={styles.hint}>
-          Só a data é salva na sua conta. Ao registrar, o exame que você já tinha preparado para essa
-          confissão é apagado deste aparelho.
-        </ThemedText>
+        <ThemedText style={styles.hint}>{t('Só a data é salva na sua conta. Ao registrar, o exame que você já tinha preparado para essa confissão é apagado deste aparelho.')}</ThemedText>
       </Card>
 
-      <Card title="Lembrete mensal">
+      <Card title={t('Lembrete mensal')}>
         <View style={styles.row}>
-          <ThemedText style={styles.flex}>Lembrar na tela inicial do app</ThemedText>
+          <ThemedText style={styles.flex}>{t('Lembrar na tela inicial do app')}</ThemedText>
           <Switch
-            accessibilityLabel="Lembrar na tela inicial do app"
+            accessibilityLabel={t('Lembrar na tela inicial do app')}
             value={confessions.reminderEnabled}
             disabled={isBusy || !dates}
             onValueChange={(value) => void confessions.setReminderEnabled(value)}
@@ -148,45 +144,42 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
         {dates ? (
           <ThemedText style={styles.text}>
             {reminder
-              ? describeReminder(reminder)
-              : 'Registre sua última confissão para o app calcular a próxima.'}
+              ? describeReminder(reminder, language, t)
+              : t('Registre sua última confissão para o app calcular a próxima.')}
           </ThemedText>
         ) : null}
-        <ThemedText style={styles.hint}>
-          Para ser avisado mesmo com o app fechado, crie um evento mensal na sua agenda, a partir de{' '}
-          {formatBrazilianDate(calendarStart)}.
-        </ThemedText>
+        <ThemedText style={styles.hint}>{t('Para ser avisado mesmo com o app fechado, crie um evento mensal na sua agenda, a partir de {date}.', { date: formatDate(calendarStart, language) })}</ThemedText>
         <Link href="/settings" withAnchor>
-          <ThemedText type="link">Ver outras formas de receber o lembrete</ThemedText>
+          <ThemedText type="link">{t('Ver outras formas de receber o lembrete')}</ThemedText>
         </Link>
         <TextButton
-          label="Adicionar ao Google Agenda"
+          label={t('Adicionar ao Google Agenda')}
           color={accentColor}
-          onPress={() => void Linking.openURL(buildGoogleCalendarUrl(calendarStart))}
+          onPress={() => void Linking.openURL(buildGoogleCalendarUrl(calendarStart, t))}
         />
         {Platform.OS === 'web' ? (
           <TextButton
-            label="Baixar para Apple, Outlook e outras agendas"
+            label={t('Baixar para Apple, Outlook e outras agendas')}
             color={accentColor}
-            onPress={() => downloadCalendar(calendarStart)}
+            onPress={() => downloadCalendar(buildCalendarFile(calendarStart, new Date(), t))}
           />
         ) : null}
       </Card>
 
-      <Card title="Minhas confissões">
+      <Card title={t('Minhas confissões')}>
         {!dates ? (
           error ? null : <ActivityIndicator color={accentColor} />
         ) : dates.length === 0 ? (
-          <ThemedText style={styles.text}>Nenhuma confissão registrada ainda.</ThemedText>
+          <ThemedText style={styles.text}>{t('Nenhuma confissão registrada ainda.')}</ThemedText>
         ) : (
           dates.map((date) => (
             <View key={date} style={styles.row}>
-              <ThemedText style={styles.flex}>{formatBrazilianDate(date)}</ThemedText>
+              <ThemedText style={styles.flex}>{formatDate(date, language)}</ThemedText>
               {removing === date ? (
                 <>
-                  <TextButton label="Cancelar" color={accentColor} onPress={() => setRemoving(null)} />
+                  <TextButton label={t('Cancelar')} color={accentColor} onPress={() => setRemoving(null)} />
                   <TextButton
-                    label="Excluir"
+                    label={t('Excluir')}
                     color={dangerColor}
                     disabled={isBusy}
                     onPress={() => void remove(date)}
@@ -194,8 +187,8 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
                 </>
               ) : (
                 <TextButton
-                  label="Remover"
-                  hint={`Remover a confissão de ${formatBrazilianDate(date)}`}
+                  label={t('Remover')}
+                  hint={t('Remover a confissão de {date}', { date: formatDate(date, language) })}
                   color={accentColor}
                   onPress={() => setRemoving(date)}
                 />
@@ -208,8 +201,8 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
   );
 }
 
-function downloadCalendar(start: string) {
-  const file = new Blob([buildCalendarFile(start, new Date())], { type: 'text/calendar' });
+function downloadCalendar(content: string) {
+  const file = new Blob([content], { type: 'text/calendar' });
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;

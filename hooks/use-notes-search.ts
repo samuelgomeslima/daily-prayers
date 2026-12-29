@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { postToAi, SessionExpiredError } from '@/utils/ai-request';
 import { searchNotes } from '@/utils/notes-search';
 
@@ -23,6 +24,7 @@ export function useNotesSearch<T extends { title: string; content: string }>(
   searchTerm: string,
 ) {
   const { token, user, signOut } = useAuth();
+  const { t, language } = useLanguage();
   const userId = user?.id;
   const query = searchTerm.trim();
   const [related, setRelated] = useState<RelatedWords | null>(null);
@@ -31,8 +33,8 @@ export function useNotesSearch<T extends { title: string; content: string }>(
   const current = related && related.userId === userId && related.query === query ? related : null;
 
   const results = useMemo(
-    () => (current ? searchNotes(notes, current.query, current.terms) : null),
-    [current, notes],
+    () => (current ? searchNotes(notes, current.query, current.terms, language) : null),
+    [current, language, notes],
   );
 
   const search = useCallback(async () => {
@@ -45,7 +47,7 @@ export function useNotesSearch<T extends { title: string; content: string }>(
         userId,
         query,
         terms: [],
-        notice: 'Sem conexão com sua conta agora. Estas anotações têm as palavras da sua busca.',
+        notice: t('Sem conexão com sua conta agora. Estas anotações têm as palavras da sua busca.'),
       });
       return;
     }
@@ -66,12 +68,12 @@ export function useNotesSearch<T extends { title: string; content: string }>(
         userId,
         query,
         terms: [],
-        notice: `${reason} Por enquanto, a busca usou só as palavras que você escreveu.`,
+        notice: `${t(reason)} ${t('Por enquanto, a busca usou só as palavras que você escreveu.')}`,
       });
     } finally {
       setIsSearching(false);
     }
-  }, [isSearching, query, signOut, token, userId]);
+  }, [isSearching, query, signOut, t, token, userId]);
 
   return { results, notice: current?.notice ?? null, isSearching, search };
 }

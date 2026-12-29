@@ -1,7 +1,8 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
-const { CRISIS_ANSWER, needsHelp } = require('../lib/doctrine');
+const { CRISIS_ANSWERS, needsHelp } = require('../lib/crisis');
+const { readLanguage } = require('../lib/language');
 const { MAX_PLAN_LENGTH, MAX_TEXT_LENGTH, describePlan, proposeChanges } = require('../lib/life-plan');
 
 function errorResponse(status, message) {
@@ -13,6 +14,7 @@ app.http('life-plan', {
   authLevel: 'anonymous',
   route: 'life-plan',
   handler: async (request, context) => {
+    const language = readLanguage(request);
     const body = await request.json().catch(() => null);
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     const plan = describePlan(body?.practices);
@@ -26,7 +28,7 @@ app.http('life-plan', {
     }
 
     if (needsHelp(text)) {
-      return { status: 200, jsonBody: { changes: [], message: CRISIS_ANSWER } };
+      return { status: 200, jsonBody: { changes: [], message: CRISIS_ANSWERS[language] } };
     }
 
     const apiKey = process.env.GROQ_API_KEY;
@@ -46,7 +48,13 @@ app.http('life-plan', {
       return {
         status: 200,
         jsonBody: await proposeChanges(
-          { text, plan, practiceCount: body.practices.length, isRoutine: body.isRoutine === true },
+          {
+            text,
+            plan,
+            practiceCount: body.practices.length,
+            isRoutine: body.isRoutine === true,
+            language,
+          },
           apiKey,
         ),
       };

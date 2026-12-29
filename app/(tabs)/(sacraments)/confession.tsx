@@ -5,9 +5,10 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Card, ConfessionExamView } from '@/components/confession-exam-view';
 import { ConfessionHistoryView } from '@/components/confession-history-view';
 import { ThemedText } from '@/components/themed-text';
-import { bilingualPrayers } from '@/constants/bilingual-prayers';
 import { CONFESSION_STEPS } from '@/constants/confession-exam';
+import { findPrayer } from '@/constants/prayers';
 import { Fonts } from '@/constants/theme';
+import { useLanguage } from '@/contexts/language-context';
 import { useConfessionExam } from '@/hooks/use-confession-exam';
 import { useConfessions } from '@/hooks/use-confessions';
 import { useThemeColor } from '@/hooks/use-theme-color';
@@ -18,9 +19,9 @@ const TABS = [
   { id: 'history', label: 'Datas' },
 ] as const;
 
-const CONTRITION = bilingualPrayers.find((prayer) => prayer.id === 'ato-de-contricao');
-
 export default function ConfessionScreen() {
+  const { language, t } = useLanguage();
+  const contrition = findPrayer('ato-de-contricao', language);
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('exam');
   const exam = useConfessionExam();
   const confessions = useConfessions();
@@ -48,7 +49,7 @@ export default function ConfessionScreen() {
             aria-selected={tab === id}
             onPress={() => setTab(id)}
             style={[styles.tab, tab === id && { backgroundColor: accentColor }]}>
-            <ThemedText tone={tab === id ? 'onTint' : 'text'} style={styles.tabLabel}>{label}</ThemedText>
+            <ThemedText tone={tab === id ? 'onTint' : 'text'} style={styles.tabLabel}>{t(label)}</ThemedText>
           </Pressable>
         ))}
       </View>
@@ -57,19 +58,19 @@ export default function ConfessionScreen() {
 
       {tab === 'steps' ? (
         <>
-          <Card title="Passo a passo">
+          <Card title={t('Passo a passo')}>
             {CONFESSION_STEPS.map((step, index) => (
               <View key={step.title}>
                 <ThemedText type="defaultSemiBold">
-                  {index + 1}. {step.title}
+                  {index + 1}. {t(step.title)}
                 </ThemedText>
-                <ThemedText>{step.text}</ThemedText>
+                <ThemedText>{t(step.text)}</ThemedText>
               </View>
             ))}
           </Card>
-          {CONTRITION ? (
-            <Card title={CONTRITION.title}>
-              <ThemedText style={styles.prayer}>{CONTRITION.portuguese}</ThemedText>
+          {contrition ? (
+            <Card title={contrition.title}>
+              <ThemedText style={styles.prayer}>{contrition.text}</ThemedText>
             </Card>
           ) : null}
         </>

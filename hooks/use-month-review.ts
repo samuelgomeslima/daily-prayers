@@ -2,30 +2,27 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { bilingualPrayers } from '@/constants/bilingual-prayers';
+import { findPrayer } from '@/constants/prayers';
 import { ROSARY_COUNTERS } from '@/constants/rosary-sequences';
 import { useAuth } from '@/contexts/auth-context';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { fetchRosaries } from '@/hooks/use-rosary-counter';
 import { postToAi, SessionExpiredError } from '@/utils/ai-request';
 import { saveOnDevice } from '@/utils/device-data';
 import { fromDayKey, toDayKey } from '@/utils/life-plan';
+import { type Language, SOURCE_LANGUAGE } from '@/utils/languages';
 import { buildMonthFacts, type MonthFacts, reviewMonths, reviewsKey } from '@/utils/month-review';
 import { counterOf } from '@/utils/rosary-counters';
 
-type Review = { facts: MonthFacts; text: string };
+/** Those written before the app had other languages do not say theirs: it is Portuguese. */
+type Review = { facts: MonthFacts; text: string; language?: Language };
 type Reviews = Record<string, Review>;
 type Rosaries = Parameters<typeof buildMonthFacts>[2]['rosaries'];
 
-const NAMES = {
-  prayer: (id: string) => bilingualPrayers.find((prayer) => prayer.id === id)?.title,
-  // The other ones were added by hand before the counter asked which chaplet it was.
-  chaplet: (id: string) =>
-    ROSARY_COUNTERS.find((counter) => counter.id === counterOf(id))?.name ?? 'Terço',
-};
-
 /** What was recorded in one month and the text that the AI wrote about it. */
 export function useMonthReview(month: string) {
+  const { language, t } = useLanguage();
   const { user, token, signOut } = useAuth();
   const { isReady, today, prayersByDay, practices, marksByPractice, massDays, problem, refresh } =
     useDevotion();
@@ -106,10 +103,15 @@ export function useMonthReview(month: string) {
             month,
             today,
             { prayersByDay, practices, marksByPractice, massDays, rosaries },
-            NAMES,
+            {
+              prayer: (id) => findPrayer(id, language)?.title,
+              // The other ones were added by hand before the counter asked which chaplet it was.
+              chaplet: (id) =>
+                t(ROSARY_COUNTERS.find((counter) => counter.id === counterOf(id))?.name ?? 'Terço'),
+            },
           )
         : null,
-    [isReady, marksByPractice, massDays, month, practices, prayersByDay, rosaries, today],
+    [isReady, language, marksByPractice, massDays, month, practices, prayersByDay, rosaries, t, today],
   );
 
   // Offline, this device may be missing marks made on another one.
@@ -132,7 +134,7 @@ export function useMonthReview(month: string) {
       }
 
       const next = Object.fromEntries(
-        Object.entries({ ...reviews, [month]: { facts, text } }).filter(([key]) =>
+        Object.entries({ ...reviews, [month]: { facts, text, language } }).filter(([key]) =>
           reviewMonths(today).includes(key),
         ),
       );
@@ -159,15 +161,19 @@ export function useMonthReview(month: string) {
   };
 
   const review = reviews[month];
+  const isInOtherLanguage = review ? (review.language ?? SOURCE_LANGUAGE) !== language : false;
 
   return {
     facts,
     hasLoadError,
     canWrite,
     text: review?.text ?? null,
+    isInOtherLanguage,
     /** Something was recorded, or the month ended, after the text was written. */
     isOutdated: Boolean(
-      review && facts && JSON.stringify(review.facts) !== JSON.stringify(facts),
+      review &&
+        facts &&
+        (isInOtherLanguage || JSON.stringify(review.facts) !== JSON.stringify(facts)),
     ),
     isWriting: writing === month,
     isBusy: writing !== null,

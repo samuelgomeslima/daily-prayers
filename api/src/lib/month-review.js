@@ -1,4 +1,5 @@
 const { chat } = require('./groq');
+const { DEFAULT_LANGUAGE, LANGUAGE_NAMES } = require('./language');
 
 // Reasoning counts here too. Together with the short prompt, one review costs less than the
 // question to the doctrine library on which the monthly limit was worked out.
@@ -22,12 +23,19 @@ const MONTHS = [
 const MAX_NAMES = 5;
 const MAX_NAME_LENGTH = 80;
 
-const INSTRUCTIONS = `Você escreve para uma pessoa católica uma retrospectiva curta do mês de oração dela, a partir do que ela registrou em um aplicativo.
+/** How the app speaks to the person, and how it says that something was recorded. */
+const WORDING = {
+  'pt-BR': ['você', 'você registrou'],
+  'en-US': ['you', 'you recorded'],
+  'it-IT': ['tu', 'hai registrato'],
+};
 
-- Escreva em português do Brasil, falando com "você", em dois parágrafos curtos, com no máximo 110 palavras ao todo. Sem título, lista, negrito ou emoji.
+const instructionsIn = (language) => `Você escreve para uma pessoa católica uma retrospectiva curta do mês de oração dela, a partir do que ela registrou em um aplicativo.
+
+- Escreva em ${LANGUAGE_NAMES[language]}, falando com "${WORDING[language][0]}", em dois parágrafos curtos, com no máximo 110 palavras ao todo. Sem título, lista, negrito ou emoji.
 - Não use palavras que suponham se a pessoa é homem ou mulher.
 - Use somente os números recebidos e copie-os como estão, em algarismos. Não calcule porcentagens, médias nem outros números.
-- Os registros podem estar incompletos. Diga "você registrou" e nunca afirme que a pessoa deixou de rezar ou faltou à missa.
+- Os registros podem estar incompletos. Diga "${WORDING[language][1]}" e nunca afirme que a pessoa deixou de rezar ou faltou à missa.
 - Não julgue a vida espiritual, não dê nota, não compare com outras pessoas e não fale em obrigação, pecado ou mérito.
 - Não invente sentimentos, motivos ou acontecimentos.
 - Não cite a Bíblia, santos ou documentos.
@@ -74,7 +82,7 @@ const isEmpty = ({ prayers, rosaries, masses }) => prayers + rosaries + masses =
 
 const listNames = (items) => items.map(({ name, count }) => `${name} (${count})`).join(', ');
 
-function buildMessages(facts) {
+function buildMessages(facts, language = DEFAULT_LANGUAGE) {
   const [year, month] = facts.month.split('-');
   const lines = [
     `Mês: ${MONTHS[Number(month) - 1]} de ${year}, ${facts.isOver ? 'já terminado' : 'ainda em andamento'}`,
@@ -88,13 +96,13 @@ function buildMessages(facts) {
   ];
 
   return [
-    { role: 'system', content: INSTRUCTIONS },
+    { role: 'system', content: instructionsIn(language) },
     { role: 'user', content: lines.filter(Boolean).join('\n') },
   ];
 }
 
-async function writeReview(facts, apiKey) {
-  const messages = buildMessages(facts);
+async function writeReview(facts, apiKey, language) {
+  const messages = buildMessages(facts, language);
   const text = await chat({ messages, max_completion_tokens: MAX_COMPLETION_TOKENS }, apiKey);
   return text.trim();
 }

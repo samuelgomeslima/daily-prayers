@@ -84,9 +84,18 @@ You can start developing by editing the files inside the **app** directory. This
 - A cor segue o dia litúrgico no Brasil, calculado em [`utils/liturgical-calendar.ts`](utils/liturgical-calendar.ts): tempos, solenidades e festas. As memórias mantêm a cor do tempo, e o calendário próprio de cada diocese não entra. As datas foram conferidas com o [GCatholic](https://gcatholic.org/calendar/2027/BR-pt).
 - As cores ficam em [`constants/theme.ts`](constants/theme.ts). Nas telas, use `usePalette()`; `Colors` só tem as cores que não mudam com o dia. Um teste confere o contraste de cada combinação.
 
+### Idiomas
+
+- O app existe em português do Brasil, inglês dos Estados Unidos e italiano. Ele começa no idioma do aparelho, ou em inglês se não o tiver, e a pessoa pode trocar em Configurações. A escolha fica só no aparelho.
+- Os textos são escritos em português no código e passam por `t('...')`, de `useLanguage()`. As traduções ficam em [`constants/translations`](constants/translations), com o texto em português como chave. Um teste falha quando um texto novo não tem tradução.
+- As mensagens de erro continuam em português nos hooks e no servidor, e a tela as traduz com `t(error)`.
+- As orações em [`constants/translated-prayers.ts`](constants/translated-prayers.ts) são as que se rezam em cada idioma, e não traduções do português. A exceção é a da Sagrada Família, em tradução livre.
+- O app envia o idioma à IA no cabeçalho `X-Language`. A biblioteca da Doutrina está em português: em outro idioma, a pergunta é traduzida antes da busca, e os trechos citados, depois da resposta. São três chamadas ao Groq, que contam como um pedido e juntas ficam abaixo de US$ 0,004.
+- Seguem só em português os horários de missa, que vêm da fonte, e os lembretes por Telegram e e-mail, cujos textos estão no banco. O calendário litúrgico é sempre o do Brasil.
+
 ### Doutrina: respostas com base em documentos
 
-- `POST /api/doctrine` procura os trechos mais próximos da pergunta na biblioteca ([`api/src/lib/library.js`](api/src/lib/library.js)) e pede ao gpt-oss, modelo aberto da OpenAI hospedado no Groq, uma resposta só com eles. Uma resposta sem citação não é mostrada. Perguntas sobre suicídio recebem o contato do CVV, sem passar pela IA.
+- `POST /api/doctrine` procura os trechos mais próximos da pergunta na biblioteca ([`api/src/lib/library.js`](api/src/lib/library.js)) e pede ao gpt-oss, modelo aberto da OpenAI hospedado no Groq, uma resposta só com eles. Uma resposta sem citação não é mostrada. Perguntas sobre suicídio, em qualquer dos três idiomas, recebem um contato de ajuda, como o CVV, sem passar pela IA ([`api/src/lib/crisis.js`](api/src/lib/crisis.js)).
 - A chave fica em `GROQ_API_KEY`, nas variáveis do Azure Static Web Apps. `GROQ_MODEL` é opcional. O plano gratuito aceita 100 pedidos por dia e 8 mil tokens por minuto, para o app todo.
 - Cada documento é um arquivo em `api/src/data/library`, com `passages` de `ref`, `section`, `text` e, quando a norma mudou, `note`. Só entram textos em domínio público ou com autorização escrita. Os textos do site do Vaticano, como o Catecismo atual e as encíclicas recentes, exigem essa autorização.
 - A biblioteca tem o Catecismo de São Pio X (1912) e trechos escolhidos do Catecismo Romano (1566) e de seis encíclicas de Leão XIII. Tudo foi traduzido por IA, do italiano ou de versões antigas em inglês, e precisa de revisão. O campo `omitted` diz o que ficou de fora.

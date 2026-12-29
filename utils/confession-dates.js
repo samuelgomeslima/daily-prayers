@@ -7,37 +7,38 @@ function toDateKey(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+function formatDate(key, language) {
+  const [year, month, day] = key.split('-');
+  return language === 'en-US' ? `${month}/${day}/${year}` : `${day}/${month}/${year}`;
+}
+
 function splitKey(key) {
   return key.split('-').map(Number);
 }
 
-/** Reads "DD/MM/AAAA". Returns null for impossible or future dates. */
-function parseBrazilianDate(text, today) {
+/** Reads "DD/MM/AAAA", or "MM/DD/YYYY" in English. Returns null for impossible or future dates. */
+function parseDate(text, today, language) {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text.trim());
 
   if (!match) {
     return null;
   }
 
-  const [day, month, year] = match.slice(1).map(Number);
-  const date = new Date(year, month - 1, day);
+  const [, first, second, year] = match;
+  const [day, month] = language === 'en-US' ? [second, first] : [first, second];
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
   const isReal =
-    year >= 1900 &&
-    date.getFullYear() === year &&
-    date.getMonth() === month - 1 &&
-    date.getDate() === day;
-  const key = `${match[3]}-${match[2]}-${match[1]}`;
+    Number(year) >= 1900 &&
+    date.getFullYear() === Number(year) &&
+    date.getMonth() === Number(month) - 1 &&
+    date.getDate() === Number(day);
+  const key = `${year}-${month}-${day}`;
 
   return isReal && key <= today ? key : null;
 }
 
-function formatBrazilianDate(key) {
-  const [year, month, day] = key.split('-');
-  return `${day}/${month}/${year}`;
-}
-
 /** Adds the slashes while the person types only digits. */
-function maskBrazilianDate(text) {
+function maskDate(text) {
   const digits = text.replace(/\D/g, '').slice(0, 8);
   return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('/');
 }
@@ -77,19 +78,24 @@ function getReminder(lastConfession, today) {
   return { dueOn, daysLeft, status };
 }
 
-function describeReminder({ status, daysLeft, dueOn }) {
-  const days = Math.abs(daysLeft);
-  const dayLabel = days === 1 ? '1 dia' : `${days} dias`;
+/** Says it in the language of "t", which comes from useLanguage(). */
+function describeReminder({ status, daysLeft, dueOn }, language, t) {
+  const count = Math.abs(daysLeft);
 
   if (status === 'late') {
-    return `Sua confissão mensal está atrasada há ${dayLabel}.`;
+    return count === 1
+      ? t('Sua confissão mensal está atrasada há 1 dia.')
+      : t('Sua confissão mensal está atrasada há {count} dias.', { count });
   }
 
   if (status === 'today') {
-    return 'Hoje completa um mês da sua última confissão.';
+    return t('Hoje completa um mês da sua última confissão.');
   }
 
-  return `Sua próxima confissão é até ${formatBrazilianDate(dueOn)}, daqui a ${dayLabel}.`;
+  const date = formatDate(dueOn, language);
+  return count === 1
+    ? t('Sua próxima confissão é até {date}, daqui a 1 dia.', { date })
+    : t('Sua próxima confissão é até {date}, daqui a {count} dias.', { date, count });
 }
 
 /**
@@ -109,13 +115,15 @@ function getCalendarStart(dueOn, today) {
 
 const EVENT_TITLE = 'Confissão mensal';
 const EVENT_DETAILS = 'Lembrete do Santificai-vos: faça o exame de consciência e procure a confissão.';
+/** Commas and semicolons have a meaning of their own in calendar files. */
+const escapeText = (text) => text.replace(/[\\,;]/g, '\\$&');
 const compact = (key) => key.replace(/-/g, '');
 
-function buildGoogleCalendarUrl(start) {
+function buildGoogleCalendarUrl(start, t) {
   const params = {
     action: 'TEMPLATE',
-    text: EVENT_TITLE,
-    details: EVENT_DETAILS,
+    text: t(EVENT_TITLE),
+    details: t(EVENT_DETAILS),
     dates: `${compact(start)}/${compact(addDays(start, 1))}`,
     recur: 'RRULE:FREQ=MONTHLY',
   };
@@ -126,7 +134,7 @@ function buildGoogleCalendarUrl(start) {
   return `https://calendar.google.com/calendar/render?${query}`;
 }
 
-function buildCalendarFile(start, now) {
+function buildCalendarFile(start, now, t) {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
 
   return [
@@ -140,11 +148,11 @@ function buildCalendarFile(start, now) {
     `DTSTART;VALUE=DATE:${compact(start)}`,
     `DTEND;VALUE=DATE:${compact(addDays(start, 1))}`,
     'RRULE:FREQ=MONTHLY',
-    `SUMMARY:${EVENT_TITLE}`,
-    'DESCRIPTION:Faça o exame de consciência e procure a confissão.',
+    `SUMMARY:${escapeText(t(EVENT_TITLE))}`,
+    `DESCRIPTION:${escapeText(t(EVENT_DETAILS))}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    `DESCRIPTION:${EVENT_TITLE}`,
+    `DESCRIPTION:${escapeText(t(EVENT_TITLE))}`,
     'TRIGGER:PT9H',
     'END:VALARM',
     'END:VEVENT',
@@ -155,9 +163,8 @@ function buildCalendarFile(start, now) {
 
 module.exports = {
   toDateKey,
-  parseBrazilianDate,
-  formatBrazilianDate,
-  maskBrazilianDate,
+  parseDate,
+  maskDate,
   addOneMonth,
   getReminder,
   describeReminder,

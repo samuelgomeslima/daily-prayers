@@ -11,32 +11,21 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { Screen } from '@/components/ui/screen';
+import { LINKS } from '@/constants/links';
 import { spacing } from '@/constants/spacing';
 import { getTodayMysterySet, ROSARY_MYSTERY_SETS } from '@/constants/rosary';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useLiturgicalDay } from '@/contexts/liturgical-context';
 import { useDayPlan } from '@/hooks/use-day-plan';
 import { useIsWide } from '@/hooks/use-is-wide';
 import { usePalette } from '@/hooks/use-palette';
-import { formatDay, fromDayKey, MONTH_NAMES, type Practice } from '@/utils/life-plan';
+import { formatDay, formatLongDay } from '@/utils/languages';
+import type { Practice } from '@/utils/life-plan';
 import { chapletOfPractice } from '@/utils/rosary-counters';
 
-const WEEKDAYS = [
-  'Domingo',
-  'Segunda-feira',
-  'Terça-feira',
-  'Quarta-feira',
-  'Quinta-feira',
-  'Sexta-feira',
-  'Sábado',
-];
-
-function describeToday(today: string): string {
-  const date = fromDayKey(today);
-  return `${WEEKDAYS[date.getDay()]}, ${date.getDate()} de ${MONTH_NAMES[date.getMonth()]}`;
-}
-
 export default function TodayScreen() {
+  const { language, t } = useLanguage();
   const isWide = useIsWide();
   const { isReady, today, practices } = useDevotion();
   const { season, celebration } = useLiturgicalDay();
@@ -47,11 +36,11 @@ export default function TodayScreen() {
 
   return (
     <Screen
-      title="Hoje"
+      title={t('Hoje')}
       fullWidth
       subtitle={
         // Until the day is known, the lines are empty, but keep their place.
-        [isReady ? describeToday(today) : ' ', celebration, season].filter(Boolean).join('\n')
+        [isReady ? formatLongDay(today, language) : ' ', celebration && t(celebration), t(season)].filter(Boolean).join('\n')
       }
       accessory={
         isReady && practices.length > 0 ? (
@@ -72,29 +61,29 @@ export default function TodayScreen() {
           <DevotionNotice />
         </View>
         <View style={isWide ? styles.sideColumn : styles.stack}>
-          <RowGroup title="Para o dia">
+          <RowGroup title={t('Para o dia')}>
             <LinkRow
-              title="Liturgia diária"
-              description="Leituras, na Canção Nova"
-              url="https://liturgia.cancaonova.com/pb/"
+              title={t('Liturgia diária')}
+              description={t('Leituras, na {source}', { source: LINKS[language].source })}
+              url={LINKS[language].readings}
             />
             <LinkRow
-              title="Santo do dia"
-              description="Canção Nova"
-              url="https://santo.cancaonova.com/"
+              title={t('Santo do dia')}
+              description={LINKS[language].saintSource}
+              url={LINKS[language].saint}
             />
             <LinkRow
-              title="Missas e confissões"
-              description="Horários por bairro em Belo Horizonte"
+              title={t('Missas e confissões')}
+              description={t('Horários por bairro em Belo Horizonte')}
               leavesArea
               href="/mass-times"
             />
           </RowGroup>
-          <RowGroup title="Da Igreja">
-            <LinkRow title="Vatican News em português" url="https://www.vaticannews.va/pt.html" />
+          <RowGroup title={t('Da Igreja')}>
+            <LinkRow title={t('Vatican News em português')} url={LINKS[language].vaticanNews} />
             <LinkRow
-              title="Portal do Vaticano"
-              url="https://www.vatican.va/content/vatican/pt.html"
+              title={t('Portal do Vaticano')}
+              url={LINKS[language].vatican}
             />
           </RowGroup>
         </View>
@@ -104,6 +93,7 @@ export default function TodayScreen() {
 }
 
 function PlanCard({ plan, day }: { plan: ReturnType<typeof useDayPlan>; day: string }) {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const { today, practices } = useDevotion();
   const flexible = [...plan.thisWeek, ...plan.thisMonth];
@@ -111,21 +101,16 @@ function PlanCard({ plan, day }: { plan: ReturnType<typeof useDayPlan>; day: str
   if (practices.length === 0) {
     return (
       <View style={styles.group}>
-        <ThemedText type="subtitle" accessibilityRole="header">
-          Plano de vida
-        </ThemedText>
+        <ThemedText type="subtitle" accessibilityRole="header">{t('Plano de vida')}</ThemedText>
         <Card style={styles.empty}>
-          <ThemedText>
-            Escolha as orações, leituras e sacramentos que quer viver a cada dia. Eles aparecem aqui
-            para você marcar.
-          </ThemedText>
-          <Button label="Montar meu plano" href="/life-plan" />
+          <ThemedText>{t('Escolha as orações, leituras e sacramentos que quer viver a cada dia. Eles aparecem aqui para você marcar.')}</ThemedText>
+          <Button label={t('Montar meu plano')} href="/life-plan" />
         </Card>
         <RowGroup>
           <LinkRow
             icon="sparkles"
-            title="Terço de hoje"
-            description={getTodayMysterySet(ROSARY_MYSTERY_SETS)?.title}
+            title={t('Terço de hoje')}
+            description={t(getTodayMysterySet(ROSARY_MYSTERY_SETS)?.title ?? '')}
             leavesArea
             href={{ pathname: '/rosaries', params: { open: 'today' } }}
           />
@@ -137,13 +122,11 @@ function PlanCard({ plan, day }: { plan: ReturnType<typeof useDayPlan>; day: str
   return (
     <View style={styles.group}>
       <View style={styles.planHeader}>
-        <ThemedText type="subtitle" accessibilityRole="header">
-          Plano de vida
-        </ThemedText>
-        <ThemedText tone="textMuted" style={styles.small}>
-          {day === today ? '' : `${formatDay(day)}: `}
-          {plan.doneCount} de {plan.dueToday.length}{' '}
-          {plan.dueToday.length === 1 ? 'cumprida' : 'cumpridas'}
+        <ThemedText type="subtitle" accessibilityRole="header">{t('Plano de vida')}</ThemedText>
+        <ThemedText tone="textMuted" style={styles.small}>{day === today ? '' : `${formatDay(day, language)}: `}
+          {plan.dueToday.length === 1
+            ? t('{done} de {count} cumprida', { done: plan.doneCount, count: 1 })
+            : t('{done} de {count} cumpridas', { done: plan.doneCount, count: plan.dueToday.length })}
         </ThemedText>
       </View>
       <Card>
@@ -160,12 +143,10 @@ function PlanCard({ plan, day }: { plan: ReturnType<typeof useDayPlan>; day: str
           </View>
         ))}
         {plan.dueToday.length + flexible.length === 0 ? (
-          <ThemedText tone="textMuted" style={styles.empty}>
-            Nada programado para este dia.
-          </ThemedText>
+          <ThemedText tone="textMuted" style={styles.empty}>{t('Nada programado para este dia.')}</ThemedText>
         ) : null}
       </Card>
-      <Button label="Editar plano" variant="outline" href="/life-plan" />
+      <Button label={t('Editar plano')} variant="outline" href="/life-plan" />
     </View>
   );
 }
@@ -178,17 +159,18 @@ type PlanRowProps = {
 };
 
 function PlanRow({ practice, isToday, isDone, onToggle }: PlanRowProps) {
+  const { t } = useLanguage();
   const palette = usePalette();
   const chaplet = isToday && !isDone ? chapletOfPractice(practice.title) : null;
   const canPray = chaplet !== null;
   const period =
     practice.frequency === 'monthly'
-      ? 'Neste mês'
+      ? t('Neste mês')
       : practice.frequency === 'weekly' && practice.weekdays.length === 0
-        ? 'Nesta semana'
+        ? t('Nesta semana')
         : null;
   const details = [
-    chaplet === 'today' ? getTodayMysterySet(ROSARY_MYSTERY_SETS)?.title : null,
+    chaplet === 'today' ? t(getTodayMysterySet(ROSARY_MYSTERY_SETS)?.title ?? '') : null,
     period,
     canPray ? practice.time_of_day : null,
   ].filter(Boolean);
@@ -224,8 +206,8 @@ function PlanRow({ practice, isToday, isDone, onToggle }: PlanRowProps) {
       </Pressable>
       {canPray ? (
         <Button
-          label="Rezar"
-          accessibilityLabel={`Rezar: ${practice.title}`}
+          label={t('Rezar')}
+          accessibilityLabel={t('Rezar: {title}', { title: practice.title })}
           leavesArea
           href={{ pathname: '/rosaries', params: { open: chaplet, practice: practice.id } }}
         />

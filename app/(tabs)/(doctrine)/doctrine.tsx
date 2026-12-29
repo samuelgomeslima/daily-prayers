@@ -10,9 +10,11 @@ import { Card } from '@/components/ui/card';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { Screen } from '@/components/ui/screen';
 import { VoiceInput } from '@/components/voice-input';
+import { LINKS } from '@/constants/links';
 import { spacing } from '@/constants/spacing';
 import { FontFiles } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { SessionExpiredError } from '@/utils/ai-request';
 import {
@@ -33,6 +35,7 @@ export default function DoctrineScreen() {
 }
 
 function DoctrineContent() {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const { token, signOut } = useAuth();
   const [question, setQuestion] = useState('');
@@ -62,7 +65,7 @@ function DoctrineContent() {
     }
 
     if (trimmed.length > MAX_QUESTION_LENGTH) {
-      setError(`A pergunta passou de ${MAX_QUESTION_LENGTH} letras. Encurte o texto e toque em Perguntar.`);
+      setError(t('A pergunta passou de {max} letras. Encurte o texto e toque em Perguntar.', { max: MAX_QUESTION_LENGTH }));
       return;
     }
 
@@ -90,17 +93,17 @@ function DoctrineContent() {
   };
 
   return (
-    <Screen title="Doutrina" subtitle="Respostas a partir de documentos da Igreja">
+    <Screen title={t('Doutrina')} subtitle={t('Respostas a partir de documentos da Igreja')}>
       <Card style={styles.form}>
         {token ? (
-          <AiConsent sends="Ela recebe as perguntas que você escreve ou grava aqui.">
+          <AiConsent sends={t('Ela recebe as perguntas que você escreve ou grava aqui.')}>
             <TextInput
-              accessibilityLabel="Sua pergunta"
+              accessibilityLabel={t('Sua pergunta')}
               value={question}
               onChangeText={setQuestion}
               editable={!isAsking && !isRecording}
               multiline
-              placeholder="O que a Igreja ensina sobre a oração?"
+              placeholder={t('O que a Igreja ensina sobre a oração?')}
               placeholderTextColor={palette.textMuted}
               style={[
                 styles.input,
@@ -110,13 +113,13 @@ function DoctrineContent() {
             {isAsking ? (
               <View style={styles.loading} accessibilityLiveRegion="polite">
                 <ActivityIndicator color={palette.tint} />
-                <ThemedText tone="textMuted">Procurando nos documentos...</ThemedText>
+                <ThemedText tone="textMuted">{t('Procurando nos documentos...')}</ThemedText>
               </View>
             ) : (
               <>
-                {isRecording ? null : <Button label="Perguntar" onPress={() => void ask(question)} />}
+                {isRecording ? null : <Button label={t('Perguntar')} onPress={() => void ask(question)} />}
                 <VoiceInput
-                  label="Perguntar por áudio"
+                  label={t('Perguntar por áudio')}
                   maxMinutes={1}
                   onText={handleVoice}
                   onBusyChange={setIsRecording}
@@ -129,14 +132,10 @@ function DoctrineContent() {
         )}
         {error ? (
           <ThemedText accessibilityRole="alert" style={styles.note}>
-            {error}
+            {t(error)}
           </ThemedText>
         ) : null}
-        <ThemedText tone="textMuted" style={styles.note}>
-          Uma IA escreve a resposta e pode errar, então confira os trechos citados. Cada pergunta é
-          respondida sozinha, sem lembrar da anterior. Não conte pecados nem dados pessoais: a
-          pergunta é enviada a um serviço externo.
-        </ThemedText>
+        <ThemedText tone="textMuted" style={styles.note}>{t('Uma IA escreve a resposta e pode errar, então confira os trechos citados. Cada pergunta é respondida sozinha, sem lembrar da anterior. Não conte pecados nem dados pessoais: a pergunta é enviada a um serviço externo.')}</ThemedText>
       </Card>
 
       {entries.map((entry) => (
@@ -144,19 +143,21 @@ function DoctrineContent() {
       ))}
 
       {documents.length > 0 ? (
-        <RowGroup title="Documentos da biblioteca">
+        <RowGroup title={t('Documentos da biblioteca')}>
           {documents.map(({ id, title, year, translation, omitted, source }) => (
             <LinkRow
               key={id}
-              title={title}
-              description={[year && `${year}.`, translation, omitted].filter(Boolean).join(' ')}
+              title={t(title)}
+              description={[year && `${year}.`, translation && t(translation), omitted && t(omitted)]
+                .filter(Boolean)
+                .join(' ')}
               url={source}
             />
           ))}
           <LinkRow
-            title="Catecismo da Igreja Católica"
-            description="O texto atual, no site do Vaticano. Ele não está na biblioteca: confira nele o que vale hoje."
-            url="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html"
+            title={t('Catecismo da Igreja Católica')}
+            description={t('O texto atual, no site do Vaticano. Ele não está na biblioteca: confira nele o que vale hoje.')}
+            url={LINKS[language].catechism}
           />
         </RowGroup>
       ) : null}

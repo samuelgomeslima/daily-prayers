@@ -1,6 +1,7 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
+const { readLanguage } = require('../lib/language');
 const { MAX_BYTES, isValidRecording, transcribe } = require('../lib/transcription');
 
 function errorResponse(status, message) {
@@ -37,7 +38,7 @@ app.http('transcribe', {
     }
 
     try {
-      return { status: 200, jsonBody: { text: await transcribe(audio, apiKey) } };
+      return { status: 200, jsonBody: { text: await transcribe(audio, apiKey, readLanguage(request)) } };
     } catch (error) {
       context.error('Failed to transcribe.', error);
       return error.status === 429

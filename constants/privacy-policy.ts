@@ -2,7 +2,7 @@ type PolicySection = { title: string; paragraphs: string[]; items?: string[] };
 
 // The policy describes what the code does. Whoever changes what the app stores, or sends to
 // another service, must update the text and the date here, and the data forms of the stores.
-export const PRIVACY_UPDATED_ON = '29 de dezembro de 2026';
+export const PRIVACY_UPDATED_ON = '2026-12-29';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
@@ -33,7 +33,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
     paragraphs: [],
     items: [
       'O exame de consciência: o que você marcou e escreveu nele nunca sai do aparelho.',
-      'O tema escolhido, a sua permissão para o uso da IA e a última retrospectiva de cada mês.',
+      'O idioma e o tema escolhidos, a sua permissão para o uso da IA e a última retrospectiva de cada mês.',
       'Uma cópia do que você marca, para o app funcionar sem internet. Sem conta, ela fica só ali. Se você entrar em uma conta nesse aparelho, ela passa para essa conta.',
     ],
   },

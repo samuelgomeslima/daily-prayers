@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getTodayMysterySetId, type MysterySet } from '@/constants/rosary';
 import { Colors } from '@/constants/theme';
+import { useLanguage } from '@/contexts/language-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 import { ThemedText } from './themed-text';
@@ -15,6 +16,7 @@ type RosaryMysteryTrackerProps = {
 };
 
 export function RosaryMysteryTracker({ sets, onSelectSet }: RosaryMysteryTrackerProps) {
+  const { t } = useLanguage();
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
 
@@ -35,7 +37,7 @@ export function RosaryMysteryTracker({ sets, onSelectSet }: RosaryMysteryTracker
             key={set.id}
             onPress={() => onSelectSet?.(set)}
             accessibilityRole="button"
-            accessibilityLabel={`Abrir o terço com os ${set.title}`}
+            accessibilityLabel={t('Abrir o terço com os {title}', { title: t(set.title) })}
             style={({ pressed }) => [styles.cardPressable, pressed && { opacity: 0.7 }]}
           >
             <ThemedView
@@ -56,15 +58,13 @@ export function RosaryMysteryTracker({ sets, onSelectSet }: RosaryMysteryTracker
                     type="subtitle"
                     style={styles.cardTitle}
                   >
-                    {set.title}
+                    {t(set.title)}
                   </ThemedText>
                   {isTodaySet && (
                     <ThemedText
                       type="defaultSemiBold"
                       style={[styles.todayLabel, { color: accentColor }]}
-                    >
-                      Mistérios de hoje
-                    </ThemedText>
+                    >{t('Mistérios de hoje')}</ThemedText>
                   )}
                 </View>
                 <IconSymbol name="chevron.right" size={22} color={accentColor} />
