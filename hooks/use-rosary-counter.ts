@@ -110,6 +110,24 @@ async function sendPending(userId: string) {
   await updatePending(userId, (current) => current.filter((item) => !sentIds.has(item.id)));
 }
 
+/** Each rosary since the given moment, after sending the ones that waited on the device. */
+export async function fetchRosariesSince(userId: string, since: Date) {
+  await sendPending(userId);
+
+  const { data, error } = await getSupabase()
+    .from('rosary_completions')
+    .select('chaplet_id, quantity, prayed_at')
+    .eq('user_id', userId)
+    .gte('prayed_at', since.toISOString())
+    .order('prayed_at', { ascending: false });
+
+  if (error) {
+    throw error;
+  }
+
+  return data as Omit<Completion, 'id'>[];
+}
+
 async function fetchStats(): Promise<RosaryStats> {
   const { data, error } = await getSupabase()
     .rpc('rosary_stats', { p_timezone: deviceTimeZone() })
