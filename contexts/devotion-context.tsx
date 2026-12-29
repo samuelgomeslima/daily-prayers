@@ -26,6 +26,7 @@ import {
 } from '@/utils/devotion-sync';
 import { readLegacyLifePlan, removeLegacyLifePlan } from '@/utils/legacy-life-plan';
 import { addDays, toDayKey, type Practice } from '@/utils/life-plan';
+import { reviewsKey } from '@/utils/month-review';
 import { getSupabase } from '@/utils/supabase';
 
 /** Who the marks belong to while nobody is signed in. They move to the next account to enter. */
@@ -91,6 +92,7 @@ function loadData(owner: string) {
 /** After signing out, only what the account has not received yet stays on the device. */
 function forgetData(owner: string) {
   return enqueue(async () => {
+    await AsyncStorage.removeItem(reviewsKey(owner));
     const { pending } = await readData(owner);
 
     if (Object.keys(pending).length > 0) {
