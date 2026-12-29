@@ -10,7 +10,7 @@ import { PRIVACY_POLICY, PRIVACY_UPDATED_ON } from '@/constants/privacy-policy';
 export default function PrivacyScreen() {
   return (
     <ParallaxScrollView>
-      <ThemedText tone="textMuted">Daily Prayers. Atualizada em {PRIVACY_UPDATED_ON}.</ThemedText>
+      <ThemedText tone="textMuted">Santificai-vos. Atualizada em {PRIVACY_UPDATED_ON}.</ThemedText>
       {PRIVACY_POLICY.map(({ title, paragraphs, items }) => (
         <View key={title} style={styles.section}>
           <ThemedText type="subtitle" accessibilityRole="header">
