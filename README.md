@@ -89,7 +89,7 @@ You can start developing by editing the files inside the **app** directory. This
 - O app existe em português do Brasil, inglês dos Estados Unidos e italiano. Ele começa no idioma do aparelho, ou em inglês se não o tiver, e a pessoa pode trocar em Configurações. A escolha fica só no aparelho.
 - Os textos são escritos em português no código e passam por `t('...')`, de `useLanguage()`. As traduções ficam em [`constants/translations`](constants/translations), com o texto em português como chave. Um teste falha quando um texto novo não tem tradução.
 - As mensagens de erro continuam em português nos hooks e no servidor, e a tela as traduz com `t(error)`.
-- As orações em [`constants/translated-prayers.ts`](constants/translated-prayers.ts) são as que se rezam em cada idioma, e não traduções do português. A exceção é a da Sagrada Família, em tradução livre.
+- As orações em [`constants/translated-prayers.ts`](constants/translated-prayers.ts) seguem os textos publicados pela Igreja em cada idioma, e não traduções do português. O início do arquivo diz a fonte de cada uma e o que não tem fonte oficial.
 - O app envia o idioma à IA no cabeçalho `X-Language`. A biblioteca da Doutrina está em português: em outro idioma, a pergunta é traduzida antes da busca, e os trechos citados, depois da resposta. São três chamadas ao Groq, que contam como um pedido e juntas ficam abaixo de US$ 0,004.
 - Seguem só em português os horários de missa, que vêm da fonte, e os lembretes por Telegram e e-mail, cujos textos estão no banco. O calendário litúrgico é sempre o do Brasil.
 
