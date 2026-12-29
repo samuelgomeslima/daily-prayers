@@ -11,7 +11,7 @@ const { outputText } = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
 });
 const loaded = new Module(filename);
 loaded._compile(outputText, filename);
-const { chapletOfPractice, countRosaries } = loaded.exports;
+const { chapletOfPractice, countRosaries, practiceFulfilledBy } = loaded.exports;
 
 const now = new Date(2026, 11, 29, 10);
 let nextId = 0;
@@ -71,4 +71,25 @@ describe('chapletOfPractice', () => {
   ]) {
     it(`${title}: ${expected}`, () => assert.equal(chapletOfPractice(title), expected));
   }
+});
+
+describe('practiceFulfilledBy', () => {
+  const practice = (id, title, tracker = null) => ({ id, title, tracker });
+  const waiting = [
+    practice('mass', 'Missa e terço', 'mass'),
+    practice('morning', 'Terço da manhã'),
+    practice('mercy', 'Terço da Divina Misericórdia'),
+    practice('night', 'Terço da noite'),
+  ];
+
+  it('marks only a practice of the same kind', () => {
+    assert.equal(practiceFulfilledBy('divine-mercy-chaplet', waiting).id, 'mercy');
+    assert.equal(practiceFulfilledBy('rosary-joyful', waiting).id, 'morning');
+    assert.equal(practiceFulfilledBy('dominican-rosary', waiting), undefined);
+  });
+
+  it('prefers the practice from which it was opened', () => {
+    assert.equal(practiceFulfilledBy('rosary-joyful', waiting, 'night').id, 'night');
+    assert.equal(practiceFulfilledBy('rosary-joyful', waiting, 'mercy').id, 'morning');
+  });
 });

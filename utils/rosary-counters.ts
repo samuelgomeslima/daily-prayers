@@ -70,3 +70,20 @@ export function chapletOfPractice(title: string): string | null {
   const known = CHAPLET_WORDS.find(([words]) => words.test(text));
   return known?.[1] ?? (/\bterco\b/.test(text) ? 'today' : FULL_ROSARY);
 }
+
+/**
+ * The practice fulfilled by a chaplet just prayed. "waiting" are those still to do, in the order
+ * of the screen. One chaplet fulfils one practice, first the one from which it was opened.
+ */
+export function practiceFulfilledBy<T extends { id: string; title: string; tracker: string | null }>(
+  chapletId: string,
+  waiting: T[],
+  openedFrom?: string,
+): T | undefined {
+  const counter = counterOf(chapletId);
+  const asked = counter === DAILY_CHAPLET ? 'today' : counter;
+  const matching = waiting.filter(
+    ({ title, tracker }) => !tracker && chapletOfPractice(title) === asked,
+  );
+  return matching.find(({ id }) => id === openedFrom) ?? matching[0];
+}

@@ -103,8 +103,8 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
           ) : null}
 
           <ThemedText style={styles.hint}>
-            Os terços concluídos aqui no app entram no contador certo sozinhos. Para os que rezou
-            fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.
+            Os terços concluídos aqui no app entram no contador certo e marcam a prática do seu
+            plano de vida sozinhos. Para os que rezou fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.
           </ThemedText>
         </>
       )}
