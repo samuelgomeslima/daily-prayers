@@ -12,13 +12,13 @@ import { spacing } from '@/constants/spacing';
 import { FontFiles } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { usePalette } from '@/hooks/use-palette';
+import { SessionExpiredError } from '@/utils/ai-request';
 import {
   askDoctrine,
   type DoctrineAnswer,
   type DoctrineDocument,
   loadDoctrineLibrary,
   MAX_QUESTION_LENGTH,
-  SessionExpiredError,
 } from '@/utils/doctrine';
 
 type Entry = DoctrineAnswer & { id: number; question: string };

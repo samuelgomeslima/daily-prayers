@@ -1,6 +1,4 @@
-import { Platform } from 'react-native';
-
-import { buildApiUrl } from '@/utils/api-endpoint';
+import { aiEndpoint, postToAi } from '@/utils/ai-request';
 
 export const MAX_QUESTION_LENGTH = 500;
 
@@ -27,20 +25,8 @@ export type DoctrineAnswer = {
   }[];
 };
 
-export class SessionExpiredError extends Error {}
-
-function endpoint() {
-  const url = Platform.OS === 'web' ? '/api/doctrine' : buildApiUrl('doctrine');
-
-  if (!url) {
-    throw new Error('O endereço do servidor não está configurado neste aplicativo.');
-  }
-
-  return url;
-}
-
 export async function loadDoctrineLibrary(): Promise<DoctrineDocument[]> {
-  const response = await fetch(endpoint());
+  const response = await fetch(aiEndpoint('doctrine'));
 
   if (!response.ok) {
     throw new Error(`The library answered ${response.status}.`);
@@ -50,26 +36,6 @@ export async function loadDoctrineLibrary(): Promise<DoctrineDocument[]> {
 }
 
 /** Asks one question. The message of the error is ready to show. */
-export async function askDoctrine(question: string, token: string): Promise<DoctrineAnswer> {
-  const url = endpoint();
-  let response: Response;
-
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Session-Token': token },
-      body: JSON.stringify({ question }),
-    });
-  } catch {
-    throw new Error('Sem conexão com o servidor. Verifique sua internet e tente novamente.');
-  }
-
-  const payload = await response.json().catch(() => null);
-
-  if (response.ok && payload) {
-    return payload;
-  }
-
-  const message = payload?.error?.message ?? 'Não foi possível responder agora. Tente novamente em instantes.';
-  throw response.status === 401 ? new SessionExpiredError(message) : new Error(message);
+export function askDoctrine(question: string, token: string): Promise<DoctrineAnswer> {
+  return postToAi('doctrine', token, { question });
 }

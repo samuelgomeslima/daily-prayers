@@ -50,7 +50,7 @@ async function authorizeAiRequest(request, context) {
     }
 
     if (allowed === false) {
-      return deny(429, 'daily_limit', 'O limite de perguntas foi atingido. Tente novamente amanhã.');
+      return deny(429, 'daily_limit', 'O limite de uso da IA foi atingido. Tente novamente amanhã.');
     }
 
     context.error('Unexpected answer from consume_ai_quota.', response.status);
