@@ -71,6 +71,7 @@ export function AppTabBar({ state, navigation }: BottomTabBarProps) {
         <IconSymbol name={area.icon} size={isWide ? 22 : 24} color={color} />
         <ThemedText
           numberOfLines={1}
+          adjustsFontSizeToFit={!isWide}
           style={[
             isWide ? styles.sideLabel : styles.bottomLabel,
             isFocused && styles.focusedLabel,
@@ -119,7 +120,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopWidth: 1,
     paddingTop: 6,
-    paddingHorizontal: 4,
   },
   bottomItem: {
     flex: 1,
@@ -129,7 +129,10 @@ const styles = StyleSheet.create({
     minHeight: 52,
   },
   bottomLabel: {
-    fontSize: 11.5,
+    // The whole width of the item: Android measures a label on its own too narrow and cuts it.
+    alignSelf: 'stretch',
+    textAlign: 'center',
+    fontSize: 11,
     lineHeight: 16,
     fontWeight: '600',
   },
