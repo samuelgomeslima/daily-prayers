@@ -90,7 +90,7 @@ export function AppTabBar({ state, navigation }: BottomTabBarProps) {
         <View style={styles.brand}>
           <LogoBadge size={52} />
           <ThemedText style={[styles.brandName, { color: palette.onHeader }]}>
-            Daily Prayers
+            Santificai-vos
           </ThemedText>
         </View>
         {items}

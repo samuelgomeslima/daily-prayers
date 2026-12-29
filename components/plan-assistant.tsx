@@ -12,6 +12,8 @@ import {
   View,
 } from 'react-native';
 
+import { AiConsent } from '@/components/ai-consent';
+import { ReportAnswer } from '@/components/report-answer';
 import { SignInPrompt } from '@/components/sign-in-prompt';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -138,7 +140,7 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
             : 'Diga o que quer mudar. Por exemplo: "Passe o terço para as oito da noite e inclua a leitura da Bíblia aos sábados."'}
       </ThemedText>
       {token ? (
-        <>
+        <AiConsent sends="Ela recebe o que você disser ou escrever aqui e as práticas do seu plano.">
           {isThinking ? null : (
             <VoiceInput
               label="Gravar áudio"
@@ -179,7 +181,7 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
           <ThemedText tone="textMuted" style={styles.note}>
             O texto e as práticas do seu plano são enviados à IA. Nada muda antes de você confirmar.
           </ThemedText>
-        </>
+        </AiConsent>
       ) : (
         <SignInPrompt text="Entre na sua conta para usar a IA no plano." />
       )}
@@ -252,6 +254,21 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
           onPress={() => onApply(chosen)}
         />
       ) : null}
+      {message || reviewed.length > 0 ? (
+        <ReportAnswer
+          feature="life-plan"
+          answer={[
+            message,
+            ...reviewed.map((change) =>
+              change.action === 'remove'
+                ? `${ACTION_LABELS.remove}: ${change.before.title}`
+                : `${ACTION_LABELS[change.action]}: ${change.after.title} · ${describe(change.after)}`,
+            ),
+          ]
+            .filter(Boolean)
+            .join('\n')}
+        />
+      ) : null}
       <Button variant="outline" label="Corrigir o que eu disse" onPress={() => setChanges(null)} />
     </>
   );
@@ -267,7 +284,7 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
           darkColor={Colors.dark.surface}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <ThemedText type="subtitle">
-              {isNewPlan ? 'Montar o plano com a IA' : 'Atualizar o plano por áudio'}
+              {isNewPlan ? 'Montar o plano com a IA' : 'Atualizar o plano com a IA'}
             </ThemedText>
             {changes ? renderReview(changes) : renderRequest()}
             <Button variant="outline" label="Cancelar" onPress={onClose} />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, TextInput, View } from 'react-native';
 
+import { AiConsent } from '@/components/ai-consent';
 import { DoctrineAnswerCard } from '@/components/doctrine-answer-card';
 import { SignInPrompt } from '@/components/sign-in-prompt';
 import { ThemedText } from '@/components/themed-text';
@@ -80,7 +81,7 @@ function DoctrineContent() {
     <Screen title="Doutrina" subtitle="Respostas a partir de documentos da Igreja">
       <Card style={styles.form}>
         {token ? (
-          <>
+          <AiConsent sends="Ela recebe as perguntas que você escreve aqui.">
             <TextInput
               accessibilityLabel="Sua pergunta"
               value={question}
@@ -102,7 +103,7 @@ function DoctrineContent() {
             ) : (
               <Button label="Perguntar" onPress={() => void ask()} />
             )}
-          </>
+          </AiConsent>
         ) : (
           <SignInPrompt />
         )}

@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { AiConsent } from '@/components/ai-consent';
 import { DevotionNotice } from '@/components/devotion-notice';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { ReportAnswer } from '@/components/report-answer';
 import { SignInPrompt } from '@/components/sign-in-prompt';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
@@ -17,6 +19,9 @@ import { hasRecords, reviewMonths } from '@/utils/month-review';
 
 /** In the first days of a month, the one to look back on is the month that just ended. */
 const FIRST_DAYS = 7;
+
+const SENT_TO_AI =
+  'Ela recebe só as quantidades e os nomes das orações e dos terços do aplicativo.';
 
 const monthName = (month: string) => MONTH_NAMES[Number(month.slice(5)) - 1];
 
@@ -77,7 +82,12 @@ function MonthReview() {
         ) : null}
 
         {/* The saved text needs no internet, unlike the numbers. */}
-        {text ? <ThemedText selectable>{text}</ThemedText> : null}
+        {text ? (
+          <>
+            <ThemedText selectable>{text}</ThemedText>
+            <ReportAnswer key={text} feature="month-review" answer={text} />
+          </>
+        ) : null}
 
         {!facts ? (
           review.hasLoadError ? (
@@ -101,17 +111,21 @@ function MonthReview() {
             <ThemedText tone="textMuted">Escrevendo...</ThemedText>
           </View>
         ) : review.isBusy || !review.canWrite ? null : !text ? (
-          <Button label="Escrever a retrospectiva" onPress={() => void review.write()} />
+          <AiConsent label="Escrever a retrospectiva" sends={SENT_TO_AI}>
+            <Button label="Escrever a retrospectiva" onPress={() => void review.write()} />
+          </AiConsent>
         ) : review.isOutdated ? (
           <>
             <ThemedText tone="textMuted" style={styles.note}>
               Seus registros mudaram depois deste texto.
             </ThemedText>
-            <Button
-              label="Escrever de novo"
-              variant="outline"
-              onPress={() => void review.write()}
-            />
+            <AiConsent label="Escrever de novo" sends={SENT_TO_AI}>
+              <Button
+                label="Escrever de novo"
+                variant="outline"
+                onPress={() => void review.write()}
+              />
+            </AiConsent>
           </>
         ) : null}
 

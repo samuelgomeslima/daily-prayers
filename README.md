@@ -114,6 +114,18 @@ You can start developing by editing the files inside the **app** directory. This
 - O cartão no início da tela Hoje ([`components/pix-donation-card.web.tsx`](components/pix-donation-card.web.tsx)) mostra o QR Code e o código "copia e cola". Ele só existe no site: os aplicativos nativos não o recebem, porque as lojas têm regras próprias para doações.
 - A chave, o nome do titular e a cidade ficam em [`constants/donation.ts`](constants/donation.ts). Enquanto faltar um deles, o cartão não aparece. Só preencha com uma chave já cadastrada no banco, e faça um Pix de teste depois de publicar.
 
+### Aplicativo Android
+
+- O fluxo **Android** do GitHub Actions gera um APK e abre o app em um emulador quando `app.json` ou as dependências mudam. Ele também pode ser iniciado à mão, em Actions. O APK serve para testar em um celular, não para a loja.
+- O pacote da loja sai do serviço da Expo: `npx eas-cli build --platform android --profile production`. O número da versão sobe sozinho e a chave de assinatura fica guardada na Expo. O perfil `preview` gera um APK.
+- O identificador `br.com.santificaivos.app` não pode mudar depois da publicação.
+- O backup automático do Android fica desligado (`allowBackup`), porque levaria o exame de consciência para o Google Drive.
+
+### Permissão e denúncia da IA
+
+- Tudo o que envia algo à IA fica dentro de [`AiConsent`](components/ai-consent.tsx), que pede a permissão da pessoa. Um recurso novo de IA precisa dele e, se mostrar um texto gerado, de [`ReportAnswer`](components/report-answer.tsx).
+- As denúncias ficam na tabela `ai_reports`. O app só grava; a leitura é pelo [painel do Supabase](https://supabase.com/dashboard/project/chzlmjsqkfjywnwoakzh/editor).
+
 ### Recursos oficiais do Vaticano
 
 - Acesse diretamente o portal [vatican.va](https://www.vatican.va/content/vatican/pt.html) para consultar constituições apostólicas, homilias e documentos litúrgicos da Santa Sé, preservando a experiência original publicada pelo Vaticano.

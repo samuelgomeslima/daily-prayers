@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ExternalLink } from '@/components/external-link';
+import { ReportAnswer } from '@/components/report-answer';
 import { ThemedText } from '@/components/themed-text';
 import { Card } from '@/components/ui/card';
 import { spacing } from '@/constants/spacing';
@@ -30,6 +31,9 @@ export function DoctrineAnswerCard({ question, answer, sources }: DoctrineAnswer
           {note ? <ThemedText style={styles.note}>Hoje: {note}</ThemedText> : null}
         </View>
       ))}
+      {sources.length > 0 ? (
+        <ReportAnswer feature="doctrine" question={question} answer={answer} />
+      ) : null}
     </Card>
   );
 }

@@ -10,7 +10,7 @@ export default function DeleteAccountScreen() {
   return (
     <ParallaxScrollView>
       <ThemedText type="subtitle" accessibilityRole="header">
-        Como excluir sua conta no Daily Prayers
+        Como excluir sua conta no Santificai-vos
       </ThemedText>
       <ThemedText style={styles.text}>
         1. Abra Minha conta, aqui no site ou no aplicativo, e entre com seu e-mail e sua senha.

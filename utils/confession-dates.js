@@ -108,7 +108,7 @@ function getCalendarStart(dueOn, today) {
 }
 
 const EVENT_TITLE = 'Confissão mensal';
-const EVENT_DETAILS = 'Lembrete do Daily Prayers: faça o exame de consciência e procure a confissão.';
+const EVENT_DETAILS = 'Lembrete do Santificai-vos: faça o exame de consciência e procure a confissão.';
 const compact = (key) => key.replace(/-/g, '');
 
 function buildGoogleCalendarUrl(start) {
@@ -132,7 +132,7 @@ function buildCalendarFile(start, now) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Daily Prayers//Confissao//PT-BR',
+    'PRODID:-//Santificai-vos//Confissao//PT-BR',
     'BEGIN:VEVENT',
     // Fixed, so that importing the file again replaces the event instead of repeating it.
     'UID:confissao-mensal@daily-prayers',
