@@ -89,7 +89,9 @@ You can start developing by editing the files inside the **app** directory. This
 - `POST /api/doctrine` procura os trechos mais próximos da pergunta na biblioteca ([`api/src/lib/library.js`](api/src/lib/library.js)) e pede ao gpt-oss, modelo aberto da OpenAI hospedado no Groq, uma resposta só com eles. Uma resposta sem citação não é mostrada. Perguntas sobre suicídio recebem o contato do CVV, sem passar pela IA.
 - A chave fica em `GROQ_API_KEY`, nas variáveis do Azure Static Web Apps. `GROQ_MODEL` é opcional. O plano gratuito aceita 100 pedidos por dia e 8 mil tokens por minuto, para o app todo.
 - Cada documento é um arquivo em `api/src/data/library`, com `passages` de `ref`, `section`, `text` e, quando a norma mudou, `note`. Só entram textos em domínio público ou com autorização escrita. Os textos do site do Vaticano, como o Catecismo atual e as encíclicas recentes, exigem essa autorização.
-- O Catecismo de São Pio X (1912) foi traduzido do italiano por IA e precisa de revisão. As perguntas deixadas de fora estão no campo `omitted`.
+- A biblioteca tem o Catecismo de São Pio X (1912) e trechos escolhidos do Catecismo Romano (1566) e de seis encíclicas de Leão XIII. Tudo foi traduzido por IA, do italiano ou de versões antigas em inglês, e precisa de revisão. O campo `omitted` diz o que ficou de fora.
+- Nos trechos sem pergunta própria, `heading` guarda, com palavras nossas, as perguntas que o trecho responde. Ele só ajuda a busca e não aparece na tela.
+- A pergunta também pode ser gravada, em até 1 minuto. O áudio vira texto em `/api/transcribe` e a pergunta segue sozinha, o que gasta dois pedidos.
 
 ### Áudio nas anotações e no plano de vida
 

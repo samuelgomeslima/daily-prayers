@@ -1,6 +1,6 @@
 import { aiEndpoint, postToAi } from '@/utils/ai-request';
 
-export const MAX_QUESTION_LENGTH = 500;
+export const MAX_QUESTION_LENGTH = 1000;
 
 export type DoctrineDocument = {
   id: string;

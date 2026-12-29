@@ -43,7 +43,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Alguns recursos usam a IA de uma empresa externa, a Groq, dos Estados Unidos. O app pede sua permissão antes do primeiro uso, e você pode retirá-la em Configurações. Eles só enviam algo quando você os usa. O app não envia seu nome nem seu e-mail à Groq, e o servidor do app não guarda o conteúdo enviado.',
     ],
     items: [
-      'Doutrina: a pergunta que você escreveu.',
+      'Doutrina: a pergunta que você escreveu ou gravou.',
       'Áudio: a gravação, para virar texto.',
       'Plano de vida por áudio: o texto da gravação e o seu plano atual.',
       'Busca nas anotações pelo sentido: só as palavras da busca. As anotações não são enviadas.',

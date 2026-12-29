@@ -1,0 +1,43 @@
+{
+  "id": "leao-xiii-satis-cognitum",
+  "title": "Satis Cognitum, encíclica de Leão XIII sobre a unidade da Igreja",
+  "author": "Leão XIII",
+  "year": 1896,
+  "translation": "Tradução livre feita por IA a partir da versão inglesa de 1903, sem revisão da Igreja.",
+  "source": "https://archive.org/details/greatencyclicall00cathuoft",
+  "rights": "Leão XIII morreu em 1903. Versão inglesa publicada em 1903, em domínio público. Tradução feita para este aplicativo.",
+  "omitted": "Só 6 trechos escolhidos.",
+  "passages": [
+    {
+      "ref": "sobre a Igreja visível",
+      "heading": "A Igreja é visível ou invisível? Preciso da Igreja ou basta a fé interior?",
+      "text": "Se olhamos o fim último da Igreja e as causas próximas da salvação, ela é sem dúvida espiritual; mas, quanto aos que a formam e às coisas que levam a estes dons espirituais, ela é externa e necessariamente visível. [...] Nada é mais interior ao homem do que a graça celeste que gera a santidade, mas os meios ordinários e principais de obtê-la são exteriores: os sacramentos, administrados com certos ritos por homens escolhidos para isso."
+    },
+    {
+      "ref": "sobre a única Igreja fundada por Cristo",
+      "heading": "Quem fundou a Igreja? Jesus quis uma só Igreja?",
+      "text": "Cristo, ao falar deste edifício místico, menciona uma só Igreja, que chama sua: \"Edificarei a minha Igreja.\" [...] E, quando se considera o fim que o divino Fundador quis, isto fica ainda mais claro. Que buscou, que quis Cristo Senhor ao fundar a Igreja? Transmitir-lhe, para que durassem sempre, a mesma missão e o mesmo mandato que recebera do Pai. [...] \"Como o Pai me enviou, também eu vos envio.\"",
+      "note": "O Concílio Vaticano II ensina que a única Igreja de Cristo subsiste na Igreja Católica, e que fora da sua estrutura visível há muitos elementos de santificação e de verdade (Lumen Gentium, n. 8)."
+    },
+    {
+      "ref": "sobre a missão da Igreja",
+      "heading": "Para que serve a Igreja? Qual é a missão da Igreja?",
+      "text": "A missão de Cristo é salvar o que tinha perecido, isto é, não algumas nações ou povos, mas todo o gênero humano, sem distinção de tempo nem de lugar. [...] A Igreja deve, portanto, comunicar largamente a todos os homens, e transmitir por todos os séculos, a salvação realizada por Jesus Cristo e todos os bens que dela nascem."
+    },
+    {
+      "ref": "sobre o Corpo místico de Cristo",
+      "heading": "Por que se diz que a Igreja é o corpo de Cristo?",
+      "text": "O Filho de Deus quis que a Igreja fosse o seu corpo místico, ao qual ele se uniria como cabeça, à semelhança do corpo humano que assumiu. [...] Assim como tomou um corpo mortal, que entregou aos sofrimentos e à morte para pagar o preço do resgate dos homens, assim também tem um só corpo místico, no qual e pelo qual torna os homens participantes da santidade e da salvação eterna."
+    },
+    {
+      "ref": "sobre a unidade da fé",
+      "heading": "Jesus pediu que os cristãos fossem unidos? Por que a unidade da fé é importante?",
+      "text": "Jesus Cristo, quando a sua morte estava próxima, declarou esta vontade e a ofereceu a Deus, rezando assim ao Pai: \"Não rogo só por eles, mas também por aqueles que pela sua palavra hão de crer em mim, [...] para que também eles sejam um em nós.\" [...] O acordo e a união dos espíritos são o fundamento necessário desta perfeita concórdia entre os homens. [...] Por isso, na sua sabedoria divina, ele quis que na sua Igreja houvesse unidade de fé."
+    },
+    {
+      "ref": "sobre a Escritura e o ensino da Igreja",
+      "heading": "Basta ler a Bíblia sozinho? Por que precisamos da Igreja para entender a Bíblia?",
+      "text": "A doutrina celeste de Cristo, embora em grande parte escrita por inspiração divina, não podia por si só unir os espíritos, se fosse entregue apenas à inteligência humana. Estaria sujeita, por isso mesmo, a interpretações várias e contraditórias, não só pela natureza da própria doutrina e dos seus mistérios, mas também pela diversidade dos espíritos humanos e pela perturbação das paixões opostas. Da diferença de interpretações nasce necessariamente a diferença do que se crê, e daí as controvérsias, dissensões e disputas."
+    }
+  ]
+}

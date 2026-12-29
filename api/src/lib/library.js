@@ -20,7 +20,7 @@ const SYNONYMS = {
   bebe: 'crianca',
   capitais: 'vicios capitais',
   ceu: 'paraiso',
-  divorciar: 'matrimonio indissoluvelmente',
+  divorciar: 'divorcio matrimonio indissoluvelmente',
   divorcio: 'matrimonio indissoluvelmente',
   faltar: 'preceito',
   casamento: 'matrimonio',
@@ -79,20 +79,23 @@ function stem(word) {
 
 /**
  * Prepares the search. Each document is { id, title, author, year, translation, source, rights, omitted,
- * passages: [{ ref, section, text, note }] }, where the note says what changed since then. The whole library stays in memory: it is a few megabytes of text.
+ * passages: [{ ref, section, heading, text, note }] }, where the heading holds the questions that the
+ * passage answers, in our words, and the note says what changed since then. The whole
+ * library stays in memory: it is a few megabytes of text.
  */
 function createLibrary(documents) {
   const passages = documents.flatMap((document) =>
-    document.passages.map(({ ref, section = '', text, note }) => {
+    document.passages.map(({ ref, section = '', heading = '', text, note }) => {
       const counts = new Map();
-      const tokens = tokenize(`${section} ${text}`);
+      const tokens = tokenize(`${section} ${heading} ${text}`);
       tokens.forEach((token) => counts.set(token, (counts.get(token) ?? 0) + 1));
-      // In a catechism, the question of the passage tells best what it is about.
+      // The question that a passage answers tells best what it is about.
       const isList = LIST_HEADING.test(text);
-      const heading = new Set(
-        text.includes('?') ? tokenize(text.slice(0, text.indexOf('?')).replace(LIST_HEADING, '')) : [],
-      );
-      return { document, ref, text, note, counts, heading, isList, length: tokens.length };
+      const headings = (heading || text.slice(0, text.indexOf('?') + 1).replace(LIST_HEADING, ''))
+        .split('?')
+        .map((question) => new Set(tokenize(question)))
+        .filter(({ size }) => size > 0);
+      return { document, ref, text, note, counts, headings, isList, length: tokens.length };
     }),
   );
 
@@ -141,9 +144,13 @@ function createLibrary(documents) {
     }));
   }
 
-  function scoreOf({ counts, heading, isList, length }, terms, asksForList) {
-    const headingMatch =
-      (terms.filter((term) => heading.has(term)).length / (heading.size || 1)) * (asksForList && isList ? 3 : 1);
+  function scoreOf({ counts, headings, isList, length }, terms, asksForList) {
+    const matchOf = (heading) => terms.filter((term) => heading.has(term)).length / heading.size;
+    const heading = headings.reduce(
+      (best, other) => (matchOf(other) > matchOf(best) ? other : best),
+      headings[0] ?? new Set(),
+    );
+    const headingMatch = heading.size > 0 ? matchOf(heading) * (asksForList && isList ? 3 : 1) : 0;
 
     return terms.reduce((score, term) => {
       const count = counts.get(term) ?? 0;

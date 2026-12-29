@@ -133,6 +133,12 @@ describe('the library in the app', () => {
     ['O padre pode contar meus pecados?', 'pergunta 376'],
     ['Bebê que morre sem ser batizado vai para o céu?', 'pergunta 100'],
     ['Por que rezar para Maria?', 'pergunta 432'],
+    ['Qual é um salário justo?', 'sobre o salário justo'],
+    ['Posso fazer greve?', 'sobre as greves'],
+    ['Católico pode se divorciar?', 'sobre os males do divórcio'],
+    ['A Bíblia contradiz a ciência?', 'sobre a Bíblia e a ciência'],
+    ['O padre pode contar minha confissão?', 'parte II, capítulo V (Penitência), questão 57'],
+    ['O que é a transubstanciação?', 'parte II, capítulo IV (Eucaristia), questão 35'],
   ]) {
     it(`finds the passage for "${question}"`, () => {
       assert.ok(real.search(question).some((passage) => passage.ref === ref));

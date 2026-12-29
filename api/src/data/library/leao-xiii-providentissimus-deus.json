@@ -1,0 +1,38 @@
+{
+  "id": "leao-xiii-providentissimus-deus",
+  "title": "Providentissimus Deus, encíclica de Leão XIII sobre o estudo da Sagrada Escritura",
+  "author": "Leão XIII",
+  "year": 1893,
+  "translation": "Tradução livre feita por IA a partir da versão inglesa de 1903, sem revisão da Igreja.",
+  "source": "https://archive.org/details/greatencyclicall00cathuoft",
+  "rights": "Leão XIII morreu em 1903. Versão inglesa publicada em 1903, em domínio público. Tradução feita para este aplicativo.",
+  "omitted": "Só 5 trechos escolhidos.",
+  "passages": [
+    {
+      "ref": "sobre a inspiração da Bíblia",
+      "heading": "Quem escreveu a Bíblia? O que significa dizer que a Bíblia é inspirada por Deus?",
+      "text": "A Igreja tem [os livros do Antigo e do Novo Testamento] por sagrados e canônicos não porque, compostos só pelo trabalho humano, foram depois aprovados pela sua autoridade, nem só porque contêm a revelação sem erro, mas porque, escritos sob a inspiração do Espírito Santo, têm a Deus por autor. [São palavras do Concílio Vaticano I.]",
+      "note": "O Concílio Vaticano II lembra também que Deus se serviu de homens que foram verdadeiros autores, no uso das suas capacidades (Dei Verbum, n. 11)."
+    },
+    {
+      "ref": "sobre a interpretação da Bíblia",
+      "heading": "Quem pode interpretar a Bíblia? Quem decide o verdadeiro sentido da Escritura?",
+      "text": "Nas coisas da fé e dos costumes que pertencem à edificação da doutrina cristã, deve-se ter por verdadeiro sentido da Sagrada Escritura aquele que teve e tem a santa Mãe Igreja, a quem cabe julgar do verdadeiro sentido e da interpretação das Escrituras. [...] Com este sapientíssimo decreto a Igreja de modo nenhum impede ou limita o estudo da ciência bíblica, mas o protege do erro e ajuda muito o seu verdadeiro progresso."
+    },
+    {
+      "ref": "sobre a Bíblia e a ciência",
+      "heading": "A Bíblia contradiz a ciência? Fé e ciência são contrárias?",
+      "text": "Nunca pode haver verdadeira discordância entre o teólogo e o estudioso da natureza, enquanto cada um se mantiver dentro dos seus limites e ambos tiverem o cuidado, como adverte Santo Agostinho, de \"não afirmar nada sem fundamento, nem dar por certo o que não o é\"."
+    },
+    {
+      "ref": "sobre a linguagem da Bíblia",
+      "heading": "A Bíblia ensina ciência? Como entender a criação do mundo no Gênesis?",
+      "text": "Os escritores sagrados, ou melhor, o Espírito Santo que falava por eles, não quiseram ensinar aos homens estas coisas (isto é, a constituição íntima das coisas visíveis), que em nada servem para a salvação. Por isso, não procuraram penetrar os segredos da natureza, mas descreveram e trataram as coisas em linguagem mais ou menos figurada, ou nos termos que se usavam comumente naquele tempo."
+    },
+    {
+      "ref": "sobre os Padres da Igreja",
+      "heading": "Os santos Padres da Igreja têm autoridade para explicar a Bíblia?",
+      "text": "Os santos Padres [...] têm autoridade suprema sempre que todos explicam de um só e mesmo modo um texto da Bíblia que pertence à doutrina da fé e dos costumes, pois o seu acordo mostra claramente que esta interpretação veio dos Apóstolos como ponto da fé católica."
+    }
+  ]
+}
