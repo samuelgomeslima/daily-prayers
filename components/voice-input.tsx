@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
 import { usePalette } from '@/hooks/use-palette';
 import { useVoiceRecorder } from '@/hooks/use-voice-recorder';
-import { MAX_RECORDING_SECONDS } from '@/utils/voice';
 
 type VoiceInputProps = {
   label: string;
+  maxMinutes: number;
   onText: (text: string) => void;
   /** True from the moment the recording starts until its text arrives or it is discarded. */
   onBusyChange?: (isBusy: boolean) => void;
@@ -23,9 +23,12 @@ export function VoiceInput(props: VoiceInputProps) {
   return Platform.OS === 'web' ? <BrowserVoiceInput {...props} /> : null;
 }
 
-function BrowserVoiceInput({ label, onText, onBusyChange }: VoiceInputProps) {
+function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInputProps) {
   const palette = usePalette();
-  const { status, seconds, error, start, stop, retry, discard } = useVoiceRecorder(onText);
+  const { status, seconds, progress, error, start, stop, retry, discard } = useVoiceRecorder(
+    maxMinutes * 60,
+    onText,
+  );
   const isBusy = status !== 'idle';
 
   useEffect(() => {
@@ -47,7 +50,7 @@ function BrowserVoiceInput({ label, onText, onBusyChange }: VoiceInputProps) {
           <View style={styles.line}>
             <View style={[styles.dot, { backgroundColor: palette.danger }]} />
             <ThemedText accessibilityLabel="Gravando">
-              Gravando: {formatSeconds(seconds)} de {formatSeconds(MAX_RECORDING_SECONDS)}
+              Gravando: {formatSeconds(seconds)} de {formatSeconds(maxMinutes * 60)}
             </ThemedText>
           </View>
           <Button label="Parar e transcrever" onPress={stop} />
@@ -62,13 +65,17 @@ function BrowserVoiceInput({ label, onText, onBusyChange }: VoiceInputProps) {
         <View style={styles.line} accessibilityLiveRegion="polite">
           <ActivityIndicator color={palette.tint} />
           <ThemedText tone="textMuted">
-            {status === 'starting' ? 'Abrindo o microfone...' : 'Transcrevendo...'}
+            {status === 'starting'
+              ? 'Abrindo o microfone...'
+              : progress.total > 1
+                ? `Transcrevendo a parte ${progress.part} de ${progress.total}...`
+                : 'Transcrevendo...'}
           </ThemedText>
         </View>
       )}
 
       <ThemedText tone="textMuted" style={styles.note}>
-        Até 3 minutos por áudio. Uma IA externa, no Groq, faz a transcrição e pode errar. O app não
+        Até {maxMinutes} minutos por áudio. Uma IA externa, no Groq, faz a transcrição e pode errar. O app não
         guarda o áudio.
       </ThemedText>
     </View>

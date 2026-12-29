@@ -27,7 +27,7 @@ import { describeSchedule, type Practice } from '@/utils/life-plan';
 import { reviewChanges, type PlanProposal, type ReviewedChange } from '@/utils/plan-changes';
 
 /** Keep in step with api/src/lib/life-plan.js. */
-const MAX_TEXT_LENGTH = 4000;
+const MAX_TEXT_LENGTH = 5000;
 
 type PlanAssistantProps = {
   practices: Practice[];
@@ -95,7 +95,7 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
   };
 
   const handleVoice = (spoken: string) => {
-    const request = [text.trim(), spoken].filter(Boolean).join('\n').slice(0, MAX_TEXT_LENGTH);
+    const request = [text.trim(), spoken].filter(Boolean).join('\n');
     setText(request);
     void propose(request);
   };
@@ -140,7 +140,12 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
       {token ? (
         <>
           {isThinking ? null : (
-            <VoiceInput label="Gravar áudio" onText={handleVoice} onBusyChange={setIsRecording} />
+            <VoiceInput
+              label="Gravar áudio"
+              maxMinutes={5}
+              onText={handleVoice}
+              onBusyChange={setIsRecording}
+            />
           )}
           <TextInput
             accessibilityLabel={isRoutine ? 'Como é a sua rotina' : 'O que você quer no plano'}

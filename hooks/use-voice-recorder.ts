@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { MAX_RECORDING_SECONDS, toWav, transcribe } from '@/utils/voice';
+import { toWavParts, transcribe } from '@/utils/voice';
 
 export type VoiceStatus = 'idle' | 'starting' | 'recording' | 'transcribing' | 'failed';
 
@@ -20,14 +20,17 @@ function describeMicrophoneError(error: unknown) {
 }
 
 /** Records in the browser and transcribes. The audio only lives in memory, until it is text. */
-export function useVoiceRecorder(onText: (text: string) => void) {
+export function useVoiceRecorder(maxSeconds: number, onText: (text: string) => void) {
   const [status, setStatus] = useState<VoiceStatus>('idle');
   const [seconds, setSeconds] = useState(0);
+  const [progress, setProgress] = useState({ part: 1, total: 1 });
   const [error, setError] = useState<string | null>(null);
 
   const onTextRef = useRef(onText);
   const recorderRef = useRef<MediaRecorder | null>(null);
-  const audioRef = useRef<Blob | null>(null);
+  // The parts still to be transcribed, and the text of those already done.
+  const audioRef = useRef<Blob[]>([]);
+  const textsRef = useRef<string[]>([]);
   // Changes when the recording is discarded or the screen closes: older answers are ignored.
   const attemptRef = useRef(0);
   const leftScreenRef = useRef(false);
@@ -43,21 +46,31 @@ export function useVoiceRecorder(onText: (text: string) => void) {
     setError(null);
 
     try {
-      const text = audioRef.current ? await transcribe(audioRef.current) : '';
+      while (audioRef.current.length > 0) {
+        const done = textsRef.current.length;
+        setProgress({ part: done + 1, total: done + audioRef.current.length });
+        const partText = await transcribe(audioRef.current[0]);
 
-      if (isCurrent()) {
-        audioRef.current = null;
-        setStatus('idle');
-
-        if (text) {
-          onTextRef.current(text);
-        } else {
-          setError(NO_SPEECH);
+        if (!isCurrent()) {
+          return;
         }
+
+        textsRef.current.push(partText);
+        audioRef.current.shift();
+      }
+
+      const text = textsRef.current.filter(Boolean).join(' ');
+      textsRef.current = [];
+      setStatus('idle');
+
+      if (text) {
+        onTextRef.current(text);
+      } else {
+        setError(NO_SPEECH);
       }
     } catch (failure) {
       if (isCurrent()) {
-        // The audio is kept, so that nobody has to say everything again.
+        // What is missing is kept, so that nobody has to say everything again.
         setStatus('failed');
         setError(failure instanceof Error ? failure.message : 'Não foi possível transcrever agora.');
       }
@@ -66,7 +79,8 @@ export function useVoiceRecorder(onText: (text: string) => void) {
 
   const discard = useCallback(() => {
     attemptRef.current += 1;
-    audioRef.current = null;
+    audioRef.current = [];
+    textsRef.current = [];
 
     if (recorderRef.current?.state === 'recording') {
       recorderRef.current.stop();
@@ -120,19 +134,20 @@ export function useVoiceRecorder(onText: (text: string) => void) {
         setStatus('transcribing');
 
         try {
-          const wav = await toWav(new Blob(chunks, { type: recorder.mimeType }));
+          const parts = await toWavParts(new Blob(chunks, { type: recorder.mimeType }));
 
           if (!isCurrent()) {
             return;
           }
 
-          if (!wav) {
+          if (parts.length === 0) {
             setStatus('idle');
             setError(NO_SPEECH);
             return;
           }
 
-          audioRef.current = wav;
+          audioRef.current = parts;
+          textsRef.current = [];
 
           if (leftScreenRef.current) {
             // Nobody asked to send it: wait for the person to come back and decide.
@@ -181,15 +196,15 @@ export function useVoiceRecorder(onText: (text: string) => void) {
     const startedAt = Date.now();
     const timer = setInterval(() => {
       const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-      setSeconds(Math.min(elapsed, MAX_RECORDING_SECONDS));
+      setSeconds(Math.min(elapsed, maxSeconds));
 
-      if (elapsed >= MAX_RECORDING_SECONDS) {
+      if (elapsed >= maxSeconds) {
         stop();
       }
     }, 250);
 
     return () => clearInterval(timer);
-  }, [status, stop]);
+  }, [maxSeconds, status, stop]);
 
   // The tabs keep their screens open, so going to another one does not close this.
   useFocusEffect(
@@ -210,7 +225,8 @@ export function useVoiceRecorder(onText: (text: string) => void) {
   useEffect(
     () => () => {
       attemptRef.current += 1;
-      audioRef.current = null;
+      audioRef.current = [];
+      textsRef.current = [];
 
       if (recorderRef.current?.state === 'recording') {
         recorderRef.current.stop();
@@ -219,5 +235,5 @@ export function useVoiceRecorder(onText: (text: string) => void) {
     [],
   );
 
-  return { status, seconds, error, start, stop, retry: send, discard };
+  return { status, seconds, progress, error, start, stop, retry: send, discard };
 }

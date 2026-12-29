@@ -89,9 +89,9 @@ You can start developing by editing the files inside the **app** directory. This
 
 ### Áudio nas anotações e no plano de vida
 
-- `POST /api/transcribe` recebe até 3 minutos de áudio e devolve o texto, com o `whisper-large-v3-turbo` no Groq. O navegador converte a gravação para WAV mono de 16 kHz ([`utils/voice.ts`](utils/voice.ts)). Nesse formato o tamanho do arquivo diz a duração, que é o que o Groq cobra, e o servidor recusa qualquer outro.
+- `POST /api/transcribe` recebe até 3 minutos de áudio e devolve o texto, com o `whisper-large-v3-turbo` no Groq. As gravações vão até 10 minutos nas anotações e 5 no plano; o navegador as divide em partes de até 3, cortando nas pausas, e cada parte conta como um pedido. Ele também converte cada parte para WAV mono de 16 kHz ([`utils/voice.ts`](utils/voice.ts)). Nesse formato o tamanho do arquivo diz a duração, que é o que o Groq cobra, e o servidor recusa qualquer outro.
 - `POST /api/life-plan` recebe o texto e o plano atual e devolve mudanças sugeridas pelo gpt-oss ([`api/src/lib/life-plan.js`](api/src/lib/life-plan.js)). Com `isRoutine`, a pessoa conta a rotina dela e o modelo sugere um plano inicial; o app só oferece isso com o plano vazio. A função não grava nada: a pessoa confere as mudanças e o app salva as que ela escolher.
-- As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_quota()`, um pedido cada. Um plano por áudio gasta dois pedidos. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
+- As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_quota()`, um pedido cada. Um plano por áudio de até 3 minutos gasta dois pedidos, e uma anotação de 10 minutos, quatro. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
 - O áudio fica só na memória e não é guardado pelo app. A gravação funciona no navegador; nos aplicativos nativos, o botão não aparece.
 
 ### Busca nas anotações pelo sentido

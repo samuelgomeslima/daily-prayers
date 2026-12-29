@@ -1,8 +1,8 @@
 const { chat } = require('./groq');
 
-// With these limits a request has at most about 5,000 input tokens and 2,500 output ones, which
+// With these limits a request has at most about 5,500 input tokens and 2,500 output ones, which
 // cost less than 0.004 dollars in December 2026: 10,000 a month stay under 40.
-const MAX_TEXT_LENGTH = 4000;
+const MAX_TEXT_LENGTH = 5000;
 const MAX_PLAN_LENGTH = 8000;
 const MAX_COMPLETION_TOKENS = 2500;
 

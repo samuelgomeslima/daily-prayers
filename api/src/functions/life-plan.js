@@ -18,7 +18,7 @@ app.http('life-plan', {
     const plan = describePlan(body?.practices);
 
     if (!text || text.length > MAX_TEXT_LENGTH || plan === null) {
-      return errorResponse(400, `Envie um texto com até ${MAX_TEXT_LENGTH} caracteres.`);
+      return errorResponse(400, `O texto precisa ter até ${MAX_TEXT_LENGTH} caracteres. Encurte-o e tente de novo.`);
     }
 
     if (plan.length > MAX_PLAN_LENGTH) {

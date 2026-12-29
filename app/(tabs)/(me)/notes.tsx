@@ -456,6 +456,7 @@ export default function NotesScreen() {
                 <VoiceInput
                   key={userId}
                   label="Gravar áudio"
+                  maxMinutes={10}
                   onText={handleSpokenText}
                   onBusyChange={setIsDictating}
                 />
