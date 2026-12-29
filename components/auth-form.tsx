@@ -7,6 +7,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -18,6 +19,7 @@ type AuthFormProps = {
 
 /** Sign-in and sign-up card. The screen around it reacts to `useAuth().user`. */
 export function AuthForm({ title, description }: AuthFormProps) {
+  const { t } = useLanguage();
   const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
@@ -56,7 +58,7 @@ export function AuthForm({ title, description }: AuthFormProps) {
     }
 
     if (isRegister && password.length < MIN_PASSWORD_LENGTH) {
-      setError(`A senha deve ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`);
+      setError(t('A senha deve ter pelo menos {max} caracteres.', { max: MIN_PASSWORD_LENGTH }));
       return;
     }
 
@@ -91,13 +93,13 @@ export function AuthForm({ title, description }: AuthFormProps) {
       lightColor={Colors.light.surface}
       darkColor={Colors.dark.surface}>
       <ThemedText type="subtitle" style={styles.title}>
-        {isRegister ? 'Crie sua conta gratuita' : title}
+        {isRegister ? t('Crie sua conta gratuita') : title}
       </ThemedText>
       <ThemedText style={[styles.description, { color: mutedText }]}>{description}</ThemedText>
       <TextInput
         value={email}
         onChangeText={setEmail}
-        placeholder="Seu e-mail"
+        placeholder={t('Seu e-mail')}
         accessibilityLabel="E-mail"
         placeholderTextColor={placeholderColor}
         style={inputStyle}
@@ -111,8 +113,8 @@ export function AuthForm({ title, description }: AuthFormProps) {
         value={password}
         onChangeText={setPassword}
         onSubmitEditing={submit}
-        placeholder={isRegister ? `Senha (mínimo de ${MIN_PASSWORD_LENGTH} caracteres)` : 'Senha'}
-        accessibilityLabel="Senha"
+        placeholder={isRegister ? t('Senha (mínimo de {max} caracteres)', { max: MIN_PASSWORD_LENGTH }) : t('Senha')}
+        accessibilityLabel={t('Senha')}
         placeholderTextColor={placeholderColor}
         style={inputStyle}
         secureTextEntry
@@ -132,22 +134,19 @@ export function AuthForm({ title, description }: AuthFormProps) {
               size={24}
               color={hasConsent ? accentColor : mutedText}
             />
-            <ThemedText style={styles.consentText}>
-              Concordo que o app guarde na minha conta minhas orações, missas, datas de confissão e
-              anotações, que revelam minha religião.
-            </ThemedText>
+            <ThemedText style={styles.consentText}>{t('Concordo que o app guarde na minha conta minhas orações, missas, datas de confissão e anotações, que revelam minha religião.')}</ThemedText>
           </Pressable>
           <Link href="/privacy" accessibilityRole="link">
-            <ThemedText type="link">Ler a política de privacidade</ThemedText>
+            <ThemedText type="link">{t('Ler a política de privacidade')}</ThemedText>
           </Link>
         </View>
       ) : null}
       {error ? (
         <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
-          {error}
+          {t(error)}
         </ThemedText>
       ) : null}
-      {notice ? <ThemedText style={styles.description}>{notice}</ThemedText> : null}
+      {notice ? <ThemedText style={styles.description}>{t(notice)}</ThemedText> : null}
       <Pressable
         accessibilityRole="button"
         onPress={submit}
@@ -160,12 +159,12 @@ export function AuthForm({ title, description }: AuthFormProps) {
         {isSubmitting ? (
           <ActivityIndicator color={onTintColor} />
         ) : (
-          <ThemedText tone="onTint" style={styles.buttonLabel}>{isRegister ? 'Criar conta' : 'Entrar'}</ThemedText>
+          <ThemedText tone="onTint" style={styles.buttonLabel}>{isRegister ? t('Criar conta') : t('Entrar')}</ThemedText>
         )}
       </Pressable>
       <Pressable accessibilityRole="button" onPress={toggleMode}>
         <ThemedText style={[styles.toggle, { color: accentColor }]}>
-          {isRegister ? 'Já tenho conta' : 'Criar uma conta gratuita'}
+          {isRegister ? t('Já tenho conta') : t('Criar uma conta gratuita')}
         </ThemedText>
       </Pressable>
     </ThemedView>

@@ -1,6 +1,7 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
+const { readLanguage } = require('../lib/language');
 const { isEmpty, readFacts, writeReview } = require('../lib/month-review');
 
 function errorResponse(status, message) {
@@ -32,7 +33,7 @@ app.http('month-review', {
     }
 
     try {
-      return { status: 200, jsonBody: { text: await writeReview(facts, apiKey) } };
+      return { status: 200, jsonBody: { text: await writeReview(facts, apiKey, readLanguage(request)) } };
     } catch (error) {
       context.error('Failed to write the month review.', error);
       return error.status === 429

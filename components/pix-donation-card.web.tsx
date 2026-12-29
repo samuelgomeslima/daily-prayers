@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { PIX_RECEIVER } from '@/constants/donation';
 import { spacing } from '@/constants/spacing';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { buildPixCode, isReceiverReady } from '@/utils/pix';
 
@@ -20,6 +21,7 @@ function drawQrCode(text: string): string {
 
 /** Closed, it is one line, so that the prayers of the day stay in sight. */
 export function PixDonationCard() {
+  const { t } = useLanguage();
   const palette = usePalette();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -38,10 +40,8 @@ export function PixDonationCard() {
           <IconSymbol name="heart.fill" size={22} color={palette.tint} />
         </View>
         <View style={styles.text}>
-          <ThemedText style={styles.title}>Ajude a manter o site</ThemedText>
-          <ThemedText tone="textMuted" style={styles.small}>
-            Doe qualquer valor por Pix
-          </ThemedText>
+          <ThemedText style={styles.title}>{t('Ajude a manter o site')}</ThemedText>
+          <ThemedText tone="textMuted" style={styles.small}>{t('Doe qualquer valor por Pix')}</ThemedText>
         </View>
         <IconSymbol
           name={isOpen ? 'chevron.up.circle.fill' : 'chevron.down.circle'}
@@ -55,6 +55,7 @@ export function PixDonationCard() {
 }
 
 function PixDetails() {
+  const { t } = useLanguage();
   const palette = usePalette();
   const [code] = useState(() => buildPixCode(PIX_RECEIVER));
   const [qrCode] = useState(() => drawQrCode(code));
@@ -73,31 +74,25 @@ function PixDetails() {
     <View style={[styles.details, { borderTopColor: palette.border }]}>
       <Image
         source={{ uri: qrCode }}
-        accessibilityLabel="QR Code do Pix para doação"
+        accessibilityLabel={t('QR Code do Pix para doação')}
         style={styles.qrCode}
       />
       <View style={styles.instructions}>
-        <ThemedText style={styles.small}>
-          No aplicativo do seu banco, leia o QR Code ou cole o código do Pix. Você escolhe o valor.
-        </ThemedText>
+        <ThemedText style={styles.small}>{t('No aplicativo do seu banco, leia o QR Code ou cole o código do Pix. Você escolhe o valor.')}</ThemedText>
         <View>
-          <ThemedText tone="textMuted" style={styles.small}>
-            Chave Pix
-          </ThemedText>
+          <ThemedText tone="textMuted" style={styles.small}>{t('Chave Pix')}</ThemedText>
           <ThemedText selectable style={styles.value}>
             {PIX_RECEIVER.key}
           </ThemedText>
         </View>
         <View>
-          <ThemedText tone="textMuted" style={styles.small}>
-            Antes de confirmar, confira se o Pix vai para
-          </ThemedText>
+          <ThemedText tone="textMuted" style={styles.small}>{t('Antes de confirmar, confira se o Pix vai para')}</ThemedText>
           <ThemedText style={styles.value}>{PIX_RECEIVER.name}</ThemedText>
         </View>
-        <Button label="Copiar código do Pix" onPress={() => void copyCode()} />
+        <Button label={t('Copiar código do Pix')} onPress={() => void copyCode()} />
         <ThemedText role="status" style={[styles.small, copy === 'idle' && styles.hidden]}>
-          {copy === 'done' ? 'Código copiado. Agora cole no aplicativo do banco.' : null}
-          {copy === 'failed' ? 'Não foi possível copiar. Selecione o código abaixo.' : null}
+          {copy === 'done' ? t('Código copiado. Agora cole no aplicativo do banco.') : null}
+          {copy === 'failed' ? t('Não foi possível copiar. Selecione o código abaixo.') : null}
         </ThemedText>
         {copy === 'failed' ? (
           <ThemedText selectable style={styles.small}>

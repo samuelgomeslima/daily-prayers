@@ -15,8 +15,10 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { buildApiUrl } from '@/utils/api-endpoint';
+import { capitalize, formatDate, SHORT_WEEKDAYS, WEEKDAYS } from '@/utils/languages';
 import {
   filterConfessions,
   filterMasses,
@@ -28,21 +30,15 @@ import {
 } from '@/utils/mass-times';
 
 const SOURCE_URL = 'https://www.missadiariabh.com/missadiaria';
-const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-const DAY_NAMES = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 type Mode = 'masses' | 'confessions';
-
-function formatDate(isoDate: string) {
-  const [year, month, day] = isoDate.split('-');
-  return `${day}/${month}/${year}`;
-}
 
 function openMap(query: string) {
   Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`);
 }
 
 export default function MassTimesScreen() {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const [data, setData] = useState<MassTimes | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -100,14 +96,14 @@ export default function MassTimesScreen() {
       <ThemedView style={styles.centered}>
         {error ? (
           <>
-            <ThemedText style={styles.centeredText}>{error}</ThemedText>
-            <Button label="Tentar de novo" onPress={load} />
+            <ThemedText style={styles.centeredText}>{t(error)}</ThemedText>
+            <Button label={t('Tentar de novo')} onPress={load} />
             <ExternalLink href={SOURCE_URL}>
-              <ThemedText type="link">Abrir missadiariabh.com</ThemedText>
+              <ThemedText type="link">{t('Abrir missadiariabh.com')}</ThemedText>
             </ExternalLink>
           </>
         ) : (
-          <ActivityIndicator size="large" color={palette.tint} accessibilityLabel="Carregando horários" />
+          <ActivityIndicator size="large" color={palette.tint} accessibilityLabel={t('Carregando horários')} />
         )}
       </ThemedView>
     );
@@ -121,28 +117,31 @@ export default function MassTimesScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View>
           <ThemedText style={styles.source}>
-            Belo Horizonte e algumas igrejas de Nova Lima.
-            {data.source.updatedAt ? ` Lista atualizada em ${formatDate(data.source.updatedAt)}.` : ''} Confirme com a
-            paróquia antes de ir.
+            {[
+              t('Belo Horizonte e algumas igrejas de Nova Lima.'),
+              data.source.updatedAt &&
+                t('Lista atualizada em {date}.', { date: formatDate(data.source.updatedAt, language) }),
+              t('Confirme com a paróquia antes de ir.'),
+            ]
+              .filter(Boolean)
+              .join(' ')}
           </ThemedText>
           <ExternalLink href={SOURCE_URL}>
-            <ThemedText type="link" style={styles.sourceLink}>
-              Fonte: missadiariabh.com, de {data.source.credit}
-            </ThemedText>
+            <ThemedText type="link" style={styles.sourceLink}>{t('Fonte: missadiariabh.com, de {credit}', { credit: data.source.credit })}</ThemedText>
           </ExternalLink>
         </View>
 
         <View style={styles.row}>
-          <Chip label="Missas" selected={mode === 'masses'} onPress={() => setMode('masses')} grow />
-          <Chip label="Confissões" selected={mode === 'confessions'} onPress={() => setMode('confessions')} grow />
+          <Chip label={t('Missas')} selected={mode === 'masses'} onPress={() => setMode('masses')} grow />
+          <Chip label={t('Confissões')} selected={mode === 'confessions'} onPress={() => setMode('confessions')} grow />
         </View>
 
         <View style={styles.days}>
-          {DAYS.map((label, index) => (
+          {SHORT_WEEKDAYS[language].map((label, index) => (
             <Chip
               key={label}
-              label={label}
-              accessibilityLabel={DAY_NAMES[index]}
+              label={capitalize(label.replace('.', ''))}
+              accessibilityLabel={WEEKDAYS[language][index]}
               selected={day === index}
               onPress={() => setDay(index)}
               grow
@@ -154,8 +153,8 @@ export default function MassTimesScreen() {
         <TextInput
           value={search}
           onChangeText={setSearch}
-          placeholder="Buscar igreja ou bairro"
-          accessibilityLabel="Buscar igreja ou bairro"
+          placeholder={t('Buscar igreja ou bairro')}
+          accessibilityLabel={t('Buscar igreja ou bairro')}
           placeholderTextColor={palette.icon}
           autoCorrect={false}
           style={[
@@ -166,12 +165,12 @@ export default function MassTimesScreen() {
 
         <View style={styles.row}>
           <Chip
-            label={`Bairro: ${neighborhood ?? 'todos'}`}
+            label={neighborhood ? t('Bairro: {neighborhood}', { neighborhood }) : t('Bairro: todos')}
             expanded={isPickerOpen}
             selected={neighborhood !== null}
             onPress={() => setIsPickerOpen((open) => !open)}
           />
-          {neighborhood ? <Chip label="Limpar" onPress={() => setNeighborhood(null)} /> : null}
+          {neighborhood ? <Chip label={t('Limpar')} onPress={() => setNeighborhood(null)} /> : null}
         </View>
 
         {isPickerOpen ? (
@@ -191,15 +190,14 @@ export default function MassTimesScreen() {
         ) : null}
 
         {notices.map((notice) => (
-          <ThemedText key={notice.text} style={styles.note}>
-            Aviso: {notice.text}
-          </ThemedText>
+          <ThemedText key={notice.text} style={styles.note}>{t('Aviso: {text}', { text: notice.text })}</ThemedText>
         ))}
 
         {isEmpty ? (
           <ThemedText style={styles.centeredText}>
-            {mode === 'masses' ? 'Nenhuma missa encontrada' : 'Nenhuma confissão encontrada'} para {DAY_NAMES[day]} com
-            esses filtros.
+            {mode === 'masses'
+              ? t('Nenhuma missa encontrada para {day} com esses filtros.', { day: WEEKDAYS[language][day] })
+              : t('Nenhuma confissão encontrada para {day} com esses filtros.', { day: WEEKDAYS[language][day] })}
           </ThemedText>
         ) : mode === 'masses' ? (
           groups.map((group) => (
@@ -207,7 +205,7 @@ export default function MassTimesScreen() {
               key={group.time ?? 'sem-horario'}
               style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.border }]}>
               <ThemedText style={[styles.time, { color: palette.tint }]}>
-                {group.time ?? 'Horário não informado'}
+                {group.time ?? t('Horário não informado')}
               </ThemedText>
               {group.masses.map((mass, index) => (
                 <MassRow key={`${mass.name}-${index}`} mass={mass} />
@@ -221,8 +219,8 @@ export default function MassTimesScreen() {
         {withoutNeighborhood > 0 ? (
           <ThemedText style={styles.note}>
             {withoutNeighborhood === 1
-              ? '1 igreja com missa neste dia não tem bairro informado na fonte e ficou fora deste filtro.'
-              : `${withoutNeighborhood} igrejas com missa neste dia não têm bairro informado na fonte e ficaram fora deste filtro.`}
+              ? t('1 igreja com missa neste dia não tem bairro informado na fonte e ficou fora deste filtro.')
+              : t('{count} igrejas com missa neste dia não têm bairro informado na fonte e ficaram fora deste filtro.', { count: withoutNeighborhood })}
           </ThemedText>
         ) : null}
       </ScrollView>
@@ -231,10 +229,11 @@ export default function MassTimesScreen() {
 }
 
 function MassRow({ mass }: { mass: Mass }) {
+  const { t } = useLanguage();
   const place = [mass.name, mass.neighborhood, 'Belo Horizonte MG'].filter(Boolean).join(', ');
 
   return (
-    <Pressable accessibilityRole="link" accessibilityHint="Abre a busca no mapa" onPress={() => openMap(place)}>
+    <Pressable accessibilityRole="link" accessibilityHint={t('Abre a busca no mapa')} onPress={() => openMap(place)}>
       <ThemedText style={styles.name}>{mass.name}</ThemedText>
       {mass.neighborhood ? <ThemedText style={styles.detail}>{mass.neighborhood}</ThemedText> : null}
       {mass.notes.length ? <ThemedText style={styles.note}>{mass.notes.join(' · ')}</ThemedText> : null}
@@ -243,6 +242,7 @@ function MassRow({ mass }: { mass: Mass }) {
 }
 
 function ConfessionCard({ place }: { place: ConfessionPlace }) {
+  const { t } = useLanguage();
   const palette = usePalette();
   const { phone } = place;
 
@@ -256,13 +256,13 @@ function ConfessionCard({ place }: { place: ConfessionPlace }) {
       ))}
       <Pressable
         accessibilityRole="link"
-        accessibilityHint="Abre a busca no mapa"
+        accessibilityHint={t('Abre a busca no mapa')}
         onPress={() => openMap(`${place.name}, ${place.address}`)}>
         <ThemedText style={[styles.action, { color: palette.tint }]}>{place.address}</ThemedText>
       </Pressable>
       {phone ? (
         <Pressable accessibilityRole="link" onPress={() => Linking.openURL(`tel:+55${phone.replace(/\D/g, '')}`)}>
-          <ThemedText style={[styles.action, { color: palette.tint }]}>Ligar: {phone}</ThemedText>
+          <ThemedText style={[styles.action, { color: palette.tint }]}>{t('Ligar: {phone}', { phone })}</ThemedText>
         </Pressable>
       ) : null}
     </View>

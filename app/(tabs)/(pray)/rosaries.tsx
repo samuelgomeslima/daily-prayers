@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useNavigation } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import ParallaxScrollView from '@/components/parallax-scroll-view';
@@ -11,18 +11,21 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { RowGroup } from '@/components/ui/link-row';
 import { getTodayMysterySet, ROSARY_MYSTERY_SETS } from '@/constants/rosary';
 import {
-  CHAPLETS,
+  createChaplets,
   createMysterySetSequence,
   type PrayerSequence,
 } from '@/constants/rosary-sequences';
 import { spacing } from '@/constants/spacing';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useDayPlan } from '@/hooks/use-day-plan';
 import { usePalette } from '@/hooks/use-palette';
 import { useRosaryCounter } from '@/hooks/use-rosary-counter';
 import { practiceFulfilledBy } from '@/utils/rosary-counters';
 
 export default function RosariesScreen() {
+  const { language, t } = useLanguage();
+  const chaplets = useMemo(() => createChaplets(language), [language]);
   const palette = usePalette();
   const counter = useRosaryCounter();
   const { today, setPracticeMarks } = useDevotion();
@@ -34,22 +37,22 @@ export default function RosariesScreen() {
   const [sequence, setSequence] = useState<PrayerSequence | null>(null);
   const [progress, setProgress] = useState<Record<string, RosaryProgress>>({});
 
-  // The links to pray open the chaplet straight away: "today" or the id of one of CHAPLETS.
+  // The links to pray open the chaplet straight away: "today" or the id of one of the chaplets.
   const { open, practice } = useLocalSearchParams<{ open?: string; practice?: string }>();
   const navigation = useNavigation();
 
   useEffect(() => {
     const set = open === 'today' ? getTodayMysterySet(ROSARY_MYSTERY_SETS) : undefined;
     const next = set
-      ? createMysterySetSequence(set)
-      : CHAPLETS.find((chaplet) => chaplet.id === open);
+      ? createMysterySetSequence(set, language)
+      : chaplets.find((chaplet) => chaplet.id === open);
 
     if (next) {
       setSequence(next);
       setOpenedFrom(practice);
       navigation.setParams({ open: undefined, practice: undefined } as never);
     }
-  }, [open, practice, navigation]);
+  }, [chaplets, language, open, practice, navigation]);
 
   /** Counts a chaplet prayed here and marks the practice of today's plan that asks for it. */
   const complete = (chapletId: string) => {
@@ -84,23 +87,21 @@ export default function RosariesScreen() {
     <>
       <ParallaxScrollView>
         <View style={styles.group}>
-          <ThemedText type="subtitle" accessibilityRole="header">
-            Santo Terço
-          </ThemedText>
+          <ThemedText type="subtitle" accessibilityRole="header">{t('Santo Terço')}</ThemedText>
           <RosaryMysteryTracker
             sets={ROSARY_MYSTERY_SETS}
-            onSelectSet={(set) => setSequence(createMysterySetSequence(set))}
+            onSelectSet={(set) => setSequence(createMysterySetSequence(set, language))}
           />
         </View>
 
         <RosaryCounterCard counter={{ ...counter, record: recordByHand, undoLast }} />
 
-        <RowGroup title="Rosário e outros terços">
-          {CHAPLETS.map((chaplet) => (
+        <RowGroup title={t('Rosário e outros terços')}>
+          {chaplets.map((chaplet) => (
             <Pressable
               key={chaplet.id}
               accessibilityRole="button"
-              accessibilityLabel={`Abrir o ${chaplet.name}`}
+              accessibilityLabel={t('Abrir o {name}', { name: chaplet.name })}
               onPress={() => setSequence(chaplet)}
               style={styles.row}>
               <View style={styles.rowText}>

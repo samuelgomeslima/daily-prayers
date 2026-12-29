@@ -23,6 +23,7 @@ import { CATEGORY_LABELS, type PracticeValues } from '@/constants/life-plan';
 import { spacing } from '@/constants/spacing';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { postToAi } from '@/utils/ai-request';
 import { describeSchedule, type Practice } from '@/utils/life-plan';
@@ -39,21 +40,23 @@ type PlanAssistantProps = {
 
 const ACTION_LABELS = { add: 'Incluir', edit: 'Mudar', remove: 'Remover' };
 
-const describe = (values: PracticeValues) =>
-  [
-    values.time_of_day ?? 'sem horário',
-    describeSchedule(values),
-    CATEGORY_LABELS[values.category],
-    values.description,
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
 /**
  * Creates or changes the life plan from what the person says or writes. The AI only suggests:
  * nothing is saved before the person sees the changes and agrees. Mount it only while it is open.
  */
 export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProps) {
+  const { language, t } = useLanguage();
+
+  const describe = (values: PracticeValues) =>
+    [
+      values.time_of_day ?? t('sem horário'),
+      describeSchedule(values, language, t),
+      t(CATEGORY_LABELS[values.category]),
+      values.description,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
   const palette = usePalette();
   const { token } = useAuth();
   const isNewPlan = practices.length === 0;
@@ -109,8 +112,8 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
       {isNewPlan ? (
         <View style={styles.modes}>
           {[
-            { label: 'Quero uma sugestão', value: true },
-            { label: 'Já sei o que quero', value: false },
+            { label: t('Quero uma sugestão'), value: true },
+            { label: t('Já sei o que quero'), value: false },
           ].map(({ label, value }) => (
             <Pressable
               key={label}
@@ -134,24 +137,24 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
       ) : null}
       <ThemedText>
         {isRoutine
-          ? 'Conte como é a sua rotina, e a IA sugere um plano que caiba nela. Por exemplo: "Acordo às seis, trabalho das oito às cinco e vou de ônibus. À noite cuido dos filhos. Hoje só rezo antes de dormir."'
+          ? t('Conte como é a sua rotina, e a IA sugere um plano que caiba nela. Por exemplo: "Acordo às seis, trabalho das oito às cinco e vou de ônibus. À noite cuido dos filhos. Hoje só rezo antes de dormir."')
           : isNewPlan
-            ? 'Conte como quer que seja o seu plano. Por exemplo: "Quero rezar o terço todo dia às sete da noite e ler a Bíblia aos sábados."'
-            : 'Diga o que quer mudar. Por exemplo: "Passe o terço para as oito da noite e inclua a leitura da Bíblia aos sábados."'}
+            ? t('Conte como quer que seja o seu plano. Por exemplo: "Quero rezar o terço todo dia às sete da noite e ler a Bíblia aos sábados."')
+            : t('Diga o que quer mudar. Por exemplo: "Passe o terço para as oito da noite e inclua a leitura da Bíblia aos sábados."')}
       </ThemedText>
       {token ? (
-        <AiConsent sends="Ela recebe o que você disser ou escrever aqui e as práticas do seu plano.">
+        <AiConsent sends={t('Ela recebe o que você disser ou escrever aqui e as práticas do seu plano.')}>
           {isThinking ? null : (
             <VoiceInput
-              label="Gravar áudio"
+              label={t('Gravar áudio')}
               maxMinutes={5}
               onText={handleVoice}
               onBusyChange={setIsRecording}
             />
           )}
           <TextInput
-            accessibilityLabel={isRoutine ? 'Como é a sua rotina' : 'O que você quer no plano'}
-            placeholder="Se preferir, escreva aqui"
+            accessibilityLabel={isRoutine ? t('Como é a sua rotina') : t('O que você quer no plano')}
+            placeholder={t('Se preferir, escreva aqui')}
             placeholderTextColor={palette.textMuted}
             value={text}
             onChangeText={setText}
@@ -170,24 +173,22 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
           {isThinking ? (
             <View style={styles.loading} accessibilityLiveRegion="polite">
               <ActivityIndicator color={palette.tint} />
-              <ThemedText tone="textMuted">{isRoutine ? 'Montando a sugestão...' : 'Montando as mudanças...'}</ThemedText>
+              <ThemedText tone="textMuted">{isRoutine ? t('Montando a sugestão...') : t('Montando as mudanças...')}</ThemedText>
             </View>
           ) : text.trim() && !isRecording ? (
             <Button
-              label={isRoutine ? 'Ver a sugestão' : 'Ver as mudanças'}
+              label={isRoutine ? t('Ver a sugestão') : t('Ver as mudanças')}
               onPress={() => void propose(text)}
             />
           ) : null}
-          <ThemedText tone="textMuted" style={styles.note}>
-            O texto e as práticas do seu plano são enviados à IA. Nada muda antes de você confirmar.
-          </ThemedText>
+          <ThemedText tone="textMuted" style={styles.note}>{t('O texto e as práticas do seu plano são enviados à IA. Nada muda antes de você confirmar.')}</ThemedText>
         </AiConsent>
       ) : (
-        <SignInPrompt text="Entre na sua conta para usar a IA no plano." />
+        <SignInPrompt text={t('Entre na sua conta para usar a IA no plano.')} />
       )}
       {error ? (
         <ThemedText accessibilityRole="alert" tone="danger">
-          {error}
+          {t(error)}
         </ThemedText>
       ) : null}
     </>
@@ -195,15 +196,15 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
 
   const renderReview = (reviewed: ReviewedChange[]) => (
     <>
-      <ThemedText tone="textMuted">Você disse: “{text.trim()}”</ThemedText>
-      {message ? <ThemedText accessibilityRole="alert">{message}</ThemedText> : null}
+      <ThemedText tone="textMuted">{t('Você disse: “{text}”', { text: text.trim() })}</ThemedText>
+      {message ? <ThemedText accessibilityRole="alert">{t(message)}</ThemedText> : null}
       {reviewed.length === 0 ? (
-        <ThemedText>Nenhuma mudança para fazer no plano.</ThemedText>
+        <ThemedText>{t('Nenhuma mudança para fazer no plano.')}</ThemedText>
       ) : (
         <ThemedText>
           {isRoutine
-            ? 'É só um ponto de partida: desmarque o que não quiser e ajuste os horários depois. Se puder, converse sobre o plano com um sacerdote ou diretor espiritual.'
-            : 'Confira e desmarque o que não quiser.'}
+            ? t('É só um ponto de partida: desmarque o que não quiser e ajuste os horários depois. Se puder, converse sobre o plano com um sacerdote ou diretor espiritual.')
+            : t('Confira e desmarque o que não quiser.')}
         </ThemedText>
       )}
       {reviewed.map((change, index) => {
@@ -215,7 +216,7 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
           <Pressable
             key={index}
             accessibilityRole="checkbox"
-            accessibilityLabel={`${ACTION_LABELS[change.action]}: ${title}`}
+            accessibilityLabel={`${t(ACTION_LABELS[change.action])}: ${title}`}
             aria-checked={isChosen}
             onPress={() =>
               setSkipped(isChosen ? [...skipped, index] : skipped.filter((other) => other !== index))
@@ -230,19 +231,20 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
               <ThemedText
                 tone={change.action === 'remove' ? 'danger' : 'tint'}
                 style={styles.action}>
-                {ACTION_LABELS[change.action]}
+                {t(ACTION_LABELS[change.action])}
               </ThemedText>
               <ThemedText style={styles.changeTitle}>{title}</ThemedText>
               {change.action === 'edit' ? (
-                <ThemedText tone="textMuted" style={styles.note}>
-                  Antes: {isRenamed ? `${change.before.title} · ` : ''}
-                  {describe(change.before)}
-                </ThemedText>
+                <ThemedText tone="textMuted" style={styles.note}>{t('Antes: {practice}', {
+                    practice: `${isRenamed ? `${change.before.title} · ` : ''}${describe(change.before)}`,
+                  })}</ThemedText>
               ) : null}
               <ThemedText style={styles.note}>
                 {change.action === 'remove'
-                  ? 'As marcações desta prática também serão apagadas.'
-                  : `${change.action === 'edit' ? 'Depois: ' : ''}${describe(change.after)}`}
+                  ? t('As marcações desta prática também serão apagadas.')
+                  : change.action === 'edit'
+                    ? t('Depois: {practice}', { practice: describe(change.after) })
+                    : describe(change.after)}
               </ThemedText>
             </View>
           </Pressable>
@@ -250,7 +252,7 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
       })}
       {chosen.length > 0 ? (
         <Button
-          label={chosen.length === 1 ? 'Salvar 1 mudança' : `Salvar ${chosen.length} mudanças`}
+          label={chosen.length === 1 ? t('Salvar 1 mudança') : t('Salvar {count} mudanças', { count: chosen.length })}
           onPress={() => onApply(chosen)}
         />
       ) : null}
@@ -261,15 +263,15 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
             message,
             ...reviewed.map((change) =>
               change.action === 'remove'
-                ? `${ACTION_LABELS.remove}: ${change.before.title}`
-                : `${ACTION_LABELS[change.action]}: ${change.after.title} · ${describe(change.after)}`,
+                ? `${t(ACTION_LABELS.remove)}: ${change.before.title}`
+                : `${t(ACTION_LABELS[change.action])}: ${change.after.title} · ${describe(change.after)}`,
             ),
           ]
             .filter(Boolean)
             .join('\n')}
         />
       ) : null}
-      <Button variant="outline" label="Corrigir o que eu disse" onPress={() => setChanges(null)} />
+      <Button variant="outline" label={t('Corrigir o que eu disse')} onPress={() => setChanges(null)} />
     </>
   );
 
@@ -284,10 +286,10 @@ export function PlanAssistant({ practices, onApply, onClose }: PlanAssistantProp
           darkColor={Colors.dark.surface}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <ThemedText type="subtitle">
-              {isNewPlan ? 'Montar o plano com a IA' : 'Atualizar o plano com a IA'}
+              {isNewPlan ? t('Montar o plano com a IA') : t('Atualizar o plano com a IA')}
             </ThemedText>
             {changes ? renderReview(changes) : renderRequest()}
-            <Button variant="outline" label="Cancelar" onPress={onClose} />
+            <Button variant="outline" label={t('Cancelar')} onPress={onClose} />
           </ScrollView>
         </ThemedView>
       </KeyboardAvoidingView>

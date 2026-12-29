@@ -5,6 +5,7 @@ import { AiConsent } from '@/components/ai-consent';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { useVoiceRecorder } from '@/hooks/use-voice-recorder';
 
@@ -21,14 +22,16 @@ const formatSeconds = (seconds: number) =>
 
 /** Records a voice message and hands over its text. Only in the browser, for now. */
 export function VoiceInput(props: VoiceInputProps) {
+  const { t } = useLanguage();
   return Platform.OS === 'web' ? (
-    <AiConsent label={props.label} sends="Ela recebe a gravação, para virar texto.">
+    <AiConsent label={props.label} sends={t('Ela recebe a gravação, para virar texto.')}>
       <BrowserVoiceInput {...props} />
     </AiConsent>
   ) : null;
 }
 
 function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInputProps) {
+  const { t } = useLanguage();
   const palette = usePalette();
   const { status, seconds, progress, error, start, stop, retry, discard } = useVoiceRecorder(
     maxMinutes * 60,
@@ -46,7 +49,7 @@ function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInp
     <View style={styles.container}>
       {error ? (
         <ThemedText accessibilityRole="alert" tone="danger" style={styles.note}>
-          {error}
+          {t(error)}
         </ThemedText>
       ) : null}
 
@@ -56,34 +59,34 @@ function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInp
         <>
           <View style={styles.line}>
             <View style={[styles.dot, { backgroundColor: palette.danger }]} />
-            <ThemedText accessibilityLabel="Gravando">
-              Gravando: {formatSeconds(seconds)} de {formatSeconds(maxMinutes * 60)}
-            </ThemedText>
+            <ThemedText accessibilityLabel={t('Gravando')}>{t('Gravando: {time} de {limit}', { time: formatSeconds(seconds), limit: formatSeconds(maxMinutes * 60) })}</ThemedText>
           </View>
-          <Button label="Parar e transcrever" onPress={stop} />
-          <Button variant="outline" label="Descartar" onPress={discard} />
+          <Button label={t('Parar e transcrever')} onPress={stop} />
+          <Button variant="outline" label={t('Descartar')} onPress={discard} />
         </>
       ) : status === 'failed' ? (
         <>
-          <Button label="Transcrever o áudio" onPress={() => void retry()} />
-          <Button variant="outline" label="Descartar áudio" onPress={discard} />
+          <Button label={t('Transcrever o áudio')} onPress={() => void retry()} />
+          <Button variant="outline" label={t('Descartar áudio')} onPress={discard} />
         </>
       ) : (
         <View style={styles.line} accessibilityLiveRegion="polite">
           <ActivityIndicator color={palette.tint} />
           <ThemedText tone="textMuted">
             {status === 'starting'
-              ? 'Abrindo o microfone...'
+              ? t('Abrindo o microfone...')
               : progress.total > 1
-                ? `Transcrevendo a parte ${progress.part} de ${progress.total}...`
-                : 'Transcrevendo...'}
+                ? t('Transcrevendo a parte {part} de {total}...', { part: progress.part, total: progress.total })
+                : t('Transcrevendo...')}
           </ThemedText>
         </View>
       )}
 
       <ThemedText tone="textMuted" style={styles.note}>
-        Até {maxMinutes === 1 ? '1 minuto' : `${maxMinutes} minutos`} por áudio. Uma IA
-        externa, no Groq, faz a transcrição e pode errar. O app não guarda o áudio.
+        {maxMinutes === 1
+          ? t('Até 1 minuto por áudio.')
+          : t('Até {count} minutos por áudio.', { count: maxMinutes })}{' '}
+        {t('Uma IA externa, no Groq, faz a transcrição e pode errar. O app não guarda o áudio.')}
       </ThemedText>
     </View>
   );

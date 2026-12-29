@@ -16,6 +16,7 @@ import 'react-native-reanimated';
 import { AiConsentProvider } from '@/contexts/ai-consent-context';
 import { AuthProvider } from '@/contexts/auth-context';
 import { DevotionProvider } from '@/contexts/devotion-context';
+import { LanguageProvider, useLanguage } from '@/contexts/language-context';
 import { LiturgicalProvider } from '@/contexts/liturgical-context';
 import { ThemeSettingsProvider, useThemeSettings } from '@/contexts/theme-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -31,11 +32,13 @@ if (Platform.OS !== 'web') {
 
 export default function RootLayout() {
   return (
-    <ThemeSettingsProvider>
-      <LiturgicalProvider>
-        <RootLayoutProviders />
-      </LiturgicalProvider>
-    </ThemeSettingsProvider>
+    <LanguageProvider>
+      <ThemeSettingsProvider>
+        <LiturgicalProvider>
+          <RootLayoutProviders />
+        </LiturgicalProvider>
+      </ThemeSettingsProvider>
+    </LanguageProvider>
   );
 }
 
@@ -54,6 +57,7 @@ function RootLayoutProviders() {
   const colorScheme = useColorScheme();
   const palette = usePalette();
   const { isLoading: isThemeLoading } = useThemeSettings();
+  const { isLoading: isLanguageLoading } = useLanguage();
   const [fontsLoaded, fontsError] = useFonts({
     // The icons too, or the built pages come without them and React has to draw everything again.
     ...MaterialIcons.font,
@@ -63,7 +67,7 @@ function RootLayoutProviders() {
     Mulish_700Bold,
     Mulish_800ExtraBold,
   });
-  const isAppReady = !isThemeLoading && (fontsLoaded || fontsError !== null);
+  const isAppReady = !isThemeLoading && !isLanguageLoading && (fontsLoaded || fontsError !== null);
 
   useEffect(() => {
     if (!isAppReady) {

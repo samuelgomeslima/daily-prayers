@@ -4,6 +4,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { getSupabase } from '@/utils/supabase';
 
@@ -20,6 +21,7 @@ type ReportAnswerProps = {
 
 /** Tells who maintains the app about a bad answer of the AI. Google Play requires this. */
 export function ReportAnswer({ feature, question = '', answer }: ReportAnswerProps) {
+  const { t } = useLanguage();
   const palette = usePalette();
   const [step, setStep] = useState<'closed' | 'open' | 'sending' | 'sent'>('closed');
   const [comment, setComment] = useState('');
@@ -49,9 +51,7 @@ export function ReportAnswer({ feature, question = '', answer }: ReportAnswerPro
 
   if (step === 'sent') {
     return (
-      <ThemedText accessibilityRole="alert" tone="textMuted" style={styles.note}>
-        Denúncia enviada. Obrigado por avisar.
-      </ThemedText>
+      <ThemedText accessibilityRole="alert" tone="textMuted" style={styles.note}>{t('Denúncia enviada. Obrigado por avisar.')}</ThemedText>
     );
   }
 
@@ -61,21 +61,20 @@ export function ReportAnswer({ feature, question = '', answer }: ReportAnswerPro
         accessibilityRole="button"
         tone="textMuted"
         onPress={() => setStep('open')}
-        style={styles.open}>
-        Denunciar esta resposta
-      </ThemedText>
+        style={styles.open}>{t('Denunciar esta resposta')}</ThemedText>
     );
   }
 
   return (
     <View style={styles.form}>
       <ThemedText style={styles.note}>
-        {question ? 'A pergunta e a resposta serão enviadas' : 'O texto da IA será enviado'} a quem
-        mantém o app, para corrigir o problema.
+        {question
+          ? t('A pergunta e a resposta serão enviadas a quem mantém o app, para corrigir o problema.')
+          : t('O texto da IA será enviado a quem mantém o app, para corrigir o problema.')}
       </ThemedText>
       <TextInput
-        accessibilityLabel="O que há de errado"
-        placeholder="O que há de errado? (opcional)"
+        accessibilityLabel={t('O que há de errado')}
+        placeholder={t('O que há de errado? (opcional)')}
         placeholderTextColor={palette.textMuted}
         value={comment}
         onChangeText={setComment}
@@ -88,15 +87,15 @@ export function ReportAnswer({ feature, question = '', answer }: ReportAnswerPro
       />
       {error ? (
         <ThemedText accessibilityRole="alert" tone="danger" style={styles.note}>
-          {error}
+          {t(error)}
         </ThemedText>
       ) : null}
       {step === 'sending' ? (
-        <ThemedText tone="textMuted">Enviando...</ThemedText>
+        <ThemedText tone="textMuted">{t('Enviando...')}</ThemedText>
       ) : (
         <>
-          <Button label="Enviar denúncia" onPress={() => void send()} />
-          <Button variant="outline" label="Voltar" onPress={() => setStep('closed')} />
+          <Button label={t('Enviar denúncia')} onPress={() => void send()} />
+          <Button variant="outline" label={t('Voltar')} onPress={() => setStep('closed')} />
         </>
       )}
     </View>

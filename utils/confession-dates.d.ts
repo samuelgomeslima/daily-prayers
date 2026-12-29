@@ -1,3 +1,5 @@
+import type { Language, Translate } from '@/utils/languages';
+
 export type ConfessionReminder = {
   dueOn: string;
   daysLeft: number;
@@ -5,12 +7,15 @@ export type ConfessionReminder = {
 };
 
 export function toDateKey(date: Date): string;
-export function parseBrazilianDate(text: string, today: string): string | null;
-export function formatBrazilianDate(key: string): string;
-export function maskBrazilianDate(text: string): string;
+export function parseDate(text: string, today: string, language: Language): string | null;
+export function maskDate(text: string): string;
 export function addOneMonth(key: string): string;
 export function getReminder(lastConfession: string | null, today: string): ConfessionReminder | null;
-export function describeReminder(reminder: ConfessionReminder): string;
+export function describeReminder(
+  reminder: ConfessionReminder,
+  language: Language,
+  t: Translate,
+): string;
 export function getCalendarStart(dueOn: string | null, today: string): string;
-export function buildGoogleCalendarUrl(start: string): string;
-export function buildCalendarFile(start: string, now: Date): string;
+export function buildGoogleCalendarUrl(start: string, t: Translate): string;
+export function buildCalendarFile(start: string, now: Date, t: Translate): string;

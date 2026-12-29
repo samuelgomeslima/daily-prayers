@@ -15,6 +15,8 @@ export type DoctrineDocument = {
 
 export type DoctrineAnswer = {
   answer: string;
+  /** The passages were put by the AI in the language of the person. */
+  isTranslated?: boolean;
   sources: {
     title: string;
     ref: string;

@@ -14,10 +14,11 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { CATEGORY_LABELS, FREQUENCY_LABELS, type PracticeValues } from '@/constants/life-plan';
 import { Colors } from '@/constants/theme';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
+import { SHORT_WEEKDAYS } from '@/utils/languages';
 import {
   parseTime,
-  WEEKDAY_NAMES,
   type PracticeCategory,
   type PracticeFrequency,
 } from '@/utils/life-plan';
@@ -32,6 +33,7 @@ type PracticeFormProps = {
 
 /** Creates or edits a practice of the life plan. Mount it only while it is open. */
 export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFormProps) {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const [values, setValues] = useState(initial);
   const [time, setTime] = useState(initial.time_of_day ?? '');
@@ -85,12 +87,12 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
           darkColor={Colors.dark.surface}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <ThemedText type="subtitle" style={styles.title}>
-              {onRemove ? 'Editar prática' : 'Nova prática'}
+              {onRemove ? t('Editar prática') : t('Nova prática')}
             </ThemedText>
 
             <TextInput
-              accessibilityLabel="Nome da prática"
-              placeholder="Ex.: Ler Imitação de Cristo"
+              accessibilityLabel={t('Nome da prática')}
+              placeholder={t('Ex.: Ler Imitação de Cristo')}
               placeholderTextColor={placeholderColor}
               maxLength={120}
               value={values.title}
@@ -98,8 +100,8 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
               style={inputStyle}
             />
             <TextInput
-              accessibilityLabel="Detalhes"
-              placeholder="Detalhes (opcional)"
+              accessibilityLabel={t('Detalhes')}
+              placeholder={t('Detalhes (opcional)')}
               placeholderTextColor={placeholderColor}
               maxLength={500}
               multiline
@@ -108,12 +110,12 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
               style={[inputStyle, styles.textarea]}
             />
 
-            <ThemedText style={styles.label}>Tipo</ThemedText>
+            <ThemedText style={styles.label}>{t('Tipo')}</ThemedText>
             <View style={styles.chips}>
               {(Object.keys(CATEGORY_LABELS) as PracticeCategory[]).map((category) => (
                 <Chip
                   key={category}
-                  label={CATEGORY_LABELS[category]}
+                  label={t(CATEGORY_LABELS[category])}
                   role="radio"
                   selected={values.category === category}
                   onPress={() => change({ category })}
@@ -123,13 +125,13 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
             {values.category === 'sacrament' ? (
               <>
                 <Chip
-                  label="É a Santa Missa: usar o calendário de missas"
+                  label={t('É a Santa Missa: usar o calendário de missas')}
                   role="checkbox"
                   selected={values.tracker === 'mass'}
                   onPress={() => change({ tracker: values.tracker === 'mass' ? null : 'mass' })}
                 />
                 <Chip
-                  label="É a confissão: usar as minhas datas"
+                  label={t('É a confissão: usar as minhas datas')}
                   role="checkbox"
                   selected={values.tracker === 'confession'}
                   onPress={() =>
@@ -139,12 +141,12 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
               </>
             ) : null}
 
-            <ThemedText style={styles.label}>Quando</ThemedText>
+            <ThemedText style={styles.label}>{t('Quando')}</ThemedText>
             <View style={styles.chips}>
               {(Object.keys(FREQUENCY_LABELS) as PracticeFrequency[]).map((frequency) => (
                 <Chip
                   key={frequency}
-                  label={FREQUENCY_LABELS[frequency]}
+                  label={t(FREQUENCY_LABELS[frequency])}
                   role="radio"
                   selected={values.frequency === frequency}
                   onPress={() => change({ frequency })}
@@ -154,7 +156,7 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
             {values.frequency === 'weekly' ? (
               <>
                 <View style={styles.chips}>
-                  {WEEKDAY_NAMES.map((name, weekday) => {
+                  {SHORT_WEEKDAYS[language].map((name, weekday) => {
                     const selected = values.weekdays.includes(weekday);
                     return (
                       <Chip
@@ -173,15 +175,13 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
                     );
                   })}
                 </View>
-                <ThemedText style={styles.hint}>
-                  Sem escolher dias, basta cumprir uma vez em qualquer dia da semana.
-                </ThemedText>
+                <ThemedText style={styles.hint}>{t('Sem escolher dias, basta cumprir uma vez em qualquer dia da semana.')}</ThemedText>
               </>
             ) : null}
 
             <TextInput
-              accessibilityLabel="Horário"
-              placeholder="Horário (opcional), ex.: 7:30"
+              accessibilityLabel={t('Horário')}
+              placeholder={t('Horário (opcional), ex.: 7:30')}
               placeholderTextColor={placeholderColor}
               maxLength={5}
               value={time}
@@ -194,7 +194,7 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
 
             {error ? (
               <ThemedText accessibilityRole="alert" tone="danger" style={styles.error}>
-                {error}
+                {t(error)}
               </ThemedText>
             ) : null}
 
@@ -202,13 +202,13 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
               accessibilityRole="button"
               onPress={submit}
               style={[styles.button, { backgroundColor: palette.tint, borderColor: palette.tint }]}>
-              <ThemedText tone="onTint" style={styles.buttonLabel}>Salvar</ThemedText>
+              <ThemedText tone="onTint" style={styles.buttonLabel}>{t('Salvar')}</ThemedText>
             </Pressable>
             <Pressable
               accessibilityRole="button"
               onPress={onClose}
               style={[styles.button, { borderColor: palette.border }]}>
-              <ThemedText style={styles.buttonLabel}>Cancelar</ThemedText>
+              <ThemedText style={styles.buttonLabel}>{t('Cancelar')}</ThemedText>
             </Pressable>
             {onRemove ? (
               <Pressable
@@ -217,8 +217,8 @@ export function PracticeForm({ initial, onSave, onClose, onRemove }: PracticeFor
                 style={styles.remove}>
                 <ThemedText tone="danger" style={[styles.buttonLabel, styles.error]}>
                   {isConfirmingRemoval
-                    ? 'Toque de novo para remover a prática e as marcações dela'
-                    : 'Remover do plano'}
+                    ? t('Toque de novo para remover a prática e as marcações dela')
+                    : t('Remover do plano')}
                 </ThemedText>
               </Pressable>
             ) : null}

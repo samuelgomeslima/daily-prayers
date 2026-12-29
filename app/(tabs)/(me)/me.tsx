@@ -4,48 +4,50 @@ import { Screen } from '@/components/ui/screen';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { ANDROID_TEST } from '@/constants/android-test';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 
 export default function MeScreen() {
+  const { t } = useLanguage();
   const { user } = useAuth();
 
   return (
-    <Screen title="Meu espaço">
+    <Screen title={t('Meu espaço')}>
       <RowGroup>
         <LinkRow
           icon="person.crop.circle.fill"
-          title="Minha conta"
-          description={user?.email ?? 'Entre para salvar o que você marca e anota'}
+          title={t('Minha conta')}
+          description={user?.email ?? t('Entre para salvar o que você marca e anota')}
           href="/account"
         />
         <LinkRow
           icon="square.and.pencil"
-          title="Anotações"
-          description="Inspirações, intenções e lembretes"
+          title={t('Anotações')}
+          description={t('Inspirações, intenções e lembretes')}
           href="/notes"
         />
         <LinkRow
           icon="calendar"
-          title="Retrospectiva do mês"
-          description="Suas orações, terços e missas em poucas linhas"
+          title={t('Retrospectiva do mês')}
+          description={t('Suas orações, terços e missas em poucas linhas')}
           href="/month-review"
         />
         <LinkRow
           icon="gearshape.fill"
-          title="Configurações"
-          description="Tema claro ou escuro"
+          title={t('Configurações')}
+          description={t('Idioma, tema claro ou escuro e lembretes')}
           href="/settings"
         />
         <LinkRow
           icon="info.circle.fill"
-          title="Privacidade"
-          description="Que dados o app guarda e como apagá-los"
+          title={t('Privacidade')}
+          description={t('Que dados o app guarda e como apagá-los')}
           href="/privacy"
         />
         {Platform.OS === 'web' && ANDROID_TEST.groupUrl ? (
           <LinkRow
             icon="heart.fill"
-            title="Teste o Santificai-vos no Android"
-            description="Ajude o app a chegar ao Google Play"
+            title={t('Teste o Santificai-vos no Android')}
+            description={t('Ajude o app a chegar ao Google Play')}
             href="/testers"
           />
         ) : null}

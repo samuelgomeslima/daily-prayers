@@ -1,7 +1,16 @@
 const { describe, it, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 
-const { NOT_FOUND, askModel, buildMessages, needsHelp, withSources } = require('../doctrine');
+const { CRISIS_ANSWERS, needsHelp } = require('../crisis');
+const {
+  NOT_FOUND,
+  NOT_FOUND_ANSWERS,
+  askModel,
+  buildMessages,
+  translatePassages,
+  withSources,
+} = require('../doctrine');
+const { LANGUAGE_NAMES } = require('../language');
 const { createLibrary, readDocuments } = require('../library');
 
 const library = createLibrary([
@@ -108,12 +117,62 @@ describe('askModel', () => {
   });
 });
 
+describe('in another language', () => {
+  const originalFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+  const answerWith = (content) => {
+    global.fetch = async () => Response.json({ choices: [{ message: { content } }] });
+  };
+  const passages = [
+    { title: 'A', ref: 'pergunta 1', text: 'Um texto.', note: 'Hoje é uma hora.' },
+    { title: 'B', ref: 'pergunta 2', text: 'Outro.' },
+  ];
+
+  it('asks for the language and says in it that nothing was found', async () => {
+    assert.match(buildMessages('Why?', passages, 'en-US')[0].content, /Responda em inglês/);
+    answerWith(NOT_FOUND);
+    assert.equal((await askModel('Why?', passages, 'key', 'en-US')).answer, NOT_FOUND_ANSWERS['en-US']);
+  });
+
+  it('translates the passages and never loses a note', async () => {
+    answerWith(JSON.stringify({
+      passages: [{ ref: 'question 1', text: 'A text.', note: '' }, { ref: 'question 2', text: 'Another.', note: '' }],
+    }));
+    assert.deepEqual(await translatePassages(passages, 'en-US', 'key'), [
+      { title: 'A', ref: 'question 1', text: 'A text.', note: 'Hoje é uma hora.' },
+      { title: 'B', ref: 'question 2', text: 'Another.', note: undefined },
+    ]);
+  });
+
+  it('refuses a translation without all the passages', async () => {
+    answerWith(JSON.stringify({ passages: [{ ref: 'question 1', text: 'A text.', note: '' }] }));
+    await assert.rejects(translatePassages(passages, 'en-US', 'key'));
+  });
+});
+
 describe('needsHelp', () => {
   it('recognizes someone who may be in danger', () => {
     for (const question of ['Suicídio é pecado?', 'não quero mais viver', 'Penso em tirar a própria vida']) {
       assert.ok(needsHelp(question), question);
     }
-    assert.ok(!needsHelp('Como viver melhor a missa?'));
+    for (const question of [
+      'I want to die', "I don't want to live anymore", 'is suicide a sin?', 'I keep cutting myself',
+      'Voglio morire', 'non voglio più vivere', 'penso di uccidermi', 'vorrei togliermi la vita',
+    ]) {
+      assert.ok(needsHelp(question), question);
+    }
+    for (const question of [
+      'Como viver melhor a missa?', 'How do I live the Mass better?', 'Why did Jesus die?',
+      'Perché Gesù è morto?', 'Come vivere meglio la Messa?',
+    ]) {
+      assert.ok(!needsHelp(question), question);
+    }
+  });
+
+  it('has an answer in every language', () => {
+    assert.deepEqual(Object.keys(CRISIS_ANSWERS), Object.keys(LANGUAGE_NAMES));
   });
 });
 

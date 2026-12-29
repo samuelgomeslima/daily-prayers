@@ -7,11 +7,13 @@ import { ThemedView } from '@/components/themed-view';
 import { ROSARY_COUNTERS } from '@/constants/rosary-sequences';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import type { RosaryCounter } from '@/hooks/use-rosary-counter';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { type RosaryCount, UNKNOWN_CHAPLET } from '@/utils/rosary-counters';
 
 export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
+  const { t } = useLanguage();
   const { isInitializing } = useAuth();
   const [isBusy, setIsBusy] = useState(false);
   const accentColor = useThemeColor({}, 'tint');
@@ -35,43 +37,39 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
       style={[styles.card, { borderColor }]}
       lightColor={Colors.light.surface}
       darkColor={Colors.dark.surface}>
-      <ThemedText type="subtitle" style={styles.title}>
-        Meus terços
-      </ThemedText>
+      <ThemedText type="subtitle" style={styles.title}>{t('Meus terços')}</ThemedText>
 
       {isInitializing && !counter.isSignedIn ? null : !counter.isSignedIn ? (
         <>
-          <ThemedText style={styles.text}>
-            Entre na sua conta para guardar cada terço rezado e acompanhar o seu total.
-          </ThemedText>
+          <ThemedText style={styles.text}>{t('Entre na sua conta para guardar cada terço rezado e acompanhar o seu total.')}</ThemedText>
           <Link withAnchor href="/account" asChild>
             <Pressable
               accessibilityRole="button"
               style={StyleSheet.flatten([styles.button, { backgroundColor: accentColor }])}>
-              <ThemedText tone="onTint" style={styles.buttonLabel}>Entrar ou criar conta</ThemedText>
+              <ThemedText tone="onTint" style={styles.buttonLabel}>{t('Entrar ou criar conta')}</ThemedText>
             </Pressable>
           </Link>
         </>
       ) : (
         <>
           <View style={styles.stats}>
-            <Stat label="Hoje" value={show(stats?.all.today)} color={accentColor} />
-            <Stat label="Este mês" value={show(stats?.all.thisMonth)} color={accentColor} />
-            <Stat label="Total" value={show(stats?.all.total)} color={accentColor} />
+            <Stat label={t('Hoje')} value={show(stats?.all.today)} color={accentColor} />
+            <Stat label={t('Este mês')} value={show(stats?.all.thisMonth)} color={accentColor} />
+            <Stat label={t('Total')} value={show(stats?.all.total)} color={accentColor} />
           </View>
 
           {counter.hasError ? (
             <View style={styles.row}>
               <ThemedText accessibilityRole="alert" style={[styles.text, styles.flex]}>
                 {counter.hasPending
-                  ? 'Sem conexão. Seus terços estão guardados neste aparelho e serão enviados depois.'
-                  : 'Não foi possível atualizar o contador.'}
+                  ? t('Sem conexão. Seus terços estão guardados neste aparelho e serão enviados depois.')
+                  : t('Não foi possível atualizar o contador.')}
               </ThemedText>
               <Pressable
                 accessibilityRole="button"
                 disabled={isBusy}
                 onPress={() => perform(() => counter.retry())}>
-                <ThemedText style={[styles.link, { color: accentColor }]}>Tentar de novo</ThemedText>
+                <ThemedText style={[styles.link, { color: accentColor }]}>{t('Tentar de novo')}</ThemedText>
               </Pressable>
             </View>
           ) : null}
@@ -80,14 +78,14 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
             {ROSARY_COUNTERS.map(({ id, name }) => (
               <CounterRow
                 key={id}
-                name={name}
+                name={t(name)}
                 count={stats ? (stats.byCounter[id] ?? NO_COUNT) : null}
                 disabled={isBusy}
                 onAdd={() => perform(() => counter.record(id))}
               />
             ))}
             {stats?.byCounter[UNKNOWN_CHAPLET] ? (
-              <CounterRow name="Sem tipo informado" count={stats.byCounter[UNKNOWN_CHAPLET]} />
+              <CounterRow name={t('Sem tipo informado')} count={stats.byCounter[UNKNOWN_CHAPLET]} />
             ) : null}
           </View>
 
@@ -96,16 +94,11 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
               accessibilityRole="button"
               disabled={isBusy}
               onPress={() => perform(counter.undoLast)}>
-              <ThemedText style={[styles.link, styles.center, { color: accentColor }]}>
-                Desfazer último registro
-              </ThemedText>
+              <ThemedText style={[styles.link, styles.center, { color: accentColor }]}>{t('Desfazer último registro')}</ThemedText>
             </Pressable>
           ) : null}
 
-          <ThemedText style={styles.hint}>
-            Os terços concluídos aqui no app entram no contador certo e marcam a prática do seu
-            plano de vida sozinhos. Para os que rezou fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.
-          </ThemedText>
+          <ThemedText style={styles.hint}>{t('Os terços concluídos aqui no app entram no contador certo e marcam a prática do seu plano de vida sozinhos. Para os que rezou fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.')}</ThemedText>
         </>
       )}
     </ThemedView>
@@ -124,15 +117,16 @@ type CounterRowProps = {
 
 /** The counter of one kind of chaplet, with a button to add one prayed outside the app. */
 function CounterRow({ name, count, disabled, onAdd }: CounterRowProps) {
+  const { t } = useLanguage();
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
-  const details = count ? `Hoje ${count.today} · Este mês ${count.thisMonth}` : ' ';
+  const details = count ? t('Hoje {today} · Este mês {thisMonth}', { today: count.today, thisMonth: count.thisMonth }) : ' ';
 
   return (
     <View style={[styles.counter, { borderTopColor: borderColor }]}>
       <View
         accessible
-        accessibilityLabel={count ? `${name}: ${details} · Total ${count.total}` : name}
+        accessibilityLabel={count ? t('{name}: {details} · Total {total}', { name, details, total: count.total }) : name}
         style={styles.counterMain}>
         <View style={styles.flex}>
           <ThemedText style={styles.counterName}>{name}</ThemedText>
@@ -145,7 +139,7 @@ function CounterRow({ name, count, disabled, onAdd }: CounterRowProps) {
       {onAdd ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Registrar: ${name}`}
+          accessibilityLabel={t('Registrar: {name}', { name })}
           disabled={disabled}
           onPress={onAdd}
           style={({ pressed }) => [

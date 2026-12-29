@@ -1,7 +1,14 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
-const { CRISIS_ANSWER, NOT_FOUND, askModel, needsHelp } = require('../lib/doctrine');
+const { CRISIS_ANSWERS, needsHelp } = require('../lib/crisis');
+const {
+  NOT_FOUND_ANSWERS,
+  askModel,
+  translatePassages,
+  translateQuestion,
+} = require('../lib/doctrine');
+const { DEFAULT_LANGUAGE, readLanguage } = require('../lib/language');
 const { createLibrary, readDocuments } = require('../lib/library');
 
 const MAX_QUESTION_LENGTH = 1000;
@@ -11,6 +18,32 @@ const getLibrary = () => (library ??= createLibrary(readDocuments()));
 
 function errorResponse(status, message) {
   return { status, jsonBody: { error: { message } } };
+}
+
+const notFound = (language) => ({ found: false, answer: NOT_FOUND_ANSWERS[language], sources: [] });
+
+/** The library is in Portuguese: the question goes to it, and its passages come back. */
+async function answerInOtherLanguage(question, language, apiKey, context) {
+  const passages = getLibrary().search(await translateQuestion(question, apiKey));
+
+  if (passages.length === 0) {
+    return notFound(language);
+  }
+
+  const answer = await askModel(question, passages, apiKey, language);
+
+  if (!answer.found) {
+    return answer;
+  }
+
+  try {
+    const sources = await translatePassages(answer.sources, language, apiKey);
+    return { ...answer, sources, isTranslated: true };
+  } catch (error) {
+    // The answer is still good with its passages in Portuguese.
+    context.warn('Failed to translate the passages.', error);
+    return answer;
+  }
 }
 
 app.http('doctrine-library', {
@@ -29,6 +62,7 @@ app.http('doctrine', {
   authLevel: 'anonymous',
   route: 'doctrine',
   handler: async (request, context) => {
+    const language = readLanguage(request);
     const body = await request.json().catch(() => null);
     const question = typeof body?.question === 'string' ? body.question.trim() : '';
 
@@ -37,7 +71,7 @@ app.http('doctrine', {
     }
 
     if (needsHelp(question)) {
-      return { status: 200, jsonBody: { found: false, answer: CRISIS_ANSWER, sources: [] } };
+      return { status: 200, jsonBody: { found: false, answer: CRISIS_ANSWERS[language], sources: [] } };
     }
 
     const apiKey = process.env.GROQ_API_KEY;
@@ -47,10 +81,12 @@ app.http('doctrine', {
       return errorResponse(503, 'A busca nos documentos ainda não está configurada no servidor.');
     }
 
-    const passages = getLibrary().search(question);
+    const isPortuguese = language === DEFAULT_LANGUAGE;
+    // Without passages there is nothing to ask, and the person keeps the request of the day.
+    const passages = isPortuguese ? getLibrary().search(question) : [];
 
-    if (passages.length === 0) {
-      return { status: 200, jsonBody: { found: false, answer: NOT_FOUND, sources: [] } };
+    if (isPortuguese && passages.length === 0) {
+      return { status: 200, jsonBody: notFound(language) };
     }
 
     const refusal = await authorizeAiRequest(request, context);
@@ -60,7 +96,12 @@ app.http('doctrine', {
     }
 
     try {
-      return { status: 200, jsonBody: await askModel(question, passages, apiKey) };
+      return {
+        status: 200,
+        jsonBody: isPortuguese
+          ? await askModel(question, passages, apiKey)
+          : await answerInOtherLanguage(question, language, apiKey, context),
+      };
     } catch (error) {
       context.error('Failed to answer from the library.', error);
       return error.status === 429

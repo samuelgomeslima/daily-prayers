@@ -18,17 +18,17 @@ import {
 } from '@/constants/life-plan';
 import { Colors } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useDayPlan } from '@/hooks/use-day-plan';
 import { usePalette } from '@/hooks/use-palette';
 import { createId } from '@/hooks/use-rosary-counter';
-import {
-  describeSchedule,
-  formatDay,
-  type Practice,
-} from '@/utils/life-plan';
+import { translate } from '@/utils/i18n';
+import { formatDay, LANGUAGES } from '@/utils/languages';
+import { describeSchedule, type Practice } from '@/utils/life-plan';
 import type { ReviewedChange } from '@/utils/plan-changes';
 
 export default function LifePlanScreen() {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const devotion = useDevotion();
   const { isReady, today, practices } = devotion;
@@ -50,7 +50,10 @@ export default function LifePlanScreen() {
   }
 
   const titles = new Set(practices.map((practice) => practice.title.toLowerCase()));
-  const suggestions = SUGGESTED_PRACTICES.filter(({ title }) => !titles.has(title.toLowerCase()));
+  // The plan keeps the titles in the language in which they were added.
+  const suggestions = SUGGESTED_PRACTICES.filter(({ title }) =>
+    LANGUAGES.every(({ value }) => !titles.has(translate(value, title).toLowerCase())),
+  ).map((suggestion) => ({ ...suggestion, title: t(suggestion.title) }));
 
   const add = (values: PracticeValues) =>
     void devotion.savePractice({ ...values, id: createId(), created_at: new Date().toISOString() });
@@ -104,10 +107,7 @@ export default function LifePlanScreen() {
         <DevotionNotice />
 
         {practices.length === 0 ? (
-          <ThemedText style={styles.intro}>
-            Monte o seu plano: escolha entre as sugestões abaixo, crie as suas próprias orações,
-            leituras e compromissos, ou conte a sua rotina para a IA sugerir um começo.
-          </ThemedText>
+          <ThemedText style={styles.intro}>{t('Monte o seu plano: escolha entre as sugestões abaixo, crie as suas próprias orações, leituras e compromissos, ou conte a sua rotina para a IA sugerir um começo.')}</ThemedText>
         ) : (
           <ThemedView
             style={[styles.card, { borderColor: palette.border }]}
@@ -120,18 +120,20 @@ export default function LifePlanScreen() {
               isMarked={plan.isMarkedOn}
             />
             <ThemedText style={styles.summary}>
-              {day === today ? 'Hoje' : formatDay(day)}:{' '}
+              {day === today ? t('Hoje') : formatDay(day, language)}:{' '}
               {dueToday.length === 0
-                ? 'nada programado para este dia.'
-                : `${doneCount} de ${dueToday.length} ${dueToday.length === 1 ? 'cumprida' : 'cumpridas'}.`}
+                ? t('nada programado para este dia.')
+                : dueToday.length === 1
+                  ? t('{done} de {count} cumprida.', { done: doneCount, count: 1 })
+                  : t('{done} de {count} cumpridas.', { done: doneCount, count: dueToday.length })}
             </ThemedText>
           </ThemedView>
         )}
 
-        {renderGroup(day === today ? 'Para hoje' : 'Para este dia', dueToday)}
-        {renderGroup('Uma vez nesta semana', thisWeek)}
-        {renderGroup('Uma vez neste mês', thisMonth)}
-        {renderGroup('Em outros dias', otherDays, false)}
+        {renderGroup(day === today ? t('Para hoje') : t('Para este dia'), dueToday)}
+        {renderGroup(t('Uma vez nesta semana'), thisWeek)}
+        {renderGroup(t('Uma vez neste mês'), thisMonth)}
+        {renderGroup(t('Em outros dias'), otherDays, false)}
 
         <Pressable
           accessibilityRole="button"
@@ -141,28 +143,24 @@ export default function LifePlanScreen() {
             { backgroundColor: palette.tint },
             pressed && styles.dimmed,
           ]}>
-          <ThemedText tone="onTint" style={styles.addButtonLabel}>Adicionar prática</ThemedText>
+          <ThemedText tone="onTint" style={styles.addButtonLabel}>{t('Adicionar prática')}</ThemedText>
         </Pressable>
         <Button
           variant="outline"
-          label={practices.length === 0 ? 'Montar o plano com a IA' : 'Atualizar o plano com a IA'}
+          label={practices.length === 0 ? t('Montar o plano com a IA') : t('Atualizar o plano com a IA')}
           onPress={() => setIsAssistantOpen(true)}
         />
 
         {suggestions.length > 0 ? (
           <View style={styles.group}>
-            <ThemedText type="subtitle" style={styles.groupTitle}>
-              Sugestões
-            </ThemedText>
-            <ThemedText style={styles.hint}>
-              Toque para incluir no plano. Depois você pode mudar o dia e o horário.
-            </ThemedText>
+            <ThemedText type="subtitle" style={styles.groupTitle}>{t('Sugestões')}</ThemedText>
+            <ThemedText style={styles.hint}>{t('Toque para incluir no plano. Depois você pode mudar o dia e o horário.')}</ThemedText>
             <View style={styles.suggestions}>
               {suggestions.map((suggestion) => (
                 <Pressable
                   key={suggestion.title}
                   accessibilityRole="button"
-                  accessibilityLabel={`Incluir ${suggestion.title}`}
+                  accessibilityLabel={t('Incluir {title}', { title: suggestion.title })}
                   onPress={() => add(suggestion)}
                   style={({ pressed }) => [
                     styles.suggestion,
@@ -213,13 +211,14 @@ type PracticeRowProps = {
 };
 
 function PracticeRow({ practice, day, marks, onToggle, onEdit }: PracticeRowProps) {
+  const { language, t } = useLanguage();
   const palette = usePalette();
   const isDone = marks.length > 0;
   const doneOnOtherDay = isDone && !marks.includes(day);
   const details = [
     practice.time_of_day,
-    CATEGORY_LABELS[practice.category],
-    describeSchedule(practice),
+    t(CATEGORY_LABELS[practice.category]),
+    describeSchedule(practice, language, t),
   ].filter(Boolean);
 
   const text = (
@@ -230,9 +229,7 @@ function PracticeRow({ practice, day, marks, onToggle, onEdit }: PracticeRowProp
         <ThemedText style={styles.rowDetails}>{practice.description}</ThemedText>
       ) : null}
       {doneOnOtherDay ? (
-        <ThemedText style={[styles.rowDetails, { color: palette.tint }]}>
-          Cumprida em {formatDay(marks[marks.length - 1])}
-        </ThemedText>
+        <ThemedText style={[styles.rowDetails, { color: palette.tint }]}>{t('Cumprida em {day}', { day: formatDay(marks[marks.length - 1], language) })}</ThemedText>
       ) : null}
     </View>
   );
@@ -261,7 +258,7 @@ function PracticeRow({ practice, day, marks, onToggle, onEdit }: PracticeRowProp
       )}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Editar ${practice.title}`}
+        accessibilityLabel={t('Editar {title}', { title: practice.title })}
         onPress={onEdit}
         style={styles.editButton}>
         <IconSymbol name="square.and.pencil" size={22} color={palette.icon} />

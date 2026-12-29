@@ -6,6 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
 import { useAiConsent } from '@/contexts/ai-consent-context';
+import { useLanguage } from '@/contexts/language-context';
 import { resolveApiBaseUrl } from '@/utils/api-endpoint';
 
 // Opens apart, because the question may be over a window that covers the other screens.
@@ -21,6 +22,7 @@ type AiConsentProps = {
 
 /** Everything that sends something to the AI goes inside, and appears once the person agrees. */
 export function AiConsent({ sends, label, children }: AiConsentProps) {
+  const { t } = useLanguage();
   const { hasConsent, allow } = useAiConsent();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -34,16 +36,13 @@ export function AiConsent({ sends, label, children }: AiConsentProps) {
 
   return (
     <View style={styles.container}>
-      <ThemedText style={styles.title}>Permitir o uso da IA?</ThemedText>
-      <ThemedText style={styles.text}>
-        A IA é da Groq, uma empresa dos Estados Unidos. {sends} O app não envia seu nome nem seu
-        e-mail. Você pode mudar de ideia em Configurações.
-      </ThemedText>
+      <ThemedText style={styles.title}>{t('Permitir o uso da IA?')}</ThemedText>
+      <ThemedText style={styles.text}>{t('A IA é da Groq, uma empresa dos Estados Unidos. {sends} O app não envia seu nome nem seu e-mail. Você pode mudar de ideia em Configurações.', { sends })}</ThemedText>
       <ExternalLink href={POLICY_URL as '/privacy'} accessibilityRole="link">
-        <ThemedText type="link">Ler a política de privacidade</ThemedText>
+        <ThemedText type="link">{t('Ler a política de privacidade')}</ThemedText>
       </ExternalLink>
-      <Button label="Permitir" onPress={allow} />
-      {label ? <Button variant="outline" label="Agora não" onPress={() => setIsOpen(false)} /> : null}
+      <Button label={t('Permitir')} onPress={allow} />
+      {label ? <Button variant="outline" label={t('Agora não')} onPress={() => setIsOpen(false)} /> : null}
     </View>
   );
 }

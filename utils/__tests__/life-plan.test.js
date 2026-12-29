@@ -15,7 +15,10 @@ function load(name) {
   return loaded.exports;
 }
 
-const plan = load('life-plan.ts');
+const { loadTs } = require('./load-ts');
+
+const plan = loadTs('utils/life-plan.ts');
+const { translatorFor } = loadTs('utils/i18n.ts');
 const sync = load('devotion-sync.ts');
 
 const daily = { frequency: 'daily', weekdays: [] };
@@ -24,6 +27,17 @@ const monthly = { frequency: 'monthly', weekdays: [] };
 const sunday = { frequency: 'weekly', weekdays: [0] };
 
 describe('life plan schedule', () => {
+  it('describes the schedule in each language', () => {
+    const describeIn = (language, practice) =>
+      plan.describeSchedule(practice, language, translatorFor(language));
+    const practice = { frequency: 'weekly', weekdays: [1, 3] };
+    assert.match(describeIn('pt-BR', practice), /seg\., qua\./);
+    assert.match(describeIn('en-US', practice), /Mon, Wed/);
+    assert.match(describeIn('it-IT', practice), /lun, mer/);
+    assert.equal(describeIn('en-US', daily), 'Every day');
+    assert.equal(describeIn('it-IT', monthly), 'Una volta al mese');
+  });
+
   it('knows which practices are due on a day', () => {
     // 2026-12-27 is a Sunday.
     assert.equal(plan.isDueOn(sunday, '2026-12-27'), true);

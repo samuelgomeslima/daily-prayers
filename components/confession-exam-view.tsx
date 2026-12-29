@@ -4,15 +4,16 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { bilingualPrayers } from '@/constants/bilingual-prayers';
 import { EXAM_GUIDANCE, EXAM_SECTIONS, type ExamSection } from '@/constants/confession-exam';
+import { findPrayer } from '@/constants/prayers';
 import { Colors, Fonts } from '@/constants/theme';
+import { useLanguage } from '@/contexts/language-context';
 import type { ConfessionExam } from '@/hooks/use-confession-exam';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
-const HOLY_SPIRIT_PRAYER = bilingualPrayers.find((prayer) => prayer.title === 'Vinde, Espírito Santo');
-
 export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
+  const { language, t } = useLanguage();
+  const holySpiritPrayer = findPrayer('vem-espirito-santo', language);
   const [openId, setOpenId] = useState<string | null>(null);
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
   const accentColor = useThemeColor({}, 'tint');
@@ -29,23 +30,20 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
 
   return (
     <>
-      <Card title="Prepare o coração">
+      <Card title={t('Prepare o coração')}>
         {EXAM_GUIDANCE.map((text) => (
           <ThemedText key={text} style={styles.text}>
-            {text}
+            {t(text)}
           </ThemedText>
         ))}
-        {HOLY_SPIRIT_PRAYER ? (
+        {holySpiritPrayer ? (
           <ThemedText style={[styles.prayer, { borderLeftColor: accentColor }]}>
-            {HOLY_SPIRIT_PRAYER.portuguese}
+            {holySpiritPrayer.text}
           </ThemedText>
         ) : null}
       </Card>
 
-      <ThemedText style={styles.hint}>
-        O que você marca e escreve aqui fica somente neste aparelho e não vai para a sua conta. Em um
-        aparelho compartilhado, apague ao terminar.
-      </ThemedText>
+      <ThemedText style={styles.hint}>{t('O que você marca e escreve aqui fica somente neste aparelho e não vai para a sua conta. Em um aparelho compartilhado, apague ao terminar.')}</ThemedText>
 
       {EXAM_SECTIONS.map((section) => (
         <SectionCard
@@ -59,19 +57,19 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
         />
       ))}
 
-      <Card title="Minha lista para a confissão">
+      <Card title={t('Minha lista para a confissão')}>
         {summary.length === 0 ? (
-          <ThemedText style={styles.text}>O que você marcar no exame aparece aqui.</ThemedText>
+          <ThemedText style={styles.text}>{t('O que você marcar no exame aparece aqui.')}</ThemedText>
         ) : (
           summary.map((question) => (
             <ThemedText key={question.id} style={styles.text}>
-              • {question.text}
+              • {t(question.text)}
             </ThemedText>
           ))
         )}
         <TextInput
-          accessibilityLabel="Outras coisas que quero confessar"
-          placeholder="Outras coisas que quero confessar"
+          accessibilityLabel={t('Outras coisas que quero confessar')}
+          placeholder={t('Outras coisas que quero confessar')}
           placeholderTextColor={placeholderColor}
           value={exam.note}
           onChangeText={exam.setNote}
@@ -81,16 +79,14 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
           style={[styles.input, { borderColor, color: textColor }]}
         />
         {exam.hasError ? (
-          <ThemedText accessibilityRole="alert" style={styles.text}>
-            Não foi possível guardar o exame neste aparelho. Ele pode se perder ao fechar o app.
-          </ThemedText>
+          <ThemedText accessibilityRole="alert" style={styles.text}>{t('Não foi possível guardar o exame neste aparelho. Ele pode se perder ao fechar o app.')}</ThemedText>
         ) : null}
         {!hasAnything ? null : isConfirmingClear ? (
           <View style={styles.row}>
-            <ThemedText style={styles.flex}>Apagar tudo?</ThemedText>
-            <TextButton label="Cancelar" color={accentColor} onPress={() => setIsConfirmingClear(false)} />
+            <ThemedText style={styles.flex}>{t('Apagar tudo?')}</ThemedText>
+            <TextButton label={t('Cancelar')} color={accentColor} onPress={() => setIsConfirmingClear(false)} />
             <TextButton
-              label="Apagar"
+              label={t('Apagar')}
               color={dangerColor}
               onPress={() => {
                 exam.clear();
@@ -100,7 +96,7 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
           </View>
         ) : (
           <TextButton
-            label="Apagar meu exame"
+            label={t('Apagar meu exame')}
             color={accentColor}
             onPress={() => setIsConfirmingClear(true)}
           />
@@ -120,6 +116,7 @@ type SectionCardProps = {
 };
 
 function SectionCard(props: SectionCardProps) {
+  const { t } = useLanguage();
   const { section, marked, isOpen, isDisabled, onToggleOpen, onToggleQuestion } = props;
   const accentColor = useThemeColor({}, 'tint');
   const borderColor = useThemeColor({}, 'border');
@@ -136,12 +133,12 @@ function SectionCard(props: SectionCardProps) {
         onPress={onToggleOpen}
         style={styles.row}>
         <View style={styles.flex}>
-          <ThemedText type="defaultSemiBold">{section.title}</ThemedText>
-          <ThemedText style={styles.hint}>{section.subtitle}</ThemedText>
+          <ThemedText type="defaultSemiBold">{t(section.title)}</ThemedText>
+          <ThemedText style={styles.hint}>{t(section.subtitle)}</ThemedText>
         </View>
         {count > 0 ? (
           <ThemedText style={{ color: accentColor }}>
-            {count === 1 ? '1 marcada' : `${count} marcadas`}
+            {count === 1 ? '1 marcada' : t('{count} marcadas', { count })}
           </ThemedText>
         ) : null}
         <IconSymbol
@@ -170,7 +167,7 @@ function SectionCard(props: SectionCardProps) {
                   ]}>
                   {isMarked ? <ThemedText tone="onTint" style={styles.check}>✓</ThemedText> : null}
                 </View>
-                <ThemedText style={[styles.text, styles.flex]}>{question.text}</ThemedText>
+                <ThemedText style={[styles.text, styles.flex]}>{t(question.text)}</ThemedText>
               </Pressable>
             );
           })

@@ -45,4 +45,23 @@ describe('searchNotes', () => {
       assert.equal(searchNotes([{ title: '', content }], query, []).length, 1, query);
     }
   });
+
+  it('brings the forms of a word together in English and in Italian', () => {
+    const find = (content, query, language) =>
+      searchNotes([{ title: '', content }], query, [], language).length;
+    for (const [content, query] of [
+      ['I prayed with the children', 'praying'],
+      ['A peaceful morning', 'peace'],
+      ['So much happiness', 'happy'],
+    ]) {
+      assert.equal(find(content, query, 'en-US'), 1, query);
+    }
+    for (const [content, query] of [
+      ['Ho pregato con i figli', 'pregare'],
+      ['Sono grata a Dio', 'grato'],
+    ]) {
+      assert.equal(find(content, query, 'it-IT'), 1, query);
+    }
+    assert.equal(find('The weather', 'what did I write about the rosary?', 'en-US'), 0);
+  });
 });

@@ -1,8 +1,9 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
-const { CRISIS_ANSWER, needsHelp } = require('../lib/doctrine');
+const { CRISIS_ANSWERS, needsHelp } = require('../lib/crisis');
 const { chat } = require('../lib/groq');
+const { readLanguage } = require('../lib/language');
 const { buildMessages, parseTerms } = require('../lib/notes-search');
 
 const MAX_QUERY_LENGTH = 200;
@@ -21,6 +22,7 @@ app.http('notes-search', {
   authLevel: 'anonymous',
   route: 'notes-search',
   handler: async (request, context) => {
+    const language = readLanguage(request);
     const body = await request.json().catch(() => null);
     const query = typeof body?.query === 'string' ? body.query.trim() : '';
 
@@ -29,7 +31,7 @@ app.http('notes-search', {
     }
 
     if (needsHelp(query)) {
-      return { status: 200, jsonBody: { terms: [], help: CRISIS_ANSWER } };
+      return { status: 200, jsonBody: { terms: [], help: CRISIS_ANSWERS[language] } };
     }
 
     const apiKey = process.env.GROQ_API_KEY;
@@ -47,7 +49,7 @@ app.http('notes-search', {
 
     try {
       const answer = await chat(
-        { messages: buildMessages(query), max_completion_tokens: MAX_COMPLETION_TOKENS },
+        { messages: buildMessages(query, language), max_completion_tokens: MAX_COMPLETION_TOKENS },
         apiKey,
       );
       return { status: 200, jsonBody: { terms: parseTerms(answer) } };

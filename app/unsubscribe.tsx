@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { CONTENT_WIDTH, spacing } from '@/constants/spacing';
+import { useLanguage } from '@/contexts/language-context';
 import { getSupabase } from '@/utils/supabase';
 
 /**
@@ -12,6 +13,7 @@ import { getSupabase } from '@/utils/supabase';
  * because some e-mail services open every link of a message by themselves.
  */
 export default function UnsubscribeScreen() {
+  const { t } = useLanguage();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [status, setStatus] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
 
@@ -32,32 +34,24 @@ export default function UnsubscribeScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: 'Lembretes por e-mail' }} />
-      <ThemedText type="subtitle" accessibilityRole="header">
-        Parar de receber o lembrete mensal?
-      </ThemedText>
+      <Stack.Screen options={{ title: t('Lembretes por e-mail') }} />
+      <ThemedText type="subtitle" accessibilityRole="header">{t('Parar de receber o lembrete mensal?')}</ThemedText>
       {status === 'done' ? (
-        <ThemedText accessibilityLiveRegion="polite">
-          Pronto, você não vai mais receber esses e-mails. Para voltar a receber, ative a opção em
-          Configurações.
-        </ThemedText>
+        <ThemedText accessibilityLiveRegion="polite">{t('Pronto, você não vai mais receber esses e-mails. Para voltar a receber, ative a opção em Configurações.')}</ThemedText>
       ) : (
         <>
-          <ThemedText>Suas datas de confissão continuam salvas na sua conta.</ThemedText>
+          <ThemedText>{t('Suas datas de confissão continuam salvas na sua conta.')}</ThemedText>
           {status === 'error' ? (
-            <ThemedText accessibilityRole="alert" tone="danger">
-              Não foi possível cancelar. Abra o link do e-mail de novo ou desative a opção em
-              Configurações.
-            </ThemedText>
+            <ThemedText accessibilityRole="alert" tone="danger">{t('Não foi possível cancelar. Abra o link do e-mail de novo ou desative a opção em Configurações.')}</ThemedText>
           ) : null}
           <Button
-            label={status === 'busy' ? 'Cancelando…' : 'Parar os e-mails'}
+            label={status === 'busy' ? t('Cancelando…') : t('Parar os e-mails')}
             onPress={() => void stop()}
           />
         </>
       )}
       <Link href="/">
-        <ThemedText type="link">Ir para o app</ThemedText>
+        <ThemedText type="link">{t('Ir para o app')}</ThemedText>
       </Link>
     </ScrollView>
   );

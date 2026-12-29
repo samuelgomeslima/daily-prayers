@@ -7,17 +7,13 @@ import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
+import { useLanguage } from '@/contexts/language-context';
 import { useThemeColor } from '@/hooks/use-theme-color';
-import {
-  formatDay,
-  fromDayKey,
-  MONTH_NAMES,
-  monthWeeks,
-  WEEKDAY_LETTERS,
-  WEEKDAY_NAMES,
-} from '@/utils/life-plan';
+import { capitalize, formatDate, formatDay, formatMonth, WEEKDAY_LETTERS } from '@/utils/languages';
+import { fromDayKey, monthWeeks } from '@/utils/life-plan';
 
 export default function MassScreen() {
+  const { language, t } = useLanguage();
   const { isReady, today, massDays, setMass } = useDevotion();
   const accentColor = useThemeColor({}, 'tint');
   const onTintColor = useThemeColor({}, 'onTint');
@@ -49,16 +45,21 @@ export default function MassScreen() {
         lightColor={Colors.light.surface}
         darkColor={Colors.dark.surface}>
         <View style={styles.stats}>
-          <Stat label="Este mês" value={countSince(today.slice(0, 7))} color={accentColor} />
-          <Stat label="Este ano" value={countSince(today.slice(0, 4))} color={accentColor} />
-          <Stat label="Total" value={massDays.length} color={accentColor} />
+          <Stat label={t('Este mês')} value={countSince(today.slice(0, 7))} color={accentColor} />
+          <Stat label={t('Este ano')} value={countSince(today.slice(0, 4))} color={accentColor} />
+          <Stat label={t('Total')} value={massDays.length} color={accentColor} />
         </View>
         <ThemedText style={styles.center}>
           {lastDay
-            ? `Última missa: ${lastDay === today ? 'hoje' : formatDay(lastDay)}${
-                lastDay.slice(0, 4) === today.slice(0, 4) ? '' : ` de ${lastDay.slice(0, 4)}`
-              }`
-            : 'Nenhuma missa marcada ainda.'}
+            ? t('Última missa: {day}', {
+                day:
+                  lastDay === today
+                    ? t('hoje')
+                    : lastDay.slice(0, 4) === today.slice(0, 4)
+                      ? formatDay(lastDay, language)
+                      : formatDate(lastDay, language),
+              })
+            : t('Nenhuma missa marcada ainda.')}
         </ThemedText>
         <Pressable
           accessibilityRole="button"
@@ -70,7 +71,7 @@ export default function MassScreen() {
             pressed && styles.dimmed,
           ]}>
           <ThemedText style={[styles.buttonLabel, { color: wentToday ? accentColor : onTintColor }]}>
-            {wentToday ? 'Desmarcar a missa de hoje' : 'Fui à missa hoje'}
+            {wentToday ? t('Desmarcar a missa de hoje') : t('Fui à missa hoje')}
           </ThemedText>
         </Pressable>
       </ThemedView>
@@ -82,7 +83,7 @@ export default function MassScreen() {
         <View style={styles.monthHeader}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Mês anterior"
+            accessibilityLabel={t('Mês anterior')}
             hitSlop={8}
             onPress={() => setMonthsBack(monthsBack + 1)}
             style={styles.monthButton}>
@@ -93,12 +94,10 @@ export default function MassScreen() {
               style={{ transform: [{ rotate: '180deg' }] }}
             />
           </Pressable>
-          <ThemedText type="subtitle" style={styles.monthTitle}>
-            {MONTH_NAMES[shown.getMonth()]} de {shown.getFullYear()}
-          </ThemedText>
+          <ThemedText type="subtitle" style={styles.monthTitle}>{capitalize(formatMonth(shown.getFullYear(), shown.getMonth(), language))}</ThemedText>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Próximo mês"
+            accessibilityLabel={t('Próximo mês')}
             hitSlop={8}
             disabled={monthsBack === 0}
             onPress={() => setMonthsBack(monthsBack - 1)}
@@ -108,9 +107,9 @@ export default function MassScreen() {
         </View>
 
         <View style={styles.week}>
-          {WEEKDAY_LETTERS.map((letter, weekday) => (
+          {WEEKDAY_LETTERS[language].map((letter, weekday) => (
             <ThemedText
-              key={WEEKDAY_NAMES[weekday]}
+              key={weekday}
               style={[styles.weekday, weekday === 0 && styles.sunday]}>
               {letter}
             </ThemedText>
@@ -130,7 +129,7 @@ export default function MassScreen() {
                 <View key={weekday} style={styles.cell}>
                   <Pressable
                     accessibilityRole="checkbox"
-                    accessibilityLabel={formatDay(day)}
+                    accessibilityLabel={formatDay(day, language)}
                     aria-checked={went}
                     disabled={isFuture}
                     onPress={() => void setMass(day, !went)}
@@ -154,7 +153,7 @@ export default function MassScreen() {
             })}
           </View>
         ))}
-        <ThemedText style={styles.hint}>Toque em um dia para marcar ou desmarcar a missa.</ThemedText>
+        <ThemedText style={styles.hint}>{t('Toque em um dia para marcar ou desmarcar a missa.')}</ThemedText>
       </ThemedView>
     </ScrollView>
   );

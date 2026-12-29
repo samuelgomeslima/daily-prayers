@@ -1,4 +1,5 @@
 const { callGroq } = require('./groq');
+const { DEFAULT_LANGUAGE } = require('./language');
 
 // The cheapest one at Groq: 0.04 dollars per hour of audio in December 2026.
 const MODEL = 'whisper-large-v3-turbo';
@@ -12,8 +13,14 @@ const HEADER_BYTES = 44;
 const MAX_SECONDS = 180;
 const MAX_BYTES = HEADER_BYTES + MAX_SECONDS * BYTES_PER_SECOND;
 
-const VOCABULARY =
-  'Plano de vida: Santa Missa, terço, Angelus, Laudes, Vésperas, lectio divina, confissão, adoração ao Santíssimo, exame de consciência.';
+const VOCABULARY = {
+  'pt-BR':
+    'Plano de vida: Santa Missa, terço, Angelus, Laudes, Vésperas, lectio divina, confissão, adoração ao Santíssimo, exame de consciência.',
+  'en-US':
+    'Plan of life: Holy Mass, rosary, Divine Mercy Chaplet, Angelus, Lauds, Vespers, lectio divina, confession, Eucharistic adoration, examination of conscience.',
+  'it-IT':
+    'Piano di vita: Santa Messa, rosario, coroncina della Divina Misericordia, Angelus, Lodi, Vespri, lectio divina, confessione, adorazione eucaristica, esame di coscienza.',
+};
 
 /** Tells whether the file is a WAV exactly as the app records it, with up to three minutes. */
 function isValidRecording(audio) {
@@ -39,12 +46,12 @@ const isSilence = ({ no_speech_prob: noSpeech, avg_logprob: confidence }) =>
   noSpeech > 0.6 && confidence < -0.5;
 
 /** Returns the text of the recording, empty when nobody speaks in it. */
-async function transcribe(audio, apiKey) {
+async function transcribe(audio, apiKey, language = DEFAULT_LANGUAGE) {
   const form = new FormData();
   form.append('file', new Blob([audio], { type: 'audio/wav' }), 'audio.wav');
   form.append('model', MODEL);
-  form.append('language', 'pt');
-  form.append('prompt', VOCABULARY);
+  form.append('language', language.slice(0, 2));
+  form.append('prompt', VOCABULARY[language]);
   form.append('temperature', '0');
   form.append('response_format', 'verbose_json');
 

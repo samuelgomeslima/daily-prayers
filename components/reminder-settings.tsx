@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { spacing } from '@/constants/spacing';
 import { useAuth } from '@/contexts/auth-context';
+import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
 import { useReminderChannels } from '@/hooks/use-reminder-channels';
 
@@ -18,6 +19,7 @@ const WEB_SWITCH_PROPS = Platform.OS === 'web' ? { activeThumbColor: '#ffffff' }
 
 /** Reminders that arrive outside the app. Shows only the channels that are already working. */
 export function ReminderSettings() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const { channels, hasError, isBusy, reload, createTelegramLink, disconnectTelegram, setEmailEnabled } =
     useReminderChannels();
@@ -57,10 +59,10 @@ export function ReminderSettings() {
 
   if (!user) {
     return (
-      <RowGroup title={TITLE}>
+      <RowGroup title={t(TITLE)}>
         <LinkRow
-          title="Receber fora do app"
-          description="Entre na sua conta para ativar."
+          title={t('Receber fora do app')}
+          description={t('Entre na sua conta para ativar.')}
           href="/account"
         />
       </RowGroup>
@@ -85,42 +87,42 @@ export function ReminderSettings() {
 
   return (
     <View style={styles.section}>
-      <RowGroup title={TITLE}>
+      <RowGroup title={t(TITLE)}>
         {channels.telegramAvailable ? (
           <View style={styles.telegram}>
             <View style={styles.text}>
-              <ThemedText style={styles.label}>Telegram</ThemedText>
+              <ThemedText style={styles.label}>{'Telegram'}</ThemedText>
               <ThemedText
                 tone="textMuted"
                 accessibilityLiveRegion="polite"
                 style={styles.description}>
                 {isLinked
-                  ? 'Conectado. O lembrete chega na conversa com o bot.'
+                  ? t('Conectado. O lembrete chega na conversa com o bot.')
                   : telegramUrl
-                    ? 'Abra o Telegram, toque em Iniciar na conversa e volte para cá.'
-                    : 'Receba uma mensagem do bot do app.'}
+                    ? t('Abra o Telegram, toque em Iniciar na conversa e volte para cá.')
+                    : t('Receba uma mensagem do bot do app.')}
               </ThemedText>
             </View>
             {isLinked ? (
-              <Button variant="outline" label="Desconectar" onPress={disconnect} />
+              <Button variant="outline" label={t('Desconectar')} onPress={disconnect} />
             ) : telegramUrl ? (
               // A second tap, because browsers block a page opened after waiting for the server.
-              <Button label="Abrir o Telegram" onPress={() => void Linking.openURL(telegramUrl)} />
+              <Button label={t('Abrir o Telegram')} onPress={() => void Linking.openURL(telegramUrl)} />
             ) : (
-              <Button label="Conectar Telegram" onPress={() => void connect()} />
+              <Button label={t('Conectar Telegram')} onPress={() => void connect()} />
             )}
           </View>
         ) : null}
         {channels.emailAvailable ? (
           <View style={styles.row}>
             <View style={styles.text}>
-              <ThemedText style={styles.label}>E-mail</ThemedText>
+              <ThemedText style={styles.label}>{t('E-mail')}</ThemedText>
               <ThemedText tone="textMuted" style={styles.description}>
-                {`Receba em ${user.email ?? 'seu e-mail'}.`}
+                {t('Receba em {email}.', { email: user.email })}
               </ThemedText>
             </View>
             <Switch
-              accessibilityLabel="Receber o lembrete por e-mail"
+              accessibilityLabel={t('Receber o lembrete por e-mail')}
               value={channels.emailEnabled}
               disabled={isBusy}
               onValueChange={(value) => void setEmailEnabled(value)}
@@ -131,16 +133,14 @@ export function ReminderSettings() {
           </View>
         ) : null}
         <LinkRow
-          title="Minhas confissões"
-          description="O lembrete chega um mês depois da última que você registrou."
+          title={t('Minhas confissões')}
+          description={t('O lembrete chega um mês depois da última que você registrou.')}
           href="/confession"
           leavesArea
         />
       </RowGroup>
       {hasError ? (
-        <ThemedText accessibilityRole="alert" tone="danger" style={styles.description}>
-          Não foi possível salvar. Verifique sua internet e tente novamente.
-        </ThemedText>
+        <ThemedText accessibilityRole="alert" tone="danger" style={styles.description}>{t('Não foi possível salvar. Verifique sua internet e tente novamente.')}</ThemedText>
       ) : null}
     </View>
   );
