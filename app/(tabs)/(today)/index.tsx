@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { ConfessionReminderCard } from '@/components/confession-reminder-card';
 import { DayStrip } from '@/components/day-strip';
 import { DevotionNotice } from '@/components/devotion-notice';
+import { PixDonationCard } from '@/components/pix-donation-card';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -64,6 +65,7 @@ export default function TodayScreen() {
           />
         ) : null
       }>
+      <PixDonationCard />
       <View style={isWide ? styles.columns : styles.stack}>
         <View style={isWide ? styles.mainColumn : styles.stack}>
           <ConfessionReminderCard />
