@@ -1,6 +1,5 @@
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_MODEL = 'openai/gpt-oss-120b';
-const TIMEOUT_MS = 30000;
+const { chat } = require('./groq');
+
 // Reasoning counts here too. The free plan allows 8,000 tokens a minute for the whole app.
 const MAX_COMPLETION_TOKENS = 1500;
 
@@ -66,30 +65,13 @@ function withSources(answer, passages) {
 
 /** Asks the model. Throws an error with `status` when Groq refuses. */
 async function askModel(question, passages, apiKey) {
-  const response = await fetch(GROQ_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL,
+  const answer = await chat(
+    {
       messages: buildMessages(question, passages),
-      reasoning_effort: 'low',
-      include_reasoning: false,
       max_completion_tokens: MAX_COMPLETION_TOKENS,
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-
-  if (!response.ok) {
-    const error = new Error(`Groq answered ${response.status}: ${(await response.text()).slice(0, 500)}`);
-    error.status = response.status;
-    throw error;
-  }
-
-  const answer = (await response.json()).choices?.[0]?.message?.content;
-
-  if (typeof answer !== 'string' || !answer.trim()) {
-    throw new Error('Groq sent an empty answer.');
-  }
+    },
+    apiKey,
+  );
 
   return withSources(answer, passages);
 }
