@@ -87,6 +87,11 @@ You can start developing by editing the files inside the **app** directory. This
 - Cada documento é um arquivo em `api/src/data/library`, com `passages` de `ref`, `section`, `text` e, quando a norma mudou, `note`. Só entram textos em domínio público ou com autorização escrita. Os textos do site do Vaticano, como o Catecismo atual e as encíclicas recentes, exigem essa autorização.
 - O Catecismo de São Pio X (1912) foi traduzido do italiano por IA e precisa de revisão. As perguntas deixadas de fora estão no campo `omitted`.
 
+### Busca nas anotações pelo sentido
+
+- `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
+- Cada busca conta como um pedido em `consume_ai_quota()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
+
 ### Recursos oficiais do Vaticano
 
 - Acesse diretamente o portal [vatican.va](https://www.vatican.va/content/vatican/pt.html) para consultar constituições apostólicas, homilias e documentos litúrgicos da Santa Sé, preservando a experiência original publicada pelo Vaticano.
