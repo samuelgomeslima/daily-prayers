@@ -7,8 +7,10 @@ const MAX_COMPLETION_TOKENS = 1500;
 // these limits the three together stay under the 0.004 dollars of the README.
 const MAX_QUESTION_TOKENS = 500;
 const MAX_TRANSLATION_TOKENS = 2000;
-// Azure Static Web Apps gives up after 45 seconds, and the answer itself may take 30.
+// Azure Static Web Apps gives up after 45 seconds. Checking the account may take 10 of them, so in
+// another language the answer has less time than in Portuguese.
 const QUESTION_TIMEOUT_MS = 5000;
+const ANSWER_TIMEOUT_MS = 20000;
 const TRANSLATION_TIMEOUT_MS = 8000;
 
 const NOT_FOUND = 'Não encontrei uma resposta para isso nos documentos da biblioteca.';
@@ -87,6 +89,7 @@ async function askModel(question, passages, apiKey, language = DEFAULT_LANGUAGE)
     {
       messages: buildMessages(question, passages, language),
       max_completion_tokens: MAX_COMPLETION_TOKENS,
+      ...(language !== DEFAULT_LANGUAGE && { timeout: ANSWER_TIMEOUT_MS }),
     },
     apiKey,
   );
