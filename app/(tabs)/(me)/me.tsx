@@ -44,7 +44,7 @@ export default function MeScreen() {
         {Platform.OS === 'web' && ANDROID_TEST.groupUrl ? (
           <LinkRow
             icon="heart.fill"
-            title="Teste o app no Android"
+            title="Teste o Santificai-vos no Android"
             description="Ajude o app a chegar ao Google Play"
             href="/testers"
           />

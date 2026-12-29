@@ -21,7 +21,7 @@ export default function TestersScreen() {
   return (
     <ParallaxScrollView>
       <ThemedText type="subtitle" accessibilityRole="header">
-        Ajude a levar o app ao Google Play
+        Ajude a levar o Santificai-vos ao Google Play
       </ThemedText>
       <ThemedText style={styles.text}>
         Antes de publicar um aplicativo, o Google pede que pelo menos 12 pessoas o testem por 14
