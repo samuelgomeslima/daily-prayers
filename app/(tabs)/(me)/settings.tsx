@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React from 'react';
 import {
-  ActivityIndicator,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -12,26 +11,11 @@ import { HolySpiritSymbol } from '@/components/holy-spirit-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { useModelSettings } from '@/contexts/model-settings-context';
 import { ThemePreference, useThemeSettings } from '@/contexts/theme-context';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
-import { resolveChatEndpoint } from '@/utils/chat-endpoint';
 
-const MODEL_LABELS = {
-  'gpt-6-luna': 'GPT-6 Luna',
-  'gpt-6.1-terra': 'GPT-6.1 Terra',
-} as const;
-
-type ModelKey = keyof typeof MODEL_LABELS;
-
-type AiAvailabilityState =
-  | { status: 'checking' }
-  | { status: 'available' }
-  | { status: 'unavailable'; message: string; kind?: 'config' | 'network' | 'error' };
-
-type ModelOptionButtonProps = {
+type OptionButtonProps = {
   label: string;
   description?: string;
   selected: boolean;
@@ -41,7 +25,7 @@ type ModelOptionButtonProps = {
   mutedColor: string;
 };
 
-function ModelOptionButton({
+function OptionButton({
   label,
   description,
   selected,
@@ -49,7 +33,7 @@ function ModelOptionButton({
   onPress,
   accentColor,
   mutedColor,
-}: ModelOptionButtonProps) {
+}: OptionButtonProps) {
   const surfaceMuted = useThemeColor({}, 'surfaceMuted');
   const borderColor = useThemeColor({}, 'border');
   return (
@@ -84,137 +68,8 @@ function ModelOptionButton({
 export default function SettingsScreen() {
   const { preference: themePreference, setPreference: setThemePreference, isLoading: isThemeLoading } =
     useThemeSettings();
-  const colorScheme = useColorScheme() ?? 'light';
   const palette = usePalette();
-  const isDark = colorScheme === 'dark';
   const mutedText = useThemeColor({}, 'textMuted');
-
-  const [availability, setAvailability] = useState<AiAvailabilityState>({ status: 'checking' });
-  const isMountedRef = useRef(true);
-
-  useEffect(() => {
-    isMountedRef.current = true;
-    return () => {
-      isMountedRef.current = false;
-    };
-  }, []);
-
-  const safeSetAvailability = useCallback((value: AiAvailabilityState) => {
-    if (isMountedRef.current) {
-      setAvailability(value);
-    }
-  }, []);
-
-  const checkAvailability = useCallback(async () => {
-    safeSetAvailability({ status: 'checking' });
-
-    const endpoint = resolveChatEndpoint();
-
-    if (!endpoint) {
-      safeSetAvailability({
-        status: 'unavailable',
-        message:
-          'O endpoint da IA não está configurado. Defina EXPO_PUBLIC_CHAT_BASE_URL, EXPO_PUBLIC_API_BASE_URL ou EXPO_PUBLIC_SITE_URL antes de usar os assistentes.',
-        kind: 'config',
-      });
-      return;
-    }
-
-    try {
-      const response = await fetch(endpoint);
-
-      if (response.ok) {
-        safeSetAvailability({ status: 'available' });
-        return;
-      }
-
-      let extractedMessage: string | null = null;
-
-      try {
-        const payload = await response.json();
-        const candidate = payload?.error?.message;
-
-        if (typeof candidate === 'string' && candidate.trim()) {
-          extractedMessage = candidate.trim();
-        }
-      } catch {
-        // Ignore JSON parsing errors and fall back to generic messaging.
-      }
-
-      let fallbackMessage =
-        response.status >= 500
-          ? 'A IA apresentou uma instabilidade. Tente novamente em instantes.'
-          : 'Não foi possível validar a disponibilidade agora. Tente novamente em instantes.';
-
-      if (response.status === 401 || response.status === 403) {
-        fallbackMessage =
-          'O servidor recusou a verificação de disponibilidade. Confira as credenciais configuradas.';
-      } else if (response.status === 429) {
-        fallbackMessage =
-          'A IA atingiu o limite de uso temporariamente. Aguarde alguns minutos antes de tentar novamente.';
-      }
-
-      safeSetAvailability({
-        status: 'unavailable',
-        message: extractedMessage ?? fallbackMessage,
-        kind: 'error',
-      });
-    } catch {
-      safeSetAvailability({
-        status: 'unavailable',
-        message: 'Não foi possível conectar-se à IA. Verifique sua conexão e tente novamente.',
-        kind: 'network',
-      });
-    }
-  }, [safeSetAvailability]);
-
-  useEffect(() => {
-    void checkAvailability();
-  }, [checkAvailability]);
-
-  const {
-    catechistModel,
-    chatModel,
-    setCatechistModel,
-    setChatModel,
-    isLoading,
-    availableModels,
-  } = useModelSettings();
-
-  const modelItems = useMemo(
-    () =>
-      availableModels.map((model) => ({
-        value: model,
-        label: MODEL_LABELS[model as ModelKey],
-      })),
-    [availableModels]
-  );
-
-  const statusVisual = useMemo(() => {
-    switch (availability.status) {
-      case 'available':
-        return {
-          label: 'Disponível',
-          dotColor: '#16A34A',
-          backgroundColor: isDark ? 'rgba(34, 197, 94, 0.24)' : 'rgba(34, 197, 94, 0.12)',
-          borderColor: isDark ? 'rgba(34, 197, 94, 0.32)' : 'rgba(34, 197, 94, 0.32)',
-        };
-      case 'unavailable':
-        return {
-          label: 'Indisponível',
-          dotColor: '#DC2626',
-          backgroundColor: isDark ? 'rgba(248, 113, 113, 0.24)' : 'rgba(248, 113, 113, 0.12)',
-          borderColor: isDark ? 'rgba(248, 113, 113, 0.32)' : 'rgba(248, 113, 113, 0.32)',
-        };
-      default:
-        return {
-          label: 'Verificando...',
-          dotColor: '#F59E0B',
-          backgroundColor: isDark ? 'rgba(251, 191, 36, 0.24)' : 'rgba(253, 224, 71, 0.12)',
-          borderColor: isDark ? 'rgba(251, 191, 36, 0.32)' : 'rgba(251, 191, 36, 0.32)',
-        };
-    }
-  }, [availability.status, isDark]);
 
   const themeOptions: { value: ThemePreference; label: string; description: string }[] = [
     {
@@ -234,20 +89,6 @@ export default function SettingsScreen() {
     },
   ];
 
-  const availabilityMessage = useMemo(() => {
-    if (availability.status === 'available') {
-      return 'A IA está respondendo normalmente.';
-    }
-
-    if (availability.status === 'checking') {
-      return 'Verificando disponibilidade...';
-    }
-
-    return availability.message;
-  }, [availability]);
-
-  const isCheckingAvailability = availability.status === 'checking';
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <ThemedView style={styles.container}>
@@ -260,7 +101,7 @@ export default function SettingsScreen() {
           <ThemedText type="title" style={styles.heading}>
             Configurações
           </ThemedText>
-          <ThemedText style={[styles.intro, { color: mutedText }]}>Personalize quais modelos de IA serão utilizados nos assistentes do aplicativo.</ThemedText>
+          <ThemedText style={[styles.intro, { color: mutedText }]}>Escolha a aparência do aplicativo.</ThemedText>
 
           <View style={styles.section}>
             <ThemedText type="subtitle" style={styles.sectionTitle}>
@@ -270,127 +111,13 @@ export default function SettingsScreen() {
               Escolha seguir o tema do sistema ou defina manualmente o visual do app.
             </ThemedText>
             {themeOptions.map((option) => (
-              <ModelOptionButton
+              <OptionButton
                 key={`theme-${option.value}`}
                 label={option.label}
                 description={option.description}
                 selected={themePreference === option.value}
                 onPress={() => setThemePreference(option.value)}
                 disabled={isThemeLoading}
-                accentColor={palette.tint}
-                mutedColor={mutedText}
-              />
-            ))}
-          </View>
-
-          <View
-            style={[
-              styles.aiStatusCard,
-              {
-                backgroundColor: statusVisual.backgroundColor,
-                borderColor: statusVisual.borderColor,
-              },
-            ]}
-          >
-            <View style={styles.aiStatusHeader}>
-              <View style={styles.aiStatusHeaderLeft}>
-                <ThemedText type="subtitle" style={styles.aiStatusTitle}>
-                  Disponibilidade da IA
-                </ThemedText>
-                <View style={styles.aiStatusState}>
-                  <View
-                    style={[styles.aiStatusDot, { backgroundColor: statusVisual.dotColor }]}
-                  />
-                  <ThemedText style={styles.aiStatusStateText}>
-                    {statusVisual.label}
-                  </ThemedText>
-                </View>
-              </View>
-              <Pressable
-                onPress={() => {
-                  void checkAvailability();
-                }}
-                disabled={isCheckingAvailability}
-                style={({ pressed }) => [
-                  styles.aiStatusAction,
-                  { borderColor: palette.tint },
-                  isCheckingAvailability && styles.aiStatusActionDisabled,
-                  pressed && !isCheckingAvailability && styles.aiStatusActionPressed,
-                ]}
-              >
-                {isCheckingAvailability ? (
-                  <ActivityIndicator size="small" color={palette.tint} />
-                ) : (
-                  <ThemedText
-                    style={styles.aiStatusActionLabel}
-                    lightColor={palette.tint}
-                    darkColor={palette.tint}
-                  >
-                    Atualizar
-                  </ThemedText>
-                )}
-              </Pressable>
-            </View>
-            <ThemedText style={styles.aiStatusMessage} lightColor="#4B5563" darkColor="#D1D5DB">
-              {availabilityMessage}
-            </ThemedText>
-            {availability.status === 'unavailable' && availability.kind === 'config' ? (
-              <ThemedText
-                style={styles.aiStatusHint}
-                lightColor="#6B7280"
-                darkColor="#9CA3AF"
-              >
-                Configure as variáveis EXPO_PUBLIC_CHAT_BASE_URL, EXPO_PUBLIC_API_BASE_URL ou
-                EXPO_PUBLIC_SITE_URL na build do aplicativo para habilitar os assistentes.
-              </ThemedText>
-            ) : null}
-          </View>
-
-          {isLoading ? (
-            <View style={[styles.loadingBanner, { backgroundColor: palette.surfaceMuted }]}>
-              <ActivityIndicator color={palette.tint} size="small" />
-              <ThemedText style={styles.loadingText}>
-                Carregando preferências salvas...
-              </ThemedText>
-            </View>
-          ) : null}
-
-          <View style={styles.section}>
-            <ThemedText type="subtitle" style={styles.sectionTitle}>
-              Assistente Catequista
-            </ThemedText>
-            <ThemedText style={[styles.sectionDescription, { color: mutedText }]}>
-              Define qual modelo responde às suas perguntas com base nas obras
-              católicas disponíveis.
-            </ThemedText>
-            {modelItems.map((item) => (
-              <ModelOptionButton
-                key={`catechist-${item.value}`}
-                label={item.label}
-                selected={catechistModel === item.value}
-                onPress={() => setCatechistModel(item.value)}
-                disabled={isLoading}
-                accentColor={palette.tint}
-                mutedColor={mutedText}
-              />
-            ))}
-          </View>
-
-          <View style={styles.section}>
-            <ThemedText type="subtitle" style={styles.sectionTitle}>
-              IA Católica
-            </ThemedText>
-            <ThemedText style={[styles.sectionDescription, { color: mutedText }]}>
-              Escolhe o modelo usado na experiência de chat espiritual e de
-              orientação pastoral.
-            </ThemedText>
-            {modelItems.map((item) => (
-              <ModelOptionButton
-                key={`chat-${item.value}`}
-                label={item.label}
-                selected={chatModel === item.value}
-                onPress={() => setChatModel(item.value)}
-                disabled={isLoading}
                 accentColor={palette.tint}
                 mutedColor={mutedText}
               />
@@ -423,78 +150,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: '#6B7280',
-  },
-  aiStatusCard: {
-    borderRadius: 16,
-    padding: 16,
-    gap: 12,
-    borderWidth: 1,
-    shadowOpacity: 0.12,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 2,
-  },
-  aiStatusHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 16,
-  },
-  aiStatusHeaderLeft: {
-    flex: 1,
-    gap: 8,
-  },
-  aiStatusTitle: {
-    marginBottom: 0,
-  },
-  aiStatusState: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  aiStatusDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 999,
-  },
-  aiStatusStateText: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  aiStatusMessage: {
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  aiStatusHint: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  aiStatusAction: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-  },
-  aiStatusActionLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  aiStatusActionDisabled: {
-    opacity: 0.5,
-  },
-  aiStatusActionPressed: {
-    opacity: 0.85,
-  },
-  loadingBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: 'rgba(125, 112, 242, 0.08)',
-  },
-  loadingText: {
-    fontSize: 14,
   },
   section: {
     gap: 12,

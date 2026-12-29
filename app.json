@@ -38,12 +38,6 @@
             "backgroundColor": "#173A63"
           }
         }
-      ],
-      [
-        "expo-av",
-        {
-          "microphonePermission": "Permita que o app use seu microfone para gravar e transcrever suas perguntas."
-        }
       ]
     ],
     "experiments": {

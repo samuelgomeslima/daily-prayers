@@ -15,7 +15,7 @@ const signInRequired = () =>
 /**
  * Checks the session and counts one request against the daily limits, which live in the
  * database. Returns null to go on, or the response that must be sent instead. Call it last,
- * right before the paid request. Fails closed: when in doubt, nobody reaches OpenAI.
+ * right before the paid request. Fails closed: when in doubt, nobody reaches the AI.
  *
  * The session comes in X-Session-Token because Azure Static Web Apps replaces the
  * Authorization header on its way to the managed functions.

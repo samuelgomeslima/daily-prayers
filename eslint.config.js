@@ -10,7 +10,6 @@ module.exports = defineConfig([
   {
     settings: {
       'import/core-modules': [
-        'expo-av',
         'expo-constants',
         'expo-file-system',
         'expo-haptics',

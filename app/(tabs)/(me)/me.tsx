@@ -23,7 +23,7 @@ export default function MeScreen() {
         <LinkRow
           icon="gearshape.fill"
           title="Configurações"
-          description="Tema claro ou escuro e assistentes"
+          description="Tema claro ou escuro"
           href="/settings"
         />
       </RowGroup>

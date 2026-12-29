@@ -43,8 +43,8 @@ export function ConfessionExamView({ exam }: { exam: ConfessionExam }) {
       </Card>
 
       <ThemedText style={styles.hint}>
-        O que você marca e escreve aqui fica somente neste aparelho. Não vai para a sua conta nem para
-        a IA. Em um aparelho compartilhado, apague ao terminar.
+        O que você marca e escreve aqui fica somente neste aparelho e não vai para a sua conta. Em um
+        aparelho compartilhado, apague ao terminar.
       </ThemedText>
 
       {EXAM_SECTIONS.map((section) => (

@@ -7,6 +7,16 @@
       "route": "/more",
       "redirect": "/me",
       "statusCode": 301
+    },
+    {
+      "route": "/catechist",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/chat",
+      "redirect": "/",
+      "statusCode": 302
     }
   ]
 }
