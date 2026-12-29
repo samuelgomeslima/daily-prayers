@@ -95,15 +95,6 @@ export default function TodayScreen() {
               title="Portal do Vaticano"
               url="https://www.vatican.va/content/vatican/pt.html"
             />
-            <LinkRow
-              title="Mensagens de Quaresma do Papa"
-              url="https://www.vatican.va/content/francesco/pt/messages/lent.html"
-            />
-            <LinkRow
-              title="CNBB"
-              description="Orientações sobre jejum e abstinência"
-              url="https://www.cnbb.org.br/"
-            />
           </RowGroup>
         </View>
       </View>
