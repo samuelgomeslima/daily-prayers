@@ -24,7 +24,7 @@ const NAMES = {
 /** What was recorded in one month and the text that the AI wrote about it. */
 export function useMonthReview(month: string) {
   const { user, token, signOut } = useAuth();
-  const { isReady, today, prayersByDay, practices, marksByPractice, massDays, refresh } =
+  const { isReady, today, prayersByDay, practices, marksByPractice, massDays, problem, refresh } =
     useDevotion();
   const userId = user?.id ?? null;
   const [rosaries, setRosaries] = useState<Rosaries | null>(null);
@@ -42,10 +42,13 @@ export function useMonthReview(month: string) {
     };
   }, []);
 
-  const loadRosaries = useCallback(async () => {
+  /** The marks come first: with the rosaries alone, the numbers would look complete too soon. */
+  const load = useCallback(async () => {
     if (!userId || !token) {
       return;
     }
+
+    await refresh();
 
     try {
       const start = fromDayKey(firstDay);
@@ -69,13 +72,12 @@ export function useMonthReview(month: string) {
         setHasLoadError(true);
       }
     }
-  }, [firstDay, token, userId]);
+  }, [firstDay, refresh, token, userId]);
 
   useFocusEffect(
     useCallback(() => {
-      void refresh();
-      void loadRosaries();
-    }, [loadRosaries, refresh]),
+      void load();
+    }, [load]),
   );
 
   useEffect(() => {
@@ -107,8 +109,11 @@ export function useMonthReview(month: string) {
     [isReady, marksByPractice, massDays, month, practices, prayersByDay, rosaries, today],
   );
 
+  // Offline, this device may be missing marks made on another one.
+  const canWrite = facts !== null && problem !== 'offline';
+
   const write = async () => {
-    if (!facts || !token || !userId || writing) {
+    if (!facts || !canWrite || !token || !userId || writing) {
       return;
     }
 
@@ -155,6 +160,7 @@ export function useMonthReview(month: string) {
   return {
     facts,
     hasLoadError,
+    canWrite,
     text: review?.text ?? null,
     /** Something was recorded, or the month ended, after the text was written. */
     isOutdated: Boolean(
@@ -164,6 +170,6 @@ export function useMonthReview(month: string) {
     isBusy: writing !== null,
     error: error?.month === month ? error.message : null,
     write,
-    retry: loadRosaries,
+    retry: load,
   };
 }

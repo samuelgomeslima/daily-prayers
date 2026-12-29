@@ -68,6 +68,17 @@ function MonthReview() {
           {month === current ? 'O mês até agora' : 'O mês que passou'}
         </ThemedText>
 
+        {facts ? (
+          <View style={styles.stats}>
+            <Stat label="Dias de oração" value={facts.prayerDays} />
+            <Stat label="Terços" value={facts.rosaries} />
+            <Stat label="Missas" value={facts.masses} />
+          </View>
+        ) : null}
+
+        {/* The saved text needs no internet, unlike the numbers. */}
+        {text ? <ThemedText selectable>{text}</ThemedText> : null}
+
         {!facts ? (
           review.hasLoadError ? (
             <>
@@ -79,42 +90,30 @@ function MonthReview() {
           ) : (
             <ActivityIndicator color={palette.tint} />
           )
-        ) : (
+        ) : !hasRecords(facts) ? (
+          <ThemedText tone="textMuted">
+            Nada registrado em {monthName(month)}. O que você marcar nas orações, nos terços e
+            nas missas aparece aqui.
+          </ThemedText>
+        ) : review.isWriting ? (
+          <View style={styles.loading} accessibilityLiveRegion="polite">
+            <ActivityIndicator color={palette.tint} />
+            <ThemedText tone="textMuted">Escrevendo...</ThemedText>
+          </View>
+        ) : review.isBusy || !review.canWrite ? null : !text ? (
+          <Button label="Escrever a retrospectiva" onPress={() => void review.write()} />
+        ) : review.isOutdated ? (
           <>
-            <View style={styles.stats}>
-              <Stat label="Dias de oração" value={facts.prayerDays} />
-              <Stat label="Terços" value={facts.rosaries} />
-              <Stat label="Missas" value={facts.masses} />
-            </View>
-
-            {text ? <ThemedText selectable>{text}</ThemedText> : null}
-
-            {!hasRecords(facts) ? (
-              <ThemedText tone="textMuted">
-                Nada registrado em {monthName(month)}. O que você marcar nas orações, nos terços e
-                nas missas aparece aqui.
-              </ThemedText>
-            ) : review.isWriting ? (
-              <View style={styles.loading} accessibilityLiveRegion="polite">
-                <ActivityIndicator color={palette.tint} />
-                <ThemedText tone="textMuted">Escrevendo...</ThemedText>
-              </View>
-            ) : review.isBusy ? null : !text ? (
-              <Button label="Escrever a retrospectiva" onPress={() => void review.write()} />
-            ) : review.isOutdated ? (
-              <>
-                <ThemedText tone="textMuted" style={styles.note}>
-                  Seus registros mudaram depois deste texto.
-                </ThemedText>
-                <Button
-                  label="Escrever de novo"
-                  variant="outline"
-                  onPress={() => void review.write()}
-                />
-              </>
-            ) : null}
+            <ThemedText tone="textMuted" style={styles.note}>
+              Seus registros mudaram depois deste texto.
+            </ThemedText>
+            <Button
+              label="Escrever de novo"
+              variant="outline"
+              onPress={() => void review.write()}
+            />
           </>
-        )}
+        ) : null}
 
         {error ? (
           <ThemedText accessibilityRole="alert" style={styles.note}>
