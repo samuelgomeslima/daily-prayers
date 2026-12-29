@@ -23,7 +23,14 @@ import {
 
 type Entry = DoctrineAnswer & { id: number; question: string };
 
+/** The key starts the screen over, so that nobody sees the questions of another account. */
 export default function DoctrineScreen() {
+  const { user } = useAuth();
+
+  return <DoctrineContent key={user?.id ?? 'signed-out'} />;
+}
+
+function DoctrineContent() {
   const palette = usePalette();
   const { token, signOut } = useAuth();
   const [question, setQuestion] = useState('');
