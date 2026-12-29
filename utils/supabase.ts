@@ -44,3 +44,8 @@ export async function readSavedUser(): Promise<{ id: string; email?: string } | 
     return null;
   }
 }
+
+/** Signs this device out without asking the server, for when the account no longer exists. */
+export async function forgetSavedSession() {
+  await AsyncStorage.removeItem(SESSION_STORAGE_KEY);
+}

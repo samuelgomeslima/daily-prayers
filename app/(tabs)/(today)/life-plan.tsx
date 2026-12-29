@@ -4,9 +4,11 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 
 import { DayStrip } from '@/components/day-strip';
 import { DevotionNotice } from '@/components/devotion-notice';
+import { PlanAssistant } from '@/components/plan-assistant';
 import { PracticeForm } from '@/components/practice-form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Button } from '@/components/ui/button';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import {
   CATEGORY_LABELS,
@@ -24,6 +26,7 @@ import {
   formatDay,
   type Practice,
 } from '@/utils/life-plan';
+import type { ReviewedChange } from '@/utils/plan-changes';
 
 export default function LifePlanScreen() {
   const palette = usePalette();
@@ -32,6 +35,7 @@ export default function LifePlanScreen() {
   // Null follows today, also when the day turns with the app open.
   const [pastDay, setPastDay] = useState<string | null>(null);
   const [editing, setEditing] = useState<Practice | 'new' | null>(null);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const day = pastDay ?? today;
 
   const plan = useDayPlan(day);
@@ -61,6 +65,20 @@ export default function LifePlanScreen() {
     setEditing(null);
   };
 
+  const applyChanges = (changes: ReviewedChange[]) => {
+    for (const change of changes) {
+      if (change.action === 'add') {
+        add(change.after);
+      } else if (change.action === 'edit') {
+        void devotion.savePractice(change.after);
+      } else {
+        void devotion.removePractice(change.before);
+      }
+    }
+
+    setIsAssistantOpen(false);
+  };
+
   const renderGroup = (title: string, group: Practice[], canMark = true) =>
     group.length > 0 ? (
       <View style={styles.group}>
@@ -87,8 +105,8 @@ export default function LifePlanScreen() {
 
         {practices.length === 0 ? (
           <ThemedText style={styles.intro}>
-            Monte o seu plano: escolha entre as sugestões abaixo ou crie as suas próprias orações,
-            leituras e compromissos, com dia e horário.
+            Monte o seu plano: escolha entre as sugestões abaixo, crie as suas próprias orações,
+            leituras e compromissos, ou conte a sua rotina para a IA sugerir um começo.
           </ThemedText>
         ) : (
           <ThemedView
@@ -125,6 +143,11 @@ export default function LifePlanScreen() {
           ]}>
           <ThemedText tone="onTint" style={styles.addButtonLabel}>Adicionar prática</ThemedText>
         </Pressable>
+        <Button
+          variant="outline"
+          label={practices.length === 0 ? 'Montar o plano com a IA' : 'Atualizar o plano por áudio'}
+          onPress={() => setIsAssistantOpen(true)}
+        />
 
         {suggestions.length > 0 ? (
           <View style={styles.group}>
@@ -153,6 +176,14 @@ export default function LifePlanScreen() {
           </View>
         ) : null}
       </ScrollView>
+
+      {isAssistantOpen ? (
+        <PlanAssistant
+          practices={practices}
+          onApply={applyChanges}
+          onClose={() => setIsAssistantOpen(false)}
+        />
+      ) : null}
 
       {editing ? (
         <PracticeForm

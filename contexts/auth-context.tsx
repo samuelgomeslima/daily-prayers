@@ -2,7 +2,8 @@ import { isAuthRetryableFetchError, type AuthError, type Session } from '@supaba
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
-import { getSupabase, readSavedUser } from '@/utils/supabase';
+import { eraseDeviceData } from '@/utils/device-data';
+import { forgetSavedSession, getSupabase, readSavedUser } from '@/utils/supabase';
 
 export type AuthenticatedUser = {
   id: string;
@@ -22,6 +23,8 @@ export type AuthContextValue = {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string) => Promise<SignUpResult>;
   signOut: () => Promise<void>;
+  /** Deletes the account and all its data, in the database and on this device, for good. */
+  deleteAccount: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -135,6 +138,32 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, []);
 
+  const accountId = session?.user.id;
+  const deleteAccount = useCallback(async () => {
+    if (!accountId) {
+      throw new Error('Sem conexão com a sua conta. Verifique sua internet e tente novamente.');
+    }
+
+    const { error } = await getSupabase().rpc('delete_account');
+
+    if (error) {
+      console.warn('Não foi possível excluir a conta.', error);
+      throw new Error('Não foi possível excluir a conta. Verifique sua internet e tente novamente.');
+    }
+
+    // From here on the account is gone, so a failure on this device must not look like it is not.
+    await eraseDeviceData(accountId).catch((failure) =>
+      console.warn('Não foi possível limpar este aparelho.', failure),
+    );
+    const { error: signOutError } = await getSupabase().auth.signOut({ scope: 'local' });
+
+    if (signOutError) {
+      await forgetSavedSession().catch(() => undefined);
+      setSession(null);
+      setSavedUser(null);
+    }
+  }, [accountId]);
+
   // Token renewals must not look like a new user to the screens, hence the primitive values.
   const userId = session?.user.id ?? savedUser?.id ?? null;
   const email = session?.user.email ?? savedUser?.email ?? '';
@@ -150,8 +179,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       signIn,
       signUp,
       signOut,
+      deleteAccount,
     }),
-    [isInitializing, signIn, signOut, signUp, token, user],
+    [deleteAccount, isInitializing, signIn, signOut, signUp, token, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

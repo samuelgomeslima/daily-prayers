@@ -1,8 +1,8 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { EmailReminderSettings } from '@/components/email-reminder-settings';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { ReminderSettings } from '@/components/reminder-settings';
 import { ThemedText } from '@/components/themed-text';
 import { RowGroup } from '@/components/ui/link-row';
 import { spacing } from '@/constants/spacing';
@@ -56,7 +56,7 @@ export default function SettingsScreen() {
       <ThemedText tone="textMuted" style={styles.description}>
         A cor principal acompanha o tempo litúrgico e muda sozinha.
       </ThemedText>
-      <EmailReminderSettings />
+      <ReminderSettings />
     </ParallaxScrollView>
   );
 }

@@ -1,0 +1,126 @@
+const { describe, it, afterEach } = require('node:test');
+const assert = require('node:assert/strict');
+
+const { NOT_FOUND, askModel, buildMessages, needsHelp, withSources } = require('../doctrine');
+const { createLibrary, readDocuments } = require('../library');
+
+const library = createLibrary([
+  {
+    id: 'a',
+    title: 'Documento A',
+    source: 'https://example.com/a',
+    passages: [
+      { ref: 'n. 1', text: 'A oração é a elevação da alma a Deus.' },
+      { ref: 'n. 2', text: 'O jejum é uma penitência.' },
+    ],
+  },
+  { id: 'b', title: 'Documento B', passages: [{ ref: 'n. 1', text: 'O salário deve ser justo.' }] },
+]);
+
+describe('createLibrary', () => {
+  it('finds a passage by another form of the word, with or without accents', () => {
+    for (const question of ['Para que servem as orações?', 'oracao']) {
+      assert.deepEqual(library.search(question).map(({ title, ref }) => [title, ref]), [['Documento A', 'n. 1']]);
+    }
+  });
+
+  it('finds nothing for a question outside the library or made of common words', () => {
+    assert.deepEqual(library.search('Qual a capital da Austrália?'), []);
+    assert.deepEqual(library.search('o que é isso'), []);
+  });
+
+  it('respects the limits', () => {
+    assert.equal(library.search('oração jejum salário', { limit: 2 }).length, 2);
+    assert.equal(library.search('oração jejum', { perDocument: 1 }).length, 1);
+    assert.equal(library.search('oração', { maxCharacters: 10 }).length, 0);
+  });
+
+  it('lists the documents without their text', () => {
+    assert.equal(library.documents.length, 2);
+    assert.equal(library.documents[0].passages, undefined);
+  });
+});
+
+describe('withSources', () => {
+  const passages = [{ ref: 'um' }, { ref: 'dois' }, { ref: 'três' }];
+
+  it('keeps the cited passages and numbers them in order', () => {
+    assert.deepEqual(withSources('Primeiro [3]. Depois [1, 3].', passages), {
+      found: true,
+      answer: 'Primeiro [1]. Depois [2][1].',
+      sources: [passages[2], passages[0]],
+    });
+  });
+
+  it('drops a citation that does not exist and reads the brackets of gpt-oss', () => {
+    const result = withSources('Certo 【2†L1】. Errado [9].', passages);
+    assert.equal(result.answer, 'Certo [1]. Errado.');
+    assert.deepEqual(result.sources, [passages[1]]);
+  });
+
+  it('hides an answer without a source', () => {
+    assert.deepEqual(withSources('Eu acho que sim.', passages), { found: false, answer: NOT_FOUND, sources: [] });
+  });
+});
+
+describe('askModel', () => {
+  const originalFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  it('sends the numbered passages and returns the cited ones', async () => {
+    const passages = library.search('oração');
+    let sent;
+    global.fetch = async (_url, options) => {
+      sent = JSON.parse(options.body);
+      return Response.json({ choices: [{ message: { content: 'É elevar a alma a Deus [1].' } }] });
+    };
+    const result = await askModel('O que é a oração?', passages, 'key');
+    assert.deepEqual(sent.messages, buildMessages('O que é a oração?', passages));
+    assert.match(sent.messages[1].content, /\[1\] Documento A, n\. 1/);
+    assert.equal(result.sources[0].source, 'https://example.com/a');
+  });
+
+  it('passes on the status when Groq refuses', async () => {
+    global.fetch = async () => new Response('slow down', { status: 429 });
+    await assert.rejects(askModel('oração', [], 'key'), { status: 429 });
+  });
+});
+
+describe('needsHelp', () => {
+  it('recognizes someone who may be in danger', () => {
+    for (const question of ['Suicídio é pecado?', 'não quero mais viver', 'Penso em tirar a própria vida']) {
+      assert.ok(needsHelp(question), question);
+    }
+    assert.ok(!needsHelp('Como viver melhor a missa?'));
+  });
+});
+
+describe('the library in the app', () => {
+  const real = createLibrary(readDocuments());
+
+  it('says where each document comes from and why it may be used', () => {
+    for (const { title, source, rights } of real.documents) {
+      assert.ok(title && rights && source.startsWith('https://'));
+    }
+  });
+
+  for (const [question, ref] of [
+    ['Como fazer uma boa confissão?', 'pergunta 358'],
+    ['Posso faltar à missa de domingo?', 'pergunta 217'],
+    ['Quais são os sete pecados capitais?', 'fórmula 23'],
+    ['O padre pode contar meus pecados?', 'pergunta 376'],
+    ['Bebê que morre sem ser batizado vai para o céu?', 'pergunta 100'],
+    ['Por que rezar para Maria?', 'pergunta 432'],
+  ]) {
+    it(`finds the passage for "${question}"`, () => {
+      assert.ok(real.search(question).some((passage) => passage.ref === ref));
+    });
+  }
+
+  it('brings the note about a rule that changed', () => {
+    const [first] = real.search('Quantas horas de jejum antes da comunhão?');
+    assert.match(first.note, /uma hora/);
+  });
+});

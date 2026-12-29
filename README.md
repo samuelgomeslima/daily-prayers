@@ -34,7 +34,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
    The runtime now resolves these endpoints in a strict order: **chat first, then API, then site**. If you define multiple values, the app always uses `EXPO_PUBLIC_CHAT_BASE_URL` when present. When that value is missing, it falls back to `EXPO_PUBLIC_API_BASE_URL`, and only uses `EXPO_PUBLIC_SITE_URL` if both other variables are absent.
 
-   If you plan to run the Azure Functions locally, copy the API template.
+   If you plan to run the Azure Functions locally, copy the API template and fill in `GROQ_API_KEY`.
 
    ```bash
    cp api/local.settings.example.json api/local.settings.json
@@ -51,8 +51,11 @@ O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabas
 - A URL e a chave publicável já estão em [`utils/supabase.ts`](utils/supabase.ts); elas são públicas por natureza. Para usar outro projeto, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - O envio de e-mails padrão do Supabase só entrega para membros da organização. Por isso, em **Authentication → Sign In / Providers → Email**, a opção **Confirm email** precisa ficar desligada, ou é preciso configurar um servidor SMTP próprio.
 - Da tela de confissão, só as datas e a opção do lembrete vão para o banco. As marcações do exame de consciência ficam apenas no aparelho e não devem ser enviadas ao Supabase nem à IA.
-- O lembrete mensal de confissão por e-mail é opcional e fica em Configurações. O `pg_cron` chama `private.send_confession_emails()` de manhã, que envia pelo [Resend](https://resend.com). Para funcionar, o domínio precisa estar verificado no Resend, e a chave de API precisa estar no **Vault** do Supabase com o nome `resend_api_key`. Sem a chave, nada é enviado. Os envios ficam em `private.confession_emails`.
-- O app não tem nenhuma IA no momento. O controle de acesso ficou pronto para uma próxima, em [`api/src/lib/ai-access.js`](api/src/lib/ai-access.js): `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
+- O lembrete mensal de confissão também pode chegar pelo Telegram, em Configurações. O `pg_cron` chama `private.send_confession_reminders()` de manhã, e o `pg_net` envia. O bot fala com `telegram_webhook()`, direto no banco. Para ligar um bot: guarde o token no **Vault** do Supabase como `telegram_bot_token` e rode `select private.configure_telegram_bot('NomeDoBot', '<chave publicável>');`. Se o token mudar, troque-o no Vault e rode de novo.
+- O mesmo lembrete por e-mail está pronto, mas desligado, e a opção só aparece quando existir `resend_api_key` no Vault. Antes disso, verifique o domínio no [Resend](https://resend.com) e inclua o Resend na política de privacidade.
+- `delete_account()` apaga a conta de quem chama, e as tabelas apagam o resto em cascata. Toda tabela nova com dados pessoais precisa de `references auth.users (id) on delete cascade`, e toda chave nova no aparelho deve terminar com o id da pessoa e ser gravada com `saveOnDevice()` ([`utils/device-data.ts`](utils/device-data.ts)).
+- A política de privacidade fica em [`constants/privacy-policy.ts`](constants/privacy-policy.ts). Atualize o texto e a data quando mudar o que o app guarda ou envia a outro serviço. O e-mail de contato fica em [`constants/contact.ts`](constants/contact.ts). As lojas usam os endereços `/privacy` e `/delete-account`.
+- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`: 20 pedidos por pessoa e 100 no total por dia, e 10 mil no total por mês, o que mantém o gasto abaixo de 50 dólares por mês mesmo no plano pago do Groq. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.
@@ -76,10 +79,34 @@ You can start developing by editing the files inside the **app** directory. This
 
 ### Layout, navegação e cores litúrgicas
 
-- O app tem quatro áreas, cada uma em um grupo de `app/(tabs)`: Hoje, Rezar, Sacramentos e Meu espaço. Os grupos não aparecem no endereço, então `/prayers` ou `/life-plan` continuam valendo. A barra fica embaixo no celular e vira menu lateral a partir de 900 px ([`components/navigation/app-tab-bar.tsx`](components/navigation/app-tab-bar.tsx)).
+- O app tem cinco áreas, cada uma em um grupo de `app/(tabs)`: Hoje, Rezar, Sacramentos, Doutrina e Meu espaço. Os grupos não aparecem no endereço, então `/prayers` ou `/life-plan` continuam valendo. A barra fica embaixo no celular e vira menu lateral a partir de 900 px ([`components/navigation/app-tab-bar.tsx`](components/navigation/app-tab-bar.tsx)).
 - Um link para uma tela de outra área precisa de `withAnchor` (ou `leavesArea`, em `Button` e `LinkRow`), para que exista o caminho de volta.
 - A cor segue o dia litúrgico no Brasil, calculado em [`utils/liturgical-calendar.ts`](utils/liturgical-calendar.ts): tempos, solenidades e festas. As memórias mantêm a cor do tempo, e o calendário próprio de cada diocese não entra. As datas foram conferidas com o [GCatholic](https://gcatholic.org/calendar/2027/BR-pt).
 - As cores ficam em [`constants/theme.ts`](constants/theme.ts). Nas telas, use `usePalette()`; `Colors` só tem as cores que não mudam com o dia. Um teste confere o contraste de cada combinação.
+
+### Doutrina: respostas com base em documentos
+
+- `POST /api/doctrine` procura os trechos mais próximos da pergunta na biblioteca ([`api/src/lib/library.js`](api/src/lib/library.js)) e pede ao gpt-oss, modelo aberto da OpenAI hospedado no Groq, uma resposta só com eles. Uma resposta sem citação não é mostrada. Perguntas sobre suicídio recebem o contato do CVV, sem passar pela IA.
+- A chave fica em `GROQ_API_KEY`, nas variáveis do Azure Static Web Apps. `GROQ_MODEL` é opcional. O plano gratuito aceita 100 pedidos por dia e 8 mil tokens por minuto, para o app todo.
+- Cada documento é um arquivo em `api/src/data/library`, com `passages` de `ref`, `section`, `text` e, quando a norma mudou, `note`. Só entram textos em domínio público ou com autorização escrita. Os textos do site do Vaticano, como o Catecismo atual e as encíclicas recentes, exigem essa autorização.
+- O Catecismo de São Pio X (1912) foi traduzido do italiano por IA e precisa de revisão. As perguntas deixadas de fora estão no campo `omitted`.
+
+### Áudio nas anotações e no plano de vida
+
+- `POST /api/transcribe` recebe até 3 minutos de áudio e devolve o texto, com o `whisper-large-v3-turbo` no Groq. As gravações vão até 10 minutos nas anotações e 5 no plano; o navegador as divide em partes de até 3, cortando nas pausas, e cada parte conta como um pedido. Ele também converte cada parte para WAV mono de 16 kHz ([`utils/voice.ts`](utils/voice.ts)). Nesse formato o tamanho do arquivo diz a duração, que é o que o Groq cobra, e o servidor recusa qualquer outro.
+- `POST /api/life-plan` recebe o texto e o plano atual e devolve mudanças sugeridas pelo gpt-oss ([`api/src/lib/life-plan.js`](api/src/lib/life-plan.js)). Com `isRoutine`, a pessoa conta a rotina dela e o modelo sugere um plano inicial; o app só oferece isso com o plano vazio. A função não grava nada: a pessoa confere as mudanças e o app salva as que ela escolher.
+- As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_quota()`, um pedido cada. Um plano por áudio de até 3 minutos gasta dois pedidos, e uma anotação de 10 minutos, quatro. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
+- O áudio fica só na memória e não é guardado pelo app. A gravação funciona no navegador; nos aplicativos nativos, o botão não aparece.
+
+### Busca nas anotações pelo sentido
+
+- `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
+- Cada busca conta como um pedido em `consume_ai_quota()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
+
+### Doações por Pix
+
+- O cartão no início da tela Hoje ([`components/pix-donation-card.web.tsx`](components/pix-donation-card.web.tsx)) mostra o QR Code e o código "copia e cola". Ele só existe no site: os aplicativos nativos não o recebem, porque as lojas têm regras próprias para doações.
+- A chave, o nome do titular e a cidade ficam em [`constants/donation.ts`](constants/donation.ts). Enquanto faltar um deles, o cartão não aparece. Só preencha com uma chave já cadastrada no banco, e faça um Pix de teste depois de publicar.
 
 ### Recursos oficiais do Vaticano
 

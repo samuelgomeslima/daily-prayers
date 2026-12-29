@@ -157,7 +157,7 @@ export function ConfessionHistoryView({ confessions, onRecorded }: Props) {
           {formatBrazilianDate(calendarStart)}.
         </ThemedText>
         <Link href="/settings" withAnchor>
-          <ThemedText type="link">Receber também por e-mail</ThemedText>
+          <ThemedText type="link">Ver outras formas de receber o lembrete</ThemedText>
         </Link>
         <TextButton
           label="Adicionar ao Google Agenda"

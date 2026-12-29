@@ -13,6 +13,7 @@ import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
 import { createId } from '@/hooks/use-rosary-counter';
+import { saveOnDevice } from '@/utils/device-data';
 import {
   addChanges,
   currentRows,
@@ -26,6 +27,7 @@ import {
 } from '@/utils/devotion-sync';
 import { readLegacyLifePlan, removeLegacyLifePlan } from '@/utils/legacy-life-plan';
 import { addDays, toDayKey, type Practice } from '@/utils/life-plan';
+import { reviewsKey } from '@/utils/month-review';
 import { getSupabase } from '@/utils/supabase';
 
 /** Who the marks belong to while nobody is signed in. They move to the next account to enter. */
@@ -52,7 +54,7 @@ function enqueue<T>(task: () => Promise<T>): Promise<T> {
 function updateData(owner: string, change: (data: DevotionData) => DevotionData) {
   return enqueue(async () => {
     const data = change(await readData(owner));
-    await AsyncStorage.setItem(storageKey(owner), JSON.stringify(data));
+    await saveOnDevice(storageKey(owner), JSON.stringify(data));
     return data;
   });
 }
@@ -75,7 +77,7 @@ function loadData(owner: string) {
 
     if (guest.length + legacy.length > 0) {
       data = addChanges(data, [...guest, ...legacy]);
-      await AsyncStorage.setItem(storageKey(owner), JSON.stringify(data));
+      await saveOnDevice(storageKey(owner), JSON.stringify(data));
 
       if (guest.length > 0) {
         await AsyncStorage.removeItem(storageKey(GUEST));
@@ -91,11 +93,12 @@ function loadData(owner: string) {
 /** After signing out, only what the account has not received yet stays on the device. */
 function forgetData(owner: string) {
   return enqueue(async () => {
+    await AsyncStorage.removeItem(reviewsKey(owner));
     const { pending } = await readData(owner);
 
     if (Object.keys(pending).length > 0) {
       const data: DevotionData = { rows: emptySnapshot(), pending };
-      await AsyncStorage.setItem(storageKey(owner), JSON.stringify(data));
+      await saveOnDevice(storageKey(owner), JSON.stringify(data));
     } else {
       await AsyncStorage.removeItem(storageKey(owner));
     }
