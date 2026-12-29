@@ -16,17 +16,26 @@ import {
   type PrayerSequence,
 } from '@/constants/rosary-sequences';
 import { spacing } from '@/constants/spacing';
+import { useDevotion } from '@/contexts/devotion-context';
+import { useDayPlan } from '@/hooks/use-day-plan';
 import { usePalette } from '@/hooks/use-palette';
 import { useRosaryCounter } from '@/hooks/use-rosary-counter';
+import { practiceFulfilledBy } from '@/utils/rosary-counters';
 
 export default function RosariesScreen() {
   const palette = usePalette();
   const counter = useRosaryCounter();
+  const { today, setPracticeMarks } = useDevotion();
+  const plan = useDayPlan(today);
+  // The practice of the life plan from which the open chaplet came, if any.
+  const [openedFrom, setOpenedFrom] = useState<string | undefined>();
+  // The mark made along with the last chaplet counted, to undo both together.
+  const [lastMark, setLastMark] = useState<{ practiceId: string; day: string } | null>(null);
   const [sequence, setSequence] = useState<PrayerSequence | null>(null);
   const [progress, setProgress] = useState<Record<string, RosaryProgress>>({});
 
   // The links to pray open the chaplet straight away: "today" or the id of one of CHAPLETS.
-  const { open } = useLocalSearchParams<{ open?: string }>();
+  const { open, practice } = useLocalSearchParams<{ open?: string; practice?: string }>();
   const navigation = useNavigation();
 
   useEffect(() => {
@@ -37,9 +46,39 @@ export default function RosariesScreen() {
 
     if (next) {
       setSequence(next);
-      navigation.setParams({ open: undefined } as never);
+      setOpenedFrom(practice);
+      navigation.setParams({ open: undefined, practice: undefined } as never);
     }
-  }, [open, navigation]);
+  }, [open, practice, navigation]);
+
+  /** Counts a chaplet prayed here and marks the practice of today's plan that asks for it. */
+  const complete = (chapletId: string) => {
+    void counter.record(chapletId);
+    const waiting = [...plan.dueToday, ...plan.thisWeek, ...plan.thisMonth].filter(
+      (other) => plan.marksOf(other).length === 0,
+    );
+    const fulfilled = practiceFulfilledBy(chapletId, waiting, openedFrom);
+    setLastMark(fulfilled ? { practiceId: fulfilled.id, day: today } : null);
+
+    if (fulfilled) {
+      void setPracticeMarks(fulfilled.id, [today], true);
+    }
+  };
+
+  const undoLast = async () => {
+    if (lastMark) {
+      void setPracticeMarks(lastMark.practiceId, [lastMark.day], false);
+      setLastMark(null);
+    }
+
+    await counter.undoLast();
+  };
+
+  // Those added by hand were prayed outside the app and leave the plan as it is.
+  const recordByHand = (chapletId: string) => {
+    setLastMark(null);
+    return counter.record(chapletId);
+  };
 
   return (
     <>
@@ -54,7 +93,7 @@ export default function RosariesScreen() {
           />
         </View>
 
-        <RosaryCounterCard counter={counter} />
+        <RosaryCounterCard counter={{ ...counter, record: recordByHand, undoLast }} />
 
         <RowGroup title="Rosário e outros terços">
           {CHAPLETS.map((chaplet) => (
@@ -81,8 +120,11 @@ export default function RosariesScreen() {
           sequence={sequence}
           progress={progress[sequence.id] ?? NEW_ROSARY}
           onChange={(next) => setProgress((current) => ({ ...current, [sequence.id]: next }))}
-          onRoundCompleted={() => void counter.record(sequence.id)}
-          onClose={() => setSequence(null)}
+          onRoundCompleted={() => complete(sequence.id)}
+          onClose={() => {
+            setSequence(null);
+            setOpenedFrom(undefined);
+          }}
         />
       ) : null}
     </>

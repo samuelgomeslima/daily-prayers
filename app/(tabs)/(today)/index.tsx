@@ -227,7 +227,7 @@ function PlanRow({ practice, isToday, isDone, onToggle }: PlanRowProps) {
           label="Rezar"
           accessibilityLabel={`Rezar: ${practice.title}`}
           leavesArea
-          href={{ pathname: '/rosaries', params: { open: chaplet } }}
+          href={{ pathname: '/rosaries', params: { open: chaplet, practice: practice.id } }}
         />
       ) : null}
     </View>
