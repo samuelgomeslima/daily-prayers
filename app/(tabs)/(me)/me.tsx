@@ -1,5 +1,8 @@
+import { Platform } from 'react-native';
+
 import { Screen } from '@/components/ui/screen';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
+import { ANDROID_TEST } from '@/constants/android-test';
 import { useAuth } from '@/contexts/auth-context';
 
 export default function MeScreen() {
@@ -38,6 +41,14 @@ export default function MeScreen() {
           description="Que dados o app guarda e como apagá-los"
           href="/privacy"
         />
+        {Platform.OS === 'web' && ANDROID_TEST.groupUrl ? (
+          <LinkRow
+            icon="heart.fill"
+            title="Teste o Santificai-vos no Android"
+            description="Ajude o app a chegar ao Google Play"
+            href="/testers"
+          />
+        ) : null}
       </RowGroup>
     </Screen>
   );

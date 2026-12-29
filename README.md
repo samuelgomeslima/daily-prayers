@@ -103,6 +103,12 @@ You can start developing by editing the files inside the **app** directory. This
 - `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
 - Cada busca conta como um pedido em `consume_ai_quota()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
 
+### Teste fechado do Google Play
+
+- O convite aos testadores fica em `/testers`, e os dois links dele, em [`constants/android-test.ts`](constants/android-test.ts). Sem o grupo, a página diz que as inscrições não abriram, e o convite em Meu espaço não aparece. Sem o link do Google Play, ela avisa que o app ainda não pode ser instalado.
+- Os e-mails dos testadores ficam em um Grupo do Google, indicado como lista de testadores no Play Console, e não passam pelo banco do app. Se um dia forem guardados aqui, atualize a política de privacidade e a exclusão de dados.
+- Quando o Google liberar a produção, esvazie os dois links.
+
 ### Doações por Pix
 
 - O cartão no início da tela Hoje ([`components/pix-donation-card.web.tsx`](components/pix-donation-card.web.tsx)) mostra o QR Code e o código "copia e cola". Ele só existe no site: os aplicativos nativos não o recebem, porque as lojas têm regras próprias para doações.
