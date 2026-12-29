@@ -13,7 +13,6 @@ import { getTodayMysterySet, ROSARY_MYSTERY_SETS } from '@/constants/rosary';
 import {
   CHAPLETS,
   createMysterySetSequence,
-  rosarySequence,
   type PrayerSequence,
 } from '@/constants/rosary-sequences';
 import { spacing } from '@/constants/spacing';
@@ -26,15 +25,18 @@ export default function RosariesScreen() {
   const [sequence, setSequence] = useState<PrayerSequence | null>(null);
   const [progress, setProgress] = useState<Record<string, RosaryProgress>>({});
 
-  // The links to pray today's rosary open it straight away.
+  // The links to pray open the chaplet straight away: "today" or the id of one of CHAPLETS.
   const { open } = useLocalSearchParams<{ open?: string }>();
   const navigation = useNavigation();
 
   useEffect(() => {
     const set = open === 'today' ? getTodayMysterySet(ROSARY_MYSTERY_SETS) : undefined;
+    const next = set
+      ? createMysterySetSequence(set)
+      : CHAPLETS.find((chaplet) => chaplet.id === open);
 
-    if (set) {
-      setSequence(createMysterySetSequence(set));
+    if (next) {
+      setSequence(next);
       navigation.setParams({ open: undefined } as never);
     }
   }, [open, navigation]);
@@ -79,11 +81,7 @@ export default function RosariesScreen() {
           sequence={sequence}
           progress={progress[sequence.id] ?? NEW_ROSARY}
           onChange={(next) => setProgress((current) => ({ ...current, [sequence.id]: next }))}
-          onRoundCompleted={() => {
-            // The full Rosary covers the four sets of mysteries.
-            const quantity = sequence.id === rosarySequence.id ? ROSARY_MYSTERY_SETS.length : 1;
-            void counter.record(sequence.id, quantity);
-          }}
+          onRoundCompleted={() => void counter.record(sequence.id)}
           onClose={() => setSequence(null)}
         />
       ) : null}

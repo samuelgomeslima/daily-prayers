@@ -33,6 +33,8 @@ export const SUGGESTED_PRACTICES: PracticeValues[] = [
   { ...EMPTY_PRACTICE, title: 'Meditação' },
   { ...EMPTY_PRACTICE, title: 'Angelus', time_of_day: '12:00' },
   { ...EMPTY_PRACTICE, title: 'Terço' },
+  { ...EMPTY_PRACTICE, title: 'Terço da Misericórdia' },
+  { ...EMPTY_PRACTICE, title: 'Santo Rosário' },
   { ...EMPTY_PRACTICE, title: 'Exame de consciência e oração da noite', time_of_day: '22:00' },
   {
     ...EMPTY_PRACTICE,

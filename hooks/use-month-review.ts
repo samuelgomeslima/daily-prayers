@@ -3,14 +3,15 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { bilingualPrayers } from '@/constants/bilingual-prayers';
-import { CHAPLETS } from '@/constants/rosary-sequences';
+import { ROSARY_COUNTERS } from '@/constants/rosary-sequences';
 import { useAuth } from '@/contexts/auth-context';
 import { useDevotion } from '@/contexts/devotion-context';
-import { fetchRosariesSince } from '@/hooks/use-rosary-counter';
+import { fetchRosaries } from '@/hooks/use-rosary-counter';
 import { postToAi, SessionExpiredError } from '@/utils/ai-request';
 import { saveOnDevice } from '@/utils/device-data';
 import { fromDayKey, toDayKey } from '@/utils/life-plan';
 import { buildMonthFacts, type MonthFacts, reviewMonths, reviewsKey } from '@/utils/month-review';
+import { counterOf } from '@/utils/rosary-counters';
 
 type Review = { facts: MonthFacts; text: string };
 type Reviews = Record<string, Review>;
@@ -18,8 +19,9 @@ type Rosaries = Parameters<typeof buildMonthFacts>[2]['rosaries'];
 
 const NAMES = {
   prayer: (id: string) => bilingualPrayers.find((prayer) => prayer.id === id)?.title,
-  // The other ones are the sets of mysteries and what was added by hand to the counter.
-  chaplet: (id: string) => CHAPLETS.find((chaplet) => chaplet.id === id)?.name ?? 'Terço',
+  // The other ones were added by hand before the counter asked which chaplet it was.
+  chaplet: (id: string) =>
+    ROSARY_COUNTERS.find((counter) => counter.id === counterOf(id))?.name ?? 'Terço',
 };
 
 /** What was recorded in one month and the text that the AI wrote about it. */
@@ -54,7 +56,7 @@ export function useMonthReview(month: string) {
     try {
       const start = fromDayKey(firstDay);
       start.setHours(0, 0, 0, 0);
-      const rows = await fetchRosariesSince(userId, start);
+      const rows = await fetchRosaries(userId, start);
 
       if (isMounted.current) {
         setHasLoadError(false);

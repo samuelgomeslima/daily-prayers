@@ -4,10 +4,12 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { ROSARY_COUNTERS } from '@/constants/rosary-sequences';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import type { RosaryCounter } from '@/hooks/use-rosary-counter';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import { type RosaryCount, UNKNOWN_CHAPLET } from '@/utils/rosary-counters';
 
 export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
   const { isInitializing } = useAuth();
@@ -53,9 +55,9 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
       ) : (
         <>
           <View style={styles.stats}>
-            <Stat label="Hoje" value={show(stats?.today)} color={accentColor} />
-            <Stat label="Este mês" value={show(stats?.thisMonth)} color={accentColor} />
-            <Stat label="Total" value={show(stats?.total)} color={accentColor} />
+            <Stat label="Hoje" value={show(stats?.all.today)} color={accentColor} />
+            <Stat label="Este mês" value={show(stats?.all.thisMonth)} color={accentColor} />
+            <Stat label="Total" value={show(stats?.all.total)} color={accentColor} />
           </View>
 
           {counter.hasError ? (
@@ -74,17 +76,20 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
             </View>
           ) : null}
 
-          <Pressable
-            accessibilityRole="button"
-            disabled={isBusy}
-            onPress={() => perform(() => counter.record('manual'))}
-            style={({ pressed }) => [
-              styles.button,
-              { backgroundColor: accentColor },
-              (pressed || isBusy) && styles.dimmed,
-            ]}>
-            <ThemedText tone="onTint" style={styles.buttonLabel}>Registrar um terço</ThemedText>
-          </Pressable>
+          <View>
+            {ROSARY_COUNTERS.map(({ id, name }) => (
+              <CounterRow
+                key={id}
+                name={name}
+                count={stats ? (stats.byCounter[id] ?? NO_COUNT) : null}
+                disabled={isBusy}
+                onAdd={() => perform(() => counter.record(id))}
+              />
+            ))}
+            {stats?.byCounter[UNKNOWN_CHAPLET] ? (
+              <CounterRow name="Sem tipo informado" count={stats.byCounter[UNKNOWN_CHAPLET]} />
+            ) : null}
+          </View>
 
           {counter.canUndo ? (
             <Pressable
@@ -98,12 +103,62 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
           ) : null}
 
           <ThemedText style={styles.hint}>
-            Os terços concluídos aqui no app entram nesta conta sozinhos. O Santo Rosário completo
-            vale quatro terços.
+            Os terços concluídos aqui no app entram no contador certo sozinhos. Para os que rezou
+            fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.
           </ThemedText>
         </>
       )}
     </ThemedView>
+  );
+}
+
+const NO_COUNT: RosaryCount = { today: 0, thisMonth: 0, total: 0 };
+
+type CounterRowProps = {
+  name: string;
+  /** Null until the numbers arrive. */
+  count: RosaryCount | null;
+  disabled?: boolean;
+  onAdd?: () => void;
+};
+
+/** The counter of one kind of chaplet, with a button to add one prayed outside the app. */
+function CounterRow({ name, count, disabled, onAdd }: CounterRowProps) {
+  const accentColor = useThemeColor({}, 'tint');
+  const borderColor = useThemeColor({}, 'border');
+  const details = count ? `Hoje ${count.today} · Este mês ${count.thisMonth}` : ' ';
+
+  return (
+    <View style={[styles.counter, { borderTopColor: borderColor }]}>
+      <View
+        accessible
+        accessibilityLabel={count ? `${name}: ${details} · Total ${count.total}` : name}
+        style={styles.counterMain}>
+        <View style={styles.flex}>
+          <ThemedText style={styles.counterName}>{name}</ThemedText>
+          <ThemedText style={styles.statLabel}>{details}</ThemedText>
+        </View>
+        <ThemedText style={[styles.counterTotal, { color: accentColor }]}>
+          {count ? count.total : '–'}
+        </ThemedText>
+      </View>
+      {onAdd ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Registrar: ${name}`}
+          disabled={disabled}
+          onPress={onAdd}
+          style={({ pressed }) => [
+            styles.add,
+            { borderColor: accentColor },
+            (pressed || disabled) && styles.dimmed,
+          ]}>
+          <ThemedText style={[styles.addLabel, { color: accentColor }]}>+</ThemedText>
+        </Pressable>
+      ) : (
+        <View style={styles.addSpace} />
+      )}
+    </View>
   );
 }
 
@@ -153,6 +208,44 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     opacity: 0.75,
+  },
+  counter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingVertical: 8,
+    borderTopWidth: 1,
+  },
+  counterMain: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  counterName: {
+    fontWeight: '700',
+    lineHeight: 22,
+  },
+  counterTotal: {
+    fontSize: 22,
+    lineHeight: 28,
+    fontWeight: '700',
+  },
+  add: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addLabel: {
+    fontSize: 24,
+    lineHeight: 28,
+    fontWeight: '600',
+  },
+  addSpace: {
+    width: 44,
   },
   button: {
     borderRadius: 12,
