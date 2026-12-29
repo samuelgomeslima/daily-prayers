@@ -99,6 +99,11 @@ You can start developing by editing the files inside the **app** directory. This
 - `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
 - Cada busca conta como um pedido em `consume_ai_quota()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
 
+### Doações por Pix
+
+- O cartão no início da tela Hoje ([`components/pix-donation-card.web.tsx`](components/pix-donation-card.web.tsx)) mostra o QR Code e o código "copia e cola". Ele só existe no site: os aplicativos nativos não o recebem, porque as lojas têm regras próprias para doações.
+- A chave, o nome do titular e a cidade ficam em [`constants/donation.ts`](constants/donation.ts). Enquanto faltar um deles, o cartão não aparece. Só preencha com uma chave já cadastrada no banco, e faça um Pix de teste depois de publicar.
+
 ### Recursos oficiais do Vaticano
 
 - Acesse diretamente o portal [vatican.va](https://www.vatican.va/content/vatican/pt.html) para consultar constituições apostólicas, homilias e documentos litúrgicos da Santa Sé, preservando a experiência original publicada pelo Vaticano.
