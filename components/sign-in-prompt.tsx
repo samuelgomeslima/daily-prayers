@@ -5,7 +5,7 @@ import { ThemedText } from '@/components/themed-text';
 import { useAuth } from '@/contexts/auth-context';
 
 /** Takes the place of what needs the AI while there is no session to send. */
-export function SignInPrompt({ purpose = 'perguntar' }: { purpose?: string }) {
+export function SignInPrompt({ text = 'Entre na sua conta para perguntar.' }: { text?: string }) {
   const { user, isInitializing } = useAuth();
 
   // Signed in, but the expired session was not renewed yet, usually for lack of internet. The
@@ -26,7 +26,7 @@ export function SignInPrompt({ purpose = 'perguntar' }: { purpose?: string }) {
 
   return (
     <View style={styles.container}>
-      <ThemedText style={styles.text}>Entre na sua conta para {purpose}.</ThemedText>
+      <ThemedText style={styles.text}>{text}</ThemedText>
       <Link withAnchor href="/account" accessibilityRole="button">
         <ThemedText type="link">Entrar ou criar conta gratuita</ThemedText>
       </Link>

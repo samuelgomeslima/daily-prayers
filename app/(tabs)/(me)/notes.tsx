@@ -15,6 +15,7 @@ import { AuthForm } from '@/components/auth-form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
+import { VoiceInput } from '@/components/voice-input';
 import { CONTENT_WIDTH } from '@/constants/spacing';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
@@ -91,6 +92,8 @@ export default function NotesScreen() {
   const [searchTerm, setSearchTerm] = useState('');
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  // While the text of an audio is on its way, the form must stay on the same note.
+  const [isDictating, setIsDictating] = useState(false);
   const [isFetching, setIsFetching] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [notesError, setNotesError] = useState<string | null>(null);
@@ -180,6 +183,10 @@ export default function NotesScreen() {
     setIsSaving(false);
   }, [content, editingNoteId, resetForm, title]);
 
+  const handleSpokenText = useCallback((text: string) => {
+    setContent((current) => [current.trimEnd(), text].filter(Boolean).join('\n\n'));
+  }, []);
+
   const handleSelectNote = useCallback((note: Note) => {
     setEditingNoteId(note.id);
     setTitle(note.title);
@@ -236,7 +243,7 @@ export default function NotesScreen() {
     });
   }, [meaningResults, notes, searchTerm]);
 
-  const isSaveDisabled = isSaving || (!title.trim() && !content.trim());
+  const isSaveDisabled = isSaving || isDictating || (!title.trim() && !content.trim());
 
   const renderItem = useCallback(
     ({ item }: { item: Note }) => {
@@ -248,6 +255,7 @@ export default function NotesScreen() {
           accessibilityHint="Toque para carregar a anotação no formulário"
           accessibilityRole="button"
           accessibilityState={{ selected: isActive }}
+          disabled={isDictating}
           onPress={() => handleSelectNote(item)}
           style={({ pressed }) => [
             styles.noteCard,
@@ -280,6 +288,7 @@ export default function NotesScreen() {
             <Pressable
               accessibilityHint="Remove a anotação da lista"
               accessibilityRole="button"
+              disabled={isDictating && isActive}
               onPress={() => handleDeleteNote(item.id)}
               style={({ pressed }) => [
                 styles.deleteButton,
@@ -304,7 +313,7 @@ export default function NotesScreen() {
         </Pressable>
       );
     },
-    [accentColor, borderColor, editingNoteId, foundWords, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
+    [accentColor, borderColor, editingNoteId, foundWords, handleDeleteNote, handleSelectNote, isDictating, mutedText, overlayColor, palette, surface],
   );
 
   if (isInitializing && !user) {
@@ -444,10 +453,18 @@ export default function NotesScreen() {
                   multiline
                   textAlignVertical="top"
                 />
+                <VoiceInput
+                  key={userId}
+                  label="Gravar áudio"
+                  maxMinutes={10}
+                  onText={handleSpokenText}
+                  onBusyChange={setIsDictating}
+                />
                 <View style={styles.formActions}>
                   {editingNoteId ? (
                     <Pressable
                       accessibilityRole="button"
+                      disabled={isDictating}
                       onPress={resetForm}
                       style={({ pressed }) => [
                         styles.secondaryButton,

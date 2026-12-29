@@ -30,7 +30,7 @@ export default function MonthReviewScreen() {
         <MonthReview key={user?.id} />
       ) : (
         <Card style={styles.card}>
-          <SignInPrompt purpose="ver a retrospectiva do mês" />
+          <SignInPrompt text="Entre na sua conta para ver a retrospectiva do mês." />
         </Card>
       )}
     </ParallaxScrollView>
