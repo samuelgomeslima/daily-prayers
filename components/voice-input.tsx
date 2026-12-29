@@ -38,6 +38,8 @@ function BrowserVoiceInput({ label, maxMinutes, onText, onBusyChange }: VoiceInp
 
   useEffect(() => {
     onBusyChange?.(isBusy);
+    // Withdrawing the permission removes the recorder, and its audio, while the screen stays open.
+    return () => onBusyChange?.(false);
   }, [isBusy, onBusyChange]);
 
   return (
