@@ -14,9 +14,11 @@ import {
 import { AuthForm } from '@/components/auth-form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Button } from '@/components/ui/button';
 import { CONTENT_WIDTH } from '@/constants/spacing';
 import { Colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
+import { MAX_SEARCH_LENGTH, useNotesSearch } from '@/hooks/use-notes-search';
 import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { getSupabase } from '@/utils/supabase';
@@ -205,7 +207,23 @@ export default function NotesScreen() {
     [editingNoteId, resetForm],
   );
 
+  const {
+    results: meaningResults,
+    notice: searchNotice,
+    isSearching,
+    search: searchByMeaning,
+  } = useNotesSearch(notes, searchTerm);
+
+  const foundWords = useMemo(
+    () => new Map(meaningResults?.map(({ note, words }) => [note.id, words])),
+    [meaningResults],
+  );
+
   const filteredNotes = useMemo(() => {
+    if (meaningResults) {
+      return meaningResults.map(({ note }) => note);
+    }
+
     const query = searchTerm.trim().toLowerCase();
 
     if (!query) {
@@ -216,13 +234,14 @@ export default function NotesScreen() {
       const haystack = `${note.title} ${note.content}`.toLowerCase();
       return haystack.includes(query);
     });
-  }, [notes, searchTerm]);
+  }, [meaningResults, notes, searchTerm]);
 
   const isSaveDisabled = isSaving || (!title.trim() && !content.trim());
 
   const renderItem = useCallback(
     ({ item }: { item: Note }) => {
       const isActive = editingNoteId === item.id;
+      const words = foundWords.get(item.id);
 
       return (
         <Pressable
@@ -250,6 +269,11 @@ export default function NotesScreen() {
           {item.content ? (
             <ThemedText style={styles.noteContent} numberOfLines={3}>
               {item.content}
+            </ThemedText>
+          ) : null}
+          {words ? (
+            <ThemedText style={[styles.foundWords, { color: accentColor }]} numberOfLines={2}>
+              Encontrada por: {words.slice(0, 5).join(', ')}
             </ThemedText>
           ) : null}
           <View style={styles.noteActions}>
@@ -280,7 +304,7 @@ export default function NotesScreen() {
         </Pressable>
       );
     },
-    [accentColor, borderColor, editingNoteId, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
+    [accentColor, borderColor, editingNoteId, foundWords, handleDeleteNote, handleSelectNote, mutedText, overlayColor, palette, surface],
   );
 
   if (isInitializing && !user) {
@@ -349,7 +373,44 @@ export default function NotesScreen() {
                 autoCorrect
                 accessibilityLabel="Pesquisar anotações"
                 returnKeyType="search"
+                maxLength={MAX_SEARCH_LENGTH}
+                onSubmitEditing={() => void searchByMeaning()}
               />
+              {searchTerm.trim() && notes.length > 0 ? (
+                <View style={styles.meaningSearch} accessibilityLiveRegion="polite">
+                  {isSearching ? (
+                    <View style={styles.searching}>
+                      <ActivityIndicator color={accentColor} />
+                      <ThemedText tone="textMuted">Procurando pelo sentido...</ThemedText>
+                    </View>
+                  ) : meaningResults ? (
+                    <>
+                      {searchNotice ? (
+                        <ThemedText style={styles.searchNote}>{searchNotice}</ThemedText>
+                      ) : null}
+                      {meaningResults.length > 0 ? (
+                        <ThemedText tone="textMuted" style={styles.searchNote}>
+                          {meaningResults.length === 1
+                            ? '1 anotação encontrada.'
+                            : `${meaningResults.length} anotações encontradas, da mais próxima do assunto à mais distante.`}
+                        </ThemedText>
+                      ) : null}
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        label="Buscar pelo sentido"
+                        variant="outline"
+                        onPress={() => void searchByMeaning()}
+                      />
+                      <ThemedText tone="textMuted" style={styles.searchNote}>
+                        Encontra também anotações que falam do assunto com outras palavras. Só o que
+                        você escreve na busca vai para um serviço externo de IA. Suas anotações não vão.
+                      </ThemedText>
+                    </>
+                  )}
+                </View>
+              ) : null}
               <ThemedView
                 style={[styles.formCard, { borderColor }]}
                 lightColor={Colors.light.surface}
@@ -478,6 +539,20 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
   },
+  meaningSearch: {
+    gap: 8,
+  },
+  searching: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+  },
+  searchNote: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
   textarea: {
     borderWidth: 1,
     borderRadius: 12,
@@ -559,6 +634,10 @@ const styles = StyleSheet.create({
   noteContent: {
     fontSize: 15,
     lineHeight: 20,
+  },
+  foundWords: {
+    fontSize: 13,
+    lineHeight: 18,
   },
   noteActions: {
     marginTop: 8,
