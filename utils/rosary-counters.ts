@@ -1,0 +1,72 @@
+// Which counter each prayed chaplet belongs to, and which chaplet a practice of the plan means.
+
+export type PrayedChaplet = { id: string; chaplet_id: string; quantity: number; prayed_at: string };
+
+export type RosaryCount = { today: number; thisMonth: number; total: number };
+
+/** The daily chaplet, whatever its mysteries. Those prayed in the app are "rosary-joyful" and so on. */
+export const DAILY_CHAPLET = 'rosary';
+export const FULL_ROSARY = 'dominican-rosary';
+/** Added by hand before the app asked which chaplet it was. */
+export const UNKNOWN_CHAPLET = 'manual';
+
+/** The full Rosary covers the four sets of mysteries, so it is saved as four chaplets. */
+export const quantityOf = (chapletId: string) => (chapletId === FULL_ROSARY ? 4 : 1);
+
+export const counterOf = (chapletId: string) =>
+  chapletId.startsWith(`${DAILY_CHAPLET}-`) ? DAILY_CHAPLET : chapletId;
+
+const isSameMonth = (a: Date, b: Date) =>
+  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+const isSameDay = (a: Date, b: Date) => isSameMonth(a, b) && a.getDate() === b.getDate();
+
+const noCount = (): RosaryCount => ({ today: 0, thisMonth: 0, total: 0 });
+
+/**
+ * Counts by the calendar of the device. "all" is in chaplets, where a full Rosary is worth four,
+ * and "byCounter" is in times prayed, where it is one.
+ */
+export function countRosaries(items: PrayedChaplet[], now: Date) {
+  const all = noCount();
+  const byCounter: Record<string, RosaryCount> = {};
+  // One just sent may still be in the list of those waiting on the device.
+  const unique = new Map(items.map((item) => [item.id, item]));
+
+  for (const { chaplet_id: chapletId, quantity, prayed_at: prayedAt } of unique.values()) {
+    const date = new Date(prayedAt);
+    const count = (byCounter[counterOf(chapletId)] ??= noCount());
+    const add = (target: RosaryCount, amount: number) => {
+      target.total += amount;
+      target.thisMonth += isSameMonth(date, now) ? amount : 0;
+      target.today += isSameDay(date, now) ? amount : 0;
+    };
+
+    add(all, quantity);
+    add(count, quantity / quantityOf(chapletId));
+  }
+
+  return { all, byCounter };
+}
+
+const CHAPLET_WORDS: [RegExp, string][] = [
+  [/misericordia/, 'divine-mercy-chaplet'],
+  [/sao jose/, 'saint-joseph-chaplet'],
+  [/imaculado/, 'immaculate-heart-chaplet'],
+  [/bizantino|chotki/, 'byzantine-chaplet'],
+  [/terco missionario/, 'missionary-chaplet'],
+];
+
+/**
+ * The chaplet that a practice of the life plan asks for, by its title: the id of a chaplet,
+ * "today" for the mysteries of the day, or null when it is not a chaplet.
+ */
+export function chapletOfPractice(title: string): string | null {
+  const text = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  if (!/\b(terco|rosario)\b/.test(text)) {
+    return null;
+  }
+
+  const known = CHAPLET_WORDS.find(([words]) => words.test(text));
+  return known?.[1] ?? (/\bterco\b/.test(text) ? 'today' : FULL_ROSARY);
+}

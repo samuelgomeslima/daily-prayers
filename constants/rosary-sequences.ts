@@ -1,4 +1,5 @@
 import { ROSARY_MYSTERY_SETS, type MysterySet } from '@/constants/rosary';
+import { DAILY_CHAPLET, FULL_ROSARY } from '@/utils/rosary-counters';
 
 export type PrayerBead = {
   id: string;
@@ -75,7 +76,7 @@ const createMysterySections = (set: MysterySet, prefix: string) =>
   });
 
 export const rosarySequence: PrayerSequence = {
-  id: 'dominican-rosary',
+  id: FULL_ROSARY,
   name: 'Santo Rosário',
   description:
     'Reze o rosário dominicano segundo o método de São Luís Maria Grignion de Montfort, com as meditações e oferecimentos próprios de cada mistério.',
@@ -348,4 +349,10 @@ export const CHAPLETS: PrayerSequence[] = [
   immaculateHeartSequence,
   byzantineSequence,
   missionarySequence,
+];
+
+/** What the person can count, one counter for each kind of chaplet. */
+export const ROSARY_COUNTERS: { id: string; name: string }[] = [
+  { id: DAILY_CHAPLET, name: 'Santo Terço' },
+  ...CHAPLETS.map(({ id, name }) => ({ id, name })),
 ];

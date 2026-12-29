@@ -4,20 +4,10 @@ import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
 import { saveOnDevice } from '@/utils/device-data';
+import { countRosaries, type PrayedChaplet, quantityOf } from '@/utils/rosary-counters';
 import { getSupabase } from '@/utils/supabase';
 
-type RosaryStats = {
-  total: number;
-  today: number;
-  thisMonth: number;
-};
-
-type Completion = {
-  id: string;
-  chaplet_id: string;
-  quantity: number;
-  prayed_at: string;
-};
+type Completion = PrayedChaplet;
 
 // Only identifies a row, so that sending the same rosary twice does not count it twice.
 export function createId() {
@@ -25,10 +15,6 @@ export function createId() {
     const random = Math.floor(Math.random() * 16);
     return (char === 'x' ? random : (random % 4) + 8).toString(16);
   });
-}
-
-function deviceTimeZone() {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo';
 }
 
 const pendingKey = (userId: string) => `@daily-prayers/pending-rosaries/${userId}`;
@@ -64,31 +50,6 @@ function updatePending(userId: string, change: (pending: Completion[]) => Comple
   return task;
 }
 
-const sumQuantity = (items: Completion[]) => items.reduce((sum, item) => sum + item.quantity, 0);
-
-const isSameMonth = (a: Date, b: Date) =>
-  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
-const isSameDay = (a: Date, b: Date) => isSameMonth(a, b) && a.getDate() === b.getDate();
-
-/**
- * Adds the rosaries still waiting for the internet to the last numbers from the database.
- * Both are placed by date, because the day or month may turn while the phone is offline.
- */
-function combineStats(stats: RosaryStats, fetchedAt: Date, pending: Completion[]): RosaryStats {
-  const now = new Date();
-  const prayedAt = (item: Completion) => new Date(item.prayed_at);
-
-  return {
-    total: stats.total + sumQuantity(pending),
-    today:
-      (isSameDay(fetchedAt, now) ? stats.today : 0) +
-      sumQuantity(pending.filter((item) => isSameDay(prayedAt(item), now))),
-    thisMonth:
-      (isSameMonth(fetchedAt, now) ? stats.thisMonth : 0) +
-      sumQuantity(pending.filter((item) => isSameMonth(prayedAt(item), now))),
-  };
-}
-
 async function sendPending(userId: string) {
   const pending = await readPending(userId);
 
@@ -111,34 +72,42 @@ async function sendPending(userId: string) {
   await updatePending(userId, (current) => current.filter((item) => !sentIds.has(item.id)));
 }
 
-/** Each rosary since the given moment, after sending the ones that waited on the device. */
-export async function fetchRosariesSince(userId: string, since: Date) {
+const PAGE_SIZE = 1000;
+
+/**
+ * Each rosary, or only those since the given moment, after sending the ones that waited on the
+ * device. Supabase returns at most 1000 rows per request, so longer lists come in pages.
+ */
+export async function fetchRosaries(userId: string, since?: Date): Promise<Completion[]> {
   await sendPending(userId);
 
-  const { data, error } = await getSupabase()
-    .from('rosary_completions')
-    .select('chaplet_id, quantity, prayed_at')
-    .eq('user_id', userId)
-    .gte('prayed_at', since.toISOString())
-    .order('prayed_at', { ascending: false });
+  const rosaries: Completion[] = [];
 
-  if (error) {
-    throw error;
+  for (;;) {
+    let query = getSupabase()
+      .from('rosary_completions')
+      .select('id, chaplet_id, quantity, prayed_at')
+      .eq('user_id', userId);
+
+    if (since) {
+      query = query.gte('prayed_at', since.toISOString());
+    }
+
+    const { data, error } = await query
+      .order('prayed_at', { ascending: false })
+      .order('id')
+      .range(rosaries.length, rosaries.length + PAGE_SIZE - 1);
+
+    if (error) {
+      throw error;
+    }
+
+    rosaries.push(...(data as Completion[]));
+
+    if (data.length < PAGE_SIZE) {
+      return rosaries;
+    }
   }
-
-  return data as Omit<Completion, 'id'>[];
-}
-
-async function fetchStats(): Promise<RosaryStats> {
-  const { data, error } = await getSupabase()
-    .rpc('rosary_stats', { p_timezone: deviceTimeZone() })
-    .single<{ total: number; today: number; this_month: number }>();
-
-  if (error) {
-    throw error;
-  }
-
-  return { total: data.total, today: data.today, thisMonth: data.this_month };
 }
 
 /**
@@ -148,7 +117,7 @@ async function fetchStats(): Promise<RosaryStats> {
 export function useRosaryCounter() {
   const { user } = useAuth();
   const userId = user?.id ?? null;
-  const [synced, setSynced] = useState<{ stats: RosaryStats; fetchedAt: Date } | null>(null);
+  const [synced, setSynced] = useState<Completion[] | null>(null);
   const [pending, setPending] = useState<Completion[]>([]);
   const [hasError, setHasError] = useState(false);
   const [lastId, setLastId] = useState<string | null>(null);
@@ -164,7 +133,7 @@ export function useRosaryCounter() {
 
       const task = queueRef.current.then(async () => {
         let failed = false;
-        let nextStats: RosaryStats | null = null;
+        let fetched: Completion[] | null = null;
         const known = await readPending(userId);
 
         // Shows what the device already knows; the network may take long to answer or fail.
@@ -174,8 +143,7 @@ export function useRosaryCounter() {
 
         try {
           await change?.(userId);
-          await sendPending(userId);
-          nextStats = await fetchStats();
+          fetched = await fetchRosaries(userId);
         } catch (error) {
           failed = true;
           console.warn('Não foi possível sincronizar os terços.', error);
@@ -190,8 +158,8 @@ export function useRosaryCounter() {
         setHasError(failed);
         setPending(stillPending);
 
-        if (nextStats) {
-          setSynced({ stats: nextStats, fetchedAt: new Date() });
+        if (fetched) {
+          setSynced(fetched);
         }
       });
 
@@ -222,7 +190,7 @@ export function useRosaryCounter() {
   }, [run]);
 
   const record = useCallback(
-    async (chapletId: string, quantity = 1) => {
+    async (chapletId: string) => {
       if (!userId) {
         return;
       }
@@ -230,7 +198,7 @@ export function useRosaryCounter() {
       const completion: Completion = {
         id: createId(),
         chaplet_id: chapletId,
-        quantity,
+        quantity: quantityOf(chapletId),
         prayed_at: new Date().toISOString(),
       };
 
@@ -274,7 +242,7 @@ export function useRosaryCounter() {
   }, [lastId, run]);
 
   const stats = useMemo(
-    () => (synced ? combineStats(synced.stats, synced.fetchedAt, pending) : null),
+    () => (synced ? countRosaries([...synced, ...pending], new Date()) : null),
     [pending, synced],
   );
 

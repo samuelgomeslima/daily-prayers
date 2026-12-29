@@ -19,6 +19,7 @@ import { useDayPlan } from '@/hooks/use-day-plan';
 import { useIsWide } from '@/hooks/use-is-wide';
 import { usePalette } from '@/hooks/use-palette';
 import { formatDay, fromDayKey, MONTH_NAMES, type Practice } from '@/utils/life-plan';
+import { chapletOfPractice } from '@/utils/rosary-counters';
 
 const WEEKDAYS = [
   'Domingo',
@@ -29,8 +30,6 @@ const WEEKDAYS = [
   'Sexta-feira',
   'Sábado',
 ];
-
-const isRosary = (practice: Practice) => /\b(terço|rosário)\b/i.test(practice.title);
 
 function describeToday(today: string): string {
   const date = fromDayKey(today);
@@ -180,7 +179,8 @@ type PlanRowProps = {
 
 function PlanRow({ practice, isToday, isDone, onToggle }: PlanRowProps) {
   const palette = usePalette();
-  const canPray = isToday && !isDone && isRosary(practice);
+  const chaplet = isToday && !isDone ? chapletOfPractice(practice.title) : null;
+  const canPray = chaplet !== null;
   const period =
     practice.frequency === 'monthly'
       ? 'Neste mês'
@@ -188,7 +188,7 @@ function PlanRow({ practice, isToday, isDone, onToggle }: PlanRowProps) {
         ? 'Nesta semana'
         : null;
   const details = [
-    canPray ? getTodayMysterySet(ROSARY_MYSTERY_SETS)?.title : null,
+    chaplet === 'today' ? getTodayMysterySet(ROSARY_MYSTERY_SETS)?.title : null,
     period,
     canPray ? practice.time_of_day : null,
   ].filter(Boolean);
@@ -227,7 +227,7 @@ function PlanRow({ practice, isToday, isDone, onToggle }: PlanRowProps) {
           label="Rezar"
           accessibilityLabel={`Rezar: ${practice.title}`}
           leavesArea
-          href={{ pathname: '/rosaries', params: { open: 'today' } }}
+          href={{ pathname: '/rosaries', params: { open: chaplet } }}
         />
       ) : null}
     </View>
