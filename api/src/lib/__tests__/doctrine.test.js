@@ -41,6 +41,26 @@ describe('createLibrary', () => {
   });
 });
 
+describe('the library of the app', () => {
+  const real = createLibrary(readDocuments());
+
+  for (const [question, ref] of [
+    ['Quantos sacramentos existem e quem os instituiu?', 'fórmula 17'],
+    ['Quantos sacramentos existem e quem os instituiu?', 'pergunta 267'],
+    ['Quais são os sacramentos?', 'fórmula 17'],
+    ['Quais são os mandamentos?', 'fórmula 15'],
+    ['Quais são os pecados capitais?', 'fórmula 23'],
+    ['Quem é Deus?', 'pergunta 2'],
+    ['O que é a oração?', 'pergunta 414'],
+    ['Para onde vão as crianças que morrem sem batismo?', 'pergunta 100'],
+    ['Posso faltar à missa no domingo?', 'pergunta 217'],
+  ]) {
+    it(`finds ${ref} for "${question}"`, () => {
+      assert.ok(real.search(question).some((passage) => passage.ref === ref));
+    });
+  }
+});
+
 describe('withSources', () => {
   const passages = [{ ref: 'um' }, { ref: 'dois' }, { ref: 'três' }];
 

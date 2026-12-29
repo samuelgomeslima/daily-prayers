@@ -12,7 +12,7 @@ const STOPWORDS = new Set(
   entre era essa esse esta estar este eu foi ha isso isto ja lhe lhes mais mas me mesmo meu minha muito na
   nao nas nem no nos nossa nosso num numa o os ou para pela pelas pelo pelos per por porque pode posso qual
   quais quando que quem se sem ser seu seus so sobre sua suas sao tambem te tem ter um uma voce vos diz
-  fala explique igreja catolica catolico deve devo fazer faz`.split(/\s+/),
+  fala explique quanto quanta quantos quantas existe existem significa igreja catolica catolico deve devo fazer faz`.split(/\s+/),
 );
 
 // What people write, and the words that the documents use for it.
@@ -28,6 +28,7 @@ const SYNONYMS = {
   comungar: 'comunhao',
   confirmacao: 'crisma',
   hostia: 'eucaristia',
+  mandamentos: 'decalogo',
   maria: 'nossa senhora',
   mentir: 'mentira falsidade',
   morrer: 'morte',
@@ -37,6 +38,11 @@ const SYNONYMS = {
   roubar: 'furtos',
   uncao: 'extrema uncao',
 };
+
+// "Quais são os sete sacramentos?" is what answers "quantos" and "quais", but who asks does not
+// write the number, and the answer is a list of other words.
+const ASKS_FOR_LIST = /\b(quais|quantos|quantas)\b/i;
+const LIST_HEADING = /^Quais são [ao]s (dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez) /;
 
 /** Word stems without accents, so that "orações" finds "oração". */
 function tokenize(text) {
@@ -81,7 +87,12 @@ function createLibrary(documents) {
       const counts = new Map();
       const tokens = tokenize(`${section} ${text}`);
       tokens.forEach((token) => counts.set(token, (counts.get(token) ?? 0) + 1));
-      return { document, ref, text, note, counts, length: tokens.length };
+      // In a catechism, the question of the passage tells best what it is about.
+      const isList = LIST_HEADING.test(text);
+      const heading = new Set(
+        text.includes('?') ? tokenize(text.slice(0, text.indexOf('?')).replace(LIST_HEADING, '')) : [],
+      );
+      return { document, ref, text, note, counts, heading, isList, length: tokens.length };
     }),
   );
 
@@ -95,8 +106,9 @@ function createLibrary(documents) {
   /** The best passages for a question, from the most to the least relevant. */
   function search(question, { limit = 8, perDocument = 8, maxCharacters = 8000 } = {}) {
     const terms = [...new Set(tokenizeQuestion(question))].filter((term) => frequency.has(term));
+    const asksForList = ASKS_FOR_LIST.test(question);
     const ranked = passages
-      .map((passage) => ({ passage, score: scoreOf(passage, terms) }))
+      .map((passage) => ({ passage, score: scoreOf(passage, terms, asksForList) }))
       .filter(({ score }) => score > 0)
       .sort((first, second) => second.score - first.score);
 
@@ -129,10 +141,18 @@ function createLibrary(documents) {
     }));
   }
 
-  function scoreOf({ counts, length }, terms) {
+  function scoreOf({ counts, heading, isList, length }, terms, asksForList) {
+    const headingMatch =
+      (terms.filter((term) => heading.has(term)).length / (heading.size || 1)) * (asksForList && isList ? 3 : 1);
+
     return terms.reduce((score, term) => {
       const count = counts.get(term) ?? 0;
       const rarity = Math.log(1 + (passages.length - frequency.get(term) + 0.5) / (frequency.get(term) + 0.5));
+
+      if (heading.has(term)) {
+        score += rarity * headingMatch;
+      }
+
       return score + (rarity * count * (K1 + 1)) / (count + K1 * (1 - B + (B * length) / averageLength));
     }, 0);
   }
