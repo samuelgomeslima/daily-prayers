@@ -6,9 +6,20 @@ const AVE_MARIA =
   'Ave, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell’ora della nostra morte. Amen.';
 
 /**
- * The prayers of bilingual-prayers.ts, by id. These are the words that people already pray in each
- * language, and not translations from Portuguese. The exception is the one to the Holy Family, by
- * Pope Francis, which is a free translation.
+ * The prayers of bilingual-prayers.ts, by id, in the words that the Church publishes in each
+ * language, and not translated from Portuguese. Checked in December 2026 with:
+ *
+ * - The Compendium of the Catechism of the Catholic Church, for most of them.
+ * - The bishops of the United States (usccb.org): Creed, Our Father, Angelus, contrition and Holy
+ *   Spirit in English. To Saint Joseph too, here with "thee" in the place of "you".
+ * - Catechism no. 2 of Baltimore: the Act of Love in English.
+ * - The Douay-Rheims Bible: Magnificat and Benedictus in English, in current spelling and with
+ *   "tender mercy" in the place of "bowels of the mercy".
+ * - The bishops of Italy: to Saint Joseph. Vatican News: the new "Padre nostro".
+ * - Holy See Press Office, 29 September 2018: to Saint Michael.
+ * - Amoris laetitia, 325, as in Vatican News: to the Holy Family.
+ *
+ * Not found in an official source: what follows the first sentence of "Vieni, Santo Spirito".
  */
 export const TRANSLATED_PRAYERS: Record<string, TranslatedPrayer> = {
   credo: {
@@ -114,7 +125,7 @@ Let us pray: Pour forth, we beseech thee, O Lord, thy grace into our hearts, tha
     },
     'it-IT': {
       title: 'Angelus',
-      text: `V. L’Angelo del Signore portò l’annuncio a Maria.
+      text: `V. L’Angelo del Signore portò l’annunzio a Maria.
 R. Ed ella concepì per opera dello Spirito Santo.
 
 ${AVE_MARIA}
@@ -132,37 +143,37 @@ ${AVE_MARIA}
 V. Prega per noi, santa Madre di Dio.
 R. Perché siamo resi degni delle promesse di Cristo.
 
-Preghiamo: Infondi nel nostro spirito la tua grazia, o Padre; tu, che nell’annuncio dell’angelo ci hai rivelato l’incarnazione del tuo Figlio, per la sua passione e la sua croce guidaci alla gloria della risurrezione. Per Cristo nostro Signore. Amen.`,
+Preghiamo: Infondi nel nostro spirito la tua grazia, o Padre; tu, che nell’annunzio dell’angelo ci hai rivelato l’incarnazione del tuo Figlio, per la sua passione e la sua croce guidaci alla gloria della risurrezione. Per Cristo nostro Signore. Amen.`,
     },
   },
   'sagrada-familia': {
     'en-US': {
       title: 'Prayer to the Holy Family',
-      text: 'Jesus, Mary and Joseph, in you we contemplate the splendor of true love; to you we turn with trust. Holy Family of Nazareth, make our families too places of communion and cenacles of prayer, authentic schools of the Gospel and little domestic Churches. Holy Family of Nazareth, may families never again know violence, isolation and division; and may whoever has been wounded or scandalized be quickly consoled and healed. Holy Family of Nazareth, make everyone aware of the sacred and inviolable character of the family, and of its beauty in God’s plan. Jesus, Mary and Joseph, hear us and receive our prayer. Amen.',
+      text: 'Jesus, Mary and Joseph, in you we contemplate the splendor of true love; to you we turn with trust. Holy Family of Nazareth, grant that our families too may be places of communion and prayer, authentic schools of the Gospel and small domestic churches. Holy Family of Nazareth, may families never again experience violence, rejection and division; may all who have been hurt or scandalized find ready comfort and healing. Holy Family of Nazareth, make us once more mindful of the sacredness and inviolability of the family, and its beauty in God’s plan. Jesus, Mary and Joseph, graciously hear our prayer. Amen.',
     },
     'it-IT': {
       title: 'Preghiera alla Santa Famiglia',
-      text: 'Gesù, Maria e Giuseppe, in voi contempliamo lo splendore del vero amore; a voi ci rivolgiamo con fiducia. Santa Famiglia di Nazaret, rendi anche le nostre famiglie luoghi di comunione e cenacoli di preghiera, autentiche scuole del Vangelo e piccole Chiese domestiche. Santa Famiglia di Nazaret, mai più ci siano nelle famiglie episodi di violenza, di chiusura e di divisione; e chi è stato ferito o scandalizzato sia presto consolato e guarito. Santa Famiglia di Nazaret, rendi tutti consapevoli del carattere sacro e inviolabile della famiglia e della sua bellezza nel progetto di Dio. Gesù, Maria e Giuseppe, ascoltateci e accogliete la nostra supplica. Amen.',
+      text: 'Gesù, Maria e Giuseppe, in voi contempliamo lo splendore del vero amore, a voi, fiduciosi, ci affidiamo. Santa Famiglia di Nazaret, rendi anche le nostre famiglie luoghi di comunione e cenacoli di preghiera, autentiche scuole di Vangelo e piccole Chiese domestiche. Santa Famiglia di Nazaret, mai più ci siano nelle famiglie episodi di violenza, di chiusura e di divisione; che chiunque sia stato ferito o scandalizzato venga prontamente confortato e guarito. Santa Famiglia di Nazaret, fa’ che tutti ci rendiamo consapevoli del carattere sacro e inviolabile della famiglia, della sua bellezza nel progetto di Dio. Gesù, Maria e Giuseppe, ascoltateci e accogliete la nostra supplica. Amen.',
     },
   },
   'sao-miguel-arcanjo': {
     'en-US': {
       title: 'Saint Michael the Archangel',
-      text: 'Saint Michael the Archangel, defend us in battle; be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl about the world seeking the ruin of souls. Amen.',
+      text: 'Saint Michael Archangel, defend us in battle; be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl through the world seeking the ruin of souls. Amen.',
     },
     'it-IT': {
       title: 'San Michele Arcangelo',
-      text: 'San Michele Arcangelo, difendici nella lotta; sii il nostro aiuto contro la malvagità e le insidie del demonio. Supplichevoli preghiamo che Dio lo domini; e tu, Principe della milizia celeste, con la forza divina ricaccia nell’inferno Satana e gli altri spiriti maligni, che si aggirano per il mondo a perdizione delle anime. Amen.',
+      text: 'San Michele Arcangelo, difendici nella lotta, sii nostro presidio contro le malvagità e le insidie del demonio. Capo supremo delle milizie celesti, fa’ sprofondare nell’inferno, con la forza di Dio, Satana e gli altri spiriti maligni che vagano per il mondo per la perdizione delle anime. Amen.',
     },
   },
   'oracao-sao-jose': {
     'en-US': {
       title: 'Prayer to Saint Joseph',
-      text: 'To thee, O blessed Joseph, do we come in our tribulation, and having implored the help of thy most holy Spouse, we confidently invoke thy patronage also. Through that charity which bound thee to the Immaculate Virgin Mother of God, and through the paternal love with which thou didst embrace the Child Jesus, we humbly beg thee to look graciously upon the inheritance which Jesus Christ purchased by his Blood, and with thy power and strength to aid us in our necessities. O most watchful guardian of the Holy Family, defend the chosen children of Jesus Christ; O most loving father, ward off from us every contagion of error and corrupting influence; O our most mighty protector, be kind to us and from heaven assist us in our struggle with the power of darkness. As once thou didst rescue the Child Jesus from deadly peril, so now protect God’s holy Church from the snares of the enemy and from all adversity; shield, too, each one of us by thy constant protection, so that, supported by thy example and thy aid, we may be able to live piously, to die in holiness, and to obtain eternal happiness in heaven. Amen.',
+      text: 'To thee, O blessed Joseph, do we come in our tribulation, and having implored the help of thy most holy Spouse, we confidently invoke thy patronage also. Through that charity which bound thee to the Immaculate Virgin Mother of God, and through the paternal love with which thou didst embrace the Child Jesus, we humbly beg thee graciously to regard the inheritance which Jesus Christ has purchased by his Blood, and with thy power and strength to aid us in our necessities. O most watchful guardian of the Holy Family, defend the chosen children of Jesus Christ; O most loving father, ward off from us every contagion of error and corrupting influence; O our most mighty protector, be kind to us and from heaven assist us in our struggle with the power of darkness. As once thou didst rescue the Child Jesus from deadly peril, so now protect God’s holy Church from the snares of the enemy and from all adversity; shield, too, each one of us by thy constant protection, so that, supported by thy example and thy aid, we may be able to live piously, to die in holiness, and to obtain eternal happiness in heaven. Amen.',
     },
     'it-IT': {
       title: 'Preghiera a San Giuseppe',
-      text: 'A te, o beato Giuseppe, stretti dalla tribolazione ricorriamo, e fiduciosi invochiamo il tuo patrocinio, dopo quello della tua santissima Sposa. Per quel sacro vincolo di carità che ti strinse all’Immacolata Vergine Madre di Dio, e per l’amore paterno che portasti al fanciullo Gesù, riguarda, te ne preghiamo, con occhio benigno la cara eredità che Gesù Cristo acquistò col suo Sangue, e col tuo potere ed aiuto soccorri ai nostri bisogni. Proteggi, o provvido custode della divina Famiglia, l’eletta prole di Gesù Cristo; allontana da noi, o Padre amantissimo, la peste di errori e di vizi che ammorba il mondo; assistici propizio dal cielo in questa lotta contro il potere delle tenebre, o nostro fortissimo protettore; e come un tempo salvasti dalla morte la minacciata vita del bambino Gesù, così ora difendi la santa Chiesa di Dio dalle ostili insidie e da ogni avversità; e copri ciascuno di noi con il tuo continuo patrocinio, affinché, a tuo esempio e mediante il tuo soccorso, possiamo virtuosamente vivere, piamente morire e conseguire l’eterna beatitudine in cielo. Amen.',
+      text: 'A te, o beato Giuseppe, stretti dalla tribolazione ricorriamo, e fiduciosi invochiamo il tuo patrocinio, dopo quello della tua santissima Sposa. Deh! per quel sacro vincolo di carità che ti strinse all’Immacolata Vergine Madre di Dio, e per l’amore paterno che portasti al fanciullo Gesù, guarda, te ne preghiamo, con occhio benigno la cara eredità che Gesù Cristo acquistò col suo sangue, e col tuo potere ed aiuto sovvieni ai nostri bisogni. Proteggi, o provvido Custode della divina Famiglia, l’eletta prole di Gesù Cristo; allontana da noi, o Padre amantissimo, la peste di errori e di vizi che ammorba il mondo; assistici propizio dal cielo in questa lotta contro il potere delle tenebre, o nostro fortissimo protettore; e come un tempo salvasti dalla morte la minacciata vita del pargoletto Gesù, così ora difendi la santa Chiesa di Dio dalle ostili insidie e da ogni avversità; e stendi ognora sopra ciascuno di noi il tuo patrocinio, affinché a tuo esempio e mercé il tuo soccorso, possiamo virtuosamente vivere, piamente morire e conseguire l’eterna beatitudine in cielo. Amen.',
     },
   },
   benedictus: {
@@ -192,13 +203,13 @@ Preghiamo: Infondi nel nostro spirito la tua grazia, o Padre; tu, che nell’ann
     },
     'it-IT': {
       title: 'Atto di dolore',
-      text: 'Mio Dio, mi pento e mi dolgo con tutto il cuore dei miei peccati, perché peccando ho meritato i tuoi castighi, e molto più perché ho offeso te, infinitamente buono e degno di essere amato sopra ogni cosa. Propongo col tuo santo aiuto di non offenderti mai più e di fuggire le occasioni prossime di peccato. Signore, misericordia, perdonami. Amen.',
+      text: 'Mio Dio, mi pento e mi dolgo con tutto il cuore dei miei peccati, perché peccando ho meritato i tuoi castighi, e molto più perché ho offeso te, infinitamente buono e degno di essere amato sopra ogni cosa. Propongo con il tuo santo aiuto di non offenderti mai più e di fuggire le occasioni prossime di peccato. Signore, misericordia, perdonami.',
     },
   },
   'ato-de-caridade': {
     'en-US': {
       title: 'Act of Love',
-      text: 'O my God, I love thee above all things, with my whole heart and soul, because thou art all good and worthy of all my love. I love my neighbor as myself for the love of thee. I forgive all who have injured me and I ask pardon of all whom I have injured. Amen.',
+      text: 'O my God, I love thee above all things, with my whole heart and soul, because thou art all good and worthy of all love. I love my neighbor as myself for the love of thee. I forgive all who have injured me, and ask pardon of all whom I have injured. Amen.',
     },
     'it-IT': {
       title: 'Atto di carità',
