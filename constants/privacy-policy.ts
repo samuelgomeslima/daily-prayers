@@ -2,7 +2,7 @@ type PolicySection = { title: string; paragraphs: string[]; items?: string[] };
 
 // The policy describes what the code does. Whoever changes what the app stores, or sends to
 // another service, must update the text and the date here, and the data forms of the stores.
-export const PRIVACY_UPDATED_ON = '2026-12-29';
+export const PRIVACY_UPDATED_ON = '2026-12-30';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
@@ -24,6 +24,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Os dias em que você foi à missa.',
       'As datas das suas confissões e se o lembrete está ligado. Os pecados nunca vão para a conta.',
       'O número da sua conversa com o bot do Telegram, se você o conectar para receber o lembrete mensal, e quando cada lembrete foi enviado.',
+      'Se você ativar a Siri, a chave que liga os seus atalhos à conta e o fuso horário do aparelho.',
       'As respostas da IA que você denunciar, com o seu comentário. Na Doutrina, a pergunta vai junto. Quem mantém o app lê essas denúncias.',
       'Quantas vezes por dia você usou a IA, para respeitar o limite de uso.',
     ],
@@ -60,6 +61,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Microsoft Azure: hospeda o site e o servidor do app.',
       'Groq: processa os pedidos de IA. Pelas regras dela, os pedidos não são guardados por padrão, mas podem ficar por até 30 dias, nos Estados Unidos, para investigar falhas ou abusos.',
       'Telegram: só se você conectar o bot. Ele entrega o lembrete mensal de confissão e recebe o que você escrever ao bot. Essas conversas ficam nos servidores do Telegram, fora do Brasil. Para parar, desconecte em Configurações ou envie /parar ao bot.',
+      'Apple: só se você criar atalhos da Siri. Ela processa o que você fala, segundo a política dela, e a Siri lê em voz alta a resposta do app. O link de cada atalho, com a chave, fica no app Atalhos do seu aparelho e no seu iCloud. Para parar, desative em Configurações.',
     ],
   },
   {
