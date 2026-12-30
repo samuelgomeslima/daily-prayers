@@ -1,6 +1,6 @@
 import * as FileSystem from 'expo-file-system/legacy';
 
-import { createId } from '@/hooks/use-rosary-counter';
+import { createId } from '@/utils/create-id';
 import type { Change } from '@/utils/devotion-sync';
 import { addDays, type PracticeFrequency } from '@/utils/life-plan';
 

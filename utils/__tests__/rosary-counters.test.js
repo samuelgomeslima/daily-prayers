@@ -1,17 +1,10 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const Module = require('module');
-const ts = require('typescript');
+const { loadTs } = require('./load-ts');
 
-const filename = path.join(__dirname, '..', 'rosary-counters.ts');
-const { outputText } = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-});
-const loaded = new Module(filename);
-loaded._compile(outputText, filename);
-const { chapletOfPractice, countRosaries, practiceFulfilledBy } = loaded.exports;
+const { chapletOfPractice, countRosaries, planChaplet, practiceFulfilledBy, withChapletChanges } =
+  loadTs('utils/rosary-counters.ts');
+const { addChanges, currentRows, emptyData, sendChanges } = loadTs('utils/devotion-sync.ts');
 
 const now = new Date(2026, 11, 29, 10);
 let nextId = 0;
@@ -103,5 +96,76 @@ describe('practiceFulfilledBy', () => {
   it('prefers the practice from which it was opened', () => {
     assert.equal(practiceFulfilledBy('rosary-joyful', waiting, 'night').id, 'night');
     assert.equal(practiceFulfilledBy('rosary-joyful', waiting, 'mercy').id, 'morning');
+  });
+});
+
+describe('planChaplet', () => {
+  const id = '3f0c1a52-7b1e-4c55-9d21-aabbccddeeff';
+  const practice = (title, tracker = null) => ({ id, title, tracker });
+  const count = (item) => countRosaries([item], now).byCounter;
+
+  it('adds the chaplet of the practice to the day that was marked', () => {
+    assert.deepEqual(count(planChaplet(practice('Terço'), '2026-12-29', now)), {
+      rosary: { today: 1, thisMonth: 1, total: 1 },
+    });
+    assert.deepEqual(count(planChaplet(practice('Terço da Misericórdia'), '2026-12-28', now)), {
+      'divine-mercy-chaplet': { today: 0, thisMonth: 1, total: 1 },
+    });
+    assert.deepEqual(count(planChaplet(practice('Terço'), '2026-11-30', now)), {
+      rosary: { today: 0, thisMonth: 0, total: 1 },
+    });
+    assert.equal(planChaplet(practice('Santo Rosário'), '2026-12-29', now).quantity, 4);
+  });
+
+  it('leaves the other practices out', () => {
+    assert.equal(planChaplet(practice('Leitura da Bíblia'), '2026-12-29', now), null);
+    assert.equal(planChaplet(practice('Missa e terço', 'mass'), '2026-12-29', now), null);
+  });
+
+  it('has one valid id for each practice and day, whatever the chaplet prayed', () => {
+    const marked = planChaplet(practice('Terço'), '2026-12-29', now);
+    const prayedHere = planChaplet(practice('Terço'), '2026-12-29', now, 'rosary-joyful');
+    assert.equal(marked.id, '3f0c1a52-7b1e-4c55-9d21-aabb20261229');
+    assert.equal(prayedHere.id, marked.id);
+    assert.equal(prayedHere.chaplet_id, 'rosary-joyful');
+    assert.notEqual(planChaplet(practice('Terço'), '2026-12-28', now).id, marked.id);
+  });
+
+  it('counts once when marked again and nothing when unmarked', () => {
+    const row = planChaplet(practice('Terço'), '2026-12-29', now);
+    const change = (remove) => ({ id: String(remove), table: 'rosary_completions', row, remove });
+    const total = (items, changes) =>
+      countRosaries(withChapletChanges(items, changes), now).all.total;
+    assert.equal(total([], [change(false)]), 1);
+    assert.equal(total([row], [change(false)]), 1);
+    assert.equal(total([row, prayed('rosary', now)], [change(true)]), 1);
+  });
+
+  it('is sent by the id, over data saved before the counter followed the plan', async () => {
+    const row = planChaplet(practice('Terço'), '2026-12-29', now);
+    const { rosary_completions: _, ...oldRows } = emptyData().rows;
+    const data = addChanges({ rows: oldRows, pending: {} }, [
+      { id: 'a', table: 'rosary_completions', row, remove: false },
+    ]);
+    assert.deepEqual(currentRows(data).rosary_completions, { [row.id]: row });
+
+    const requests = [];
+    const supabase = {
+      from: (table) => ({
+        upsert: async (rows, options) => {
+          requests.push({ table, rows, options });
+          return { error: null };
+        },
+      }),
+    };
+    const { sent } = await sendChanges(supabase, 'me', Object.values(data.pending));
+    assert.equal(sent.length, 1);
+    assert.deepEqual(requests, [
+      {
+        table: 'rosary_completions',
+        rows: [{ ...row, user_id: 'me' }],
+        options: { onConflict: 'id', ignoreDuplicates: true },
+      },
+    ]);
   });
 });

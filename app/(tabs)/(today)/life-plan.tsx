@@ -21,7 +21,7 @@ import { useDevotion } from '@/contexts/devotion-context';
 import { useLanguage } from '@/contexts/language-context';
 import { useDayPlan } from '@/hooks/use-day-plan';
 import { usePalette } from '@/hooks/use-palette';
-import { createId } from '@/hooks/use-rosary-counter';
+import { createId } from '@/utils/create-id';
 import { translate } from '@/utils/i18n';
 import { formatDay, LANGUAGES } from '@/utils/languages';
 import { describeSchedule, type Practice } from '@/utils/life-plan';

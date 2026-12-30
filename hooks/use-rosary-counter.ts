@@ -3,19 +3,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
+import { useDevotion } from '@/contexts/devotion-context';
+import { createId } from '@/utils/create-id';
 import { saveOnDevice } from '@/utils/device-data';
-import { countRosaries, type PrayedChaplet, quantityOf } from '@/utils/rosary-counters';
+import {
+  countRosaries,
+  type PrayedChaplet,
+  quantityOf,
+  withChapletChanges,
+} from '@/utils/rosary-counters';
 import { getSupabase } from '@/utils/supabase';
 
 type Completion = PrayedChaplet;
-
-// Only identifies a row, so that sending the same rosary twice does not count it twice.
-export function createId() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
-    const random = Math.floor(Math.random() * 16);
-    return (char === 'x' ? random : (random % 4) + 8).toString(16);
-  });
-}
 
 const pendingKey = (userId: string) => `@daily-prayers/pending-rosaries/${userId}`;
 
@@ -113,9 +112,11 @@ export async function fetchRosaries(userId: string, since?: Date): Promise<Compl
 /**
  * Rosaries prayed by the signed-in person. Each one is kept on the device until the database
  * confirms it, so a rosary prayed without internet is sent the next time the counter loads.
+ * Those that go with a mark of the life plan are sent by the devotion context, along with it.
  */
 export function useRosaryCounter() {
   const { user } = useAuth();
+  const { chapletChanges } = useDevotion();
   const userId = user?.id ?? null;
   const [synced, setSynced] = useState<Completion[] | null>(null);
   const [pending, setPending] = useState<Completion[]>([]);
@@ -177,6 +178,20 @@ export function useRosaryCounter() {
     setLastId(null);
     void run();
   }, [run, userId]);
+
+  // Keeps the changes made through the plan after they are sent, when they leave the waiting list,
+  // and then reads the list again, as an earlier request may have missed them.
+  const hadChangesRef = useRef(false);
+
+  useEffect(() => {
+    if (chapletChanges.length > 0) {
+      setSynced((current) => current && withChapletChanges(current, chapletChanges));
+    } else if (hadChangesRef.current) {
+      void run();
+    }
+
+    hadChangesRef.current = chapletChanges.length > 0;
+  }, [chapletChanges, run]);
 
   // Coming back to the app may mean a new day, or that the internet is back.
   useEffect(() => {
@@ -242,14 +257,17 @@ export function useRosaryCounter() {
   }, [lastId, run]);
 
   const stats = useMemo(
-    () => (synced ? countRosaries([...synced, ...pending], new Date()) : null),
-    [pending, synced],
+    () =>
+      synced
+        ? countRosaries(withChapletChanges([...synced, ...pending], chapletChanges), new Date())
+        : null,
+    [chapletChanges, pending, synced],
   );
 
   return {
     isSignedIn: Boolean(userId),
     stats,
-    hasPending: pending.length > 0,
+    hasPending: pending.length + chapletChanges.length > 0,
     hasError,
     canUndo: lastId !== null,
     record,
