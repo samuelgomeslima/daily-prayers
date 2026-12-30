@@ -1,5 +1,7 @@
 // Which counter each prayed chaplet belongs to, and which chaplet a practice of the plan means.
 
+import { fromDayKey, toDayKey } from '@/utils/life-plan';
+
 export type PrayedChaplet = { id: string; chaplet_id: string; quantity: number; prayed_at: string };
 
 export type RosaryCount = { today: number; thisMonth: number; total: number };
@@ -78,6 +80,48 @@ export function chapletOfPractice(title: string): string | null {
 
   const known = CHAPLET_WORDS.find(([words]) => words.test(text));
   return known?.[1] ?? (FULL.test(written) && !/\bterco\b/.test(text) ? FULL_ROSARY : 'today');
+}
+
+/**
+ * The row of the counter that goes with the mark of a practice on one day. The id always comes out
+ * the same, on any device, so marking again never counts twice and unmarking finds what to remove.
+ */
+export const planChapletId = (practiceId: string, day: string) =>
+  `${practiceId.slice(0, -8)}${day.replaceAll('-', '')}`;
+
+/** What marking the practice adds to the counter, or null when it is not a chaplet. */
+export function planChaplet(
+  practice: { id: string; title: string; tracker: string | null },
+  day: string,
+  now: Date,
+  /** The chaplet prayed, when it is known better than by the title. */
+  prayed?: string,
+): PrayedChaplet | null {
+  const asked = practice.tracker ? null : chapletOfPractice(practice.title);
+  const chapletId = prayed ?? (asked === 'today' ? DAILY_CHAPLET : asked);
+
+  if (!chapletId) {
+    return null;
+  }
+
+  return {
+    id: planChapletId(practice.id, day),
+    chaplet_id: chapletId,
+    quantity: quantityOf(chapletId),
+    prayed_at: (day === toDayKey(now) ? now : fromDayKey(day)).toISOString(),
+  };
+}
+
+/** The chaplets of the counter with the changes that the database has not confirmed yet. */
+export function withChapletChanges(
+  items: PrayedChaplet[],
+  changes: { row: PrayedChaplet; remove: boolean }[],
+): PrayedChaplet[] {
+  const changed = new Set(changes.map(({ row }) => row.id));
+  return [
+    ...items.filter(({ id }) => !changed.has(id)),
+    ...changes.filter(({ remove }) => !remove).map(({ row }) => row),
+  ];
 }
 
 /**

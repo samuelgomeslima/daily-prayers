@@ -47,9 +47,9 @@ export function useDayPlan(day: string) {
         void (isMass ? devotion.setMass : devotion.setConfession)(day, marks.length === 0);
       }
     } else if (marks.length > 0) {
-      void devotion.setPracticeMarks(practice.id, marks, false);
+      void devotion.setPracticeMarks(practice, marks, false);
     } else {
-      void devotion.setPracticeMarks(practice.id, [day], true);
+      void devotion.setPracticeMarks(practice, [day], true);
     }
   };
 

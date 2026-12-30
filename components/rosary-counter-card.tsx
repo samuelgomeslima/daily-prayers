@@ -98,7 +98,7 @@ export function RosaryCounterCard({ counter }: { counter: RosaryCounter }) {
             </Pressable>
           ) : null}
 
-          <ThemedText style={styles.hint}>{t('Os terços concluídos aqui no app entram no contador certo e marcam a prática do seu plano de vida sozinhos. Para os que rezou fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.')}</ThemedText>
+          <ThemedText style={styles.hint}>{t('O contador e o plano de vida andam juntos: o terço marcado no plano entra aqui sozinho, e o que você conclui no app ou soma no + marca a prática de hoje. No total de cima, cada Santo Rosário vale quatro terços.')}</ThemedText>
         </>
       )}
     </ThemedView>

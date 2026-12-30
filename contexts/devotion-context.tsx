@@ -12,7 +12,7 @@ import {
 import { AppState } from 'react-native';
 
 import { useAuth } from '@/contexts/auth-context';
-import { createId } from '@/hooks/use-rosary-counter';
+import { createId } from '@/utils/create-id';
 import { saveOnDevice } from '@/utils/device-data';
 import {
   addChanges,
@@ -28,6 +28,7 @@ import {
 import { readLegacyLifePlan, removeLegacyLifePlan } from '@/utils/legacy-life-plan';
 import { addDays, toDayKey, type Practice } from '@/utils/life-plan';
 import { reviewsKey } from '@/utils/month-review';
+import { planChaplet, planChapletId } from '@/utils/rosary-counters';
 import { getSupabase } from '@/utils/supabase';
 
 /** Who the marks belong to while nobody is signed in. They move to the next account to enter. */
@@ -309,6 +310,15 @@ function useDevotionState() {
     [save],
   );
 
+  /** What marking the plan adds to the rosary counter, or removes from it, and is not sent yet. */
+  const chapletChanges = useMemo(
+    () =>
+      Object.values(data?.pending ?? {}).filter(
+        (change): change is Change<'rosary_completions'> => change.table === 'rosary_completions',
+      ),
+    [data],
+  );
+
   const setPrayer = useCallback(
     (day: string, prayerId: string, prayed: boolean) =>
       save([
@@ -322,15 +332,32 @@ function useDevotionState() {
     [save],
   );
 
+  /** Marks or unmarks a practice. When it is a chaplet, the rosary counter follows. */
   const setPracticeMarks = useCallback(
-    (practiceId: string, days: string[], done: boolean) =>
+    (practice: Practice, days: string[], done: boolean, prayedChaplet?: string) =>
       save(
-        days.map((day) => ({
-          id: createId(),
-          table: 'life_plan_marks',
-          row: { practice_id: practiceId, done_on: day },
-          remove: !done,
-        })),
+        days.flatMap((day): Change[] => {
+          const now = new Date();
+          const mark: Change = {
+            id: createId(),
+            table: 'life_plan_marks',
+            row: { practice_id: practice.id, done_on: day },
+            remove: !done,
+          };
+          // The title may have changed since it was marked, so unmarking does not depend on it.
+          const chaplet = done
+            ? planChaplet(practice, day, now, prayedChaplet)
+            : {
+                id: planChapletId(practice.id, day),
+                chaplet_id: '',
+                quantity: 1,
+                prayed_at: now.toISOString(),
+              };
+
+          return chaplet
+            ? [mark, { id: createId(), table: 'rosary_completions', row: chaplet, remove: !done }]
+            : [mark];
+        }),
       ),
     [save],
   );
@@ -360,6 +387,7 @@ function useDevotionState() {
     prayersByDay,
     practices,
     marksByPractice,
+    chapletChanges,
     setMass,
     setConfession,
     setPrayer,

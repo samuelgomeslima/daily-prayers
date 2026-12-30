@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Practice } from '@/utils/life-plan';
+import type { PrayedChaplet } from '@/utils/rosary-counters';
 
 // Everything the person marks is saved on the device first and sent to Supabase afterwards.
 // "rows" is the last copy received from the database and "pending" are the changes it has not
@@ -12,6 +13,8 @@ export type Rows = {
   mass_attendances: { attended_on: string };
   confessions: { confessed_on: string };
   prayer_marks: { prayed_on: string; prayer_id: string };
+  /** Only those that go with a mark of the plan. The counter reads and keeps the whole list. */
+  rosary_completions: PrayedChaplet;
 };
 
 export type TableName = keyof Rows;
@@ -33,6 +36,7 @@ const PRIMARY_KEYS: { [T in TableName]: (keyof Rows[T] & string)[] } = {
   mass_attendances: ['attended_on'],
   confessions: ['confessed_on'],
   prayer_marks: ['prayed_on', 'prayer_id'],
+  rosary_completions: ['id'],
 };
 
 // A practice must exist before its marks, so the order matters.
@@ -44,6 +48,7 @@ export const emptySnapshot = (): Snapshot => ({
   mass_attendances: {},
   confessions: {},
   prayer_marks: {},
+  rosary_completions: {},
 });
 
 export const emptyData = (): DevotionData => ({ rows: emptySnapshot(), pending: {} });
@@ -80,6 +85,7 @@ function applyChanges(rows: Snapshot, changes: Change[]): Snapshot {
     mass_attendances: { ...rows.mass_attendances },
     confessions: { ...rows.confessions },
     prayer_marks: { ...rows.prayer_marks },
+    rosary_completions: { ...rows.rosary_completions },
   };
 
   for (const { table, row, remove } of changes) {
@@ -136,7 +142,9 @@ export async function sendChanges(supabase: SupabaseClient, userId: string, chan
       }),
       {
         onConflict:
-          table === 'life_plan_practices' || table === 'life_plan_marks'
+          table === 'life_plan_practices' ||
+          table === 'life_plan_marks' ||
+          table === 'rosary_completions'
             ? PRIMARY_KEYS[table].join(',')
             : ['user_id', ...PRIMARY_KEYS[table]].join(','),
         ignoreDuplicates: table !== 'life_plan_practices',
@@ -258,5 +266,6 @@ export async function fetchSnapshot(
     mass_attendances: masses,
     confessions,
     prayer_marks: prayers,
+    rosary_completions: {},
   };
 }

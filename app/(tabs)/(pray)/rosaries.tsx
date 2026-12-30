@@ -21,6 +21,7 @@ import { useLanguage } from '@/contexts/language-context';
 import { useDayPlan } from '@/hooks/use-day-plan';
 import { usePalette } from '@/hooks/use-palette';
 import { useRosaryCounter } from '@/hooks/use-rosary-counter';
+import type { Practice } from '@/utils/life-plan';
 import { practiceFulfilledBy } from '@/utils/rosary-counters';
 
 export default function RosariesScreen() {
@@ -32,8 +33,8 @@ export default function RosariesScreen() {
   const plan = useDayPlan(today);
   // The practice of the life plan from which the open chaplet came, if any.
   const [openedFrom, setOpenedFrom] = useState<string | undefined>();
-  // The mark made along with the last chaplet counted, to undo both together.
-  const [lastMark, setLastMark] = useState<{ practiceId: string; day: string } | null>(null);
+  // The mark that counted the last chaplet, if any, to undo both together.
+  const [lastMark, setLastMark] = useState<{ practice: Practice; day: string } | null>(null);
   const [sequence, setSequence] = useState<PrayerSequence | null>(null);
   const [progress, setProgress] = useState<Record<string, RosaryProgress>>({});
 
@@ -54,33 +55,29 @@ export default function RosariesScreen() {
     }
   }, [chaplets, language, open, practice, navigation]);
 
-  /** Counts a chaplet prayed here and marks the practice of today's plan that asks for it. */
-  const complete = (chapletId: string) => {
-    void counter.record(chapletId);
+  /**
+   * Counts a chaplet, prayed here or added by hand. If today's plan still waits for one of its
+   * kind, marking that practice is what counts it, so that marking it later does not count twice.
+   */
+  const record = (chapletId: string) => {
     const waiting = [...plan.dueToday, ...plan.thisWeek, ...plan.thisMonth].filter(
       (other) => plan.marksOf(other).length === 0,
     );
     const fulfilled = practiceFulfilledBy(chapletId, waiting, openedFrom);
-    setLastMark(fulfilled ? { practiceId: fulfilled.id, day: today } : null);
+    setLastMark(fulfilled ? { practice: fulfilled, day: today } : null);
 
-    if (fulfilled) {
-      void setPracticeMarks(fulfilled.id, [today], true);
-    }
+    return fulfilled
+      ? setPracticeMarks(fulfilled, [today], true, chapletId)
+      : counter.record(chapletId);
   };
 
-  const undoLast = async () => {
-    if (lastMark) {
-      void setPracticeMarks(lastMark.practiceId, [lastMark.day], false);
-      setLastMark(null);
+  const undoLast = () => {
+    if (!lastMark) {
+      return counter.undoLast();
     }
 
-    await counter.undoLast();
-  };
-
-  // Those added by hand were prayed outside the app and leave the plan as it is.
-  const recordByHand = (chapletId: string) => {
     setLastMark(null);
-    return counter.record(chapletId);
+    return setPracticeMarks(lastMark.practice, [lastMark.day], false);
   };
 
   return (
@@ -94,7 +91,7 @@ export default function RosariesScreen() {
           />
         </View>
 
-        <RosaryCounterCard counter={{ ...counter, record: recordByHand, undoLast }} />
+        <RosaryCounterCard counter={{ ...counter, canUndo: counter.canUndo || lastMark !== null, record, undoLast }} />
 
         <RowGroup title={t('Rosário e outros terços')}>
           {chaplets.map((chaplet) => (
@@ -121,7 +118,7 @@ export default function RosariesScreen() {
           sequence={sequence}
           progress={progress[sequence.id] ?? NEW_ROSARY}
           onChange={(next) => setProgress((current) => ({ ...current, [sequence.id]: next }))}
-          onRoundCompleted={() => complete(sequence.id)}
+          onRoundCompleted={() => void record(sequence.id)}
           onClose={() => {
             setSequence(null);
             setOpenedFrom(undefined);

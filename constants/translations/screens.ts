@@ -905,9 +905,9 @@ export const screens: Catalogue = {
   ],
   'Sem tipo informado': ['Kind not given', 'Tipo non indicato'],
   'Desfazer último registro': ['Undo the last record', 'Annulla l’ultima registrazione'],
-  'Os terços concluídos aqui no app entram no contador certo e marcam a prática do seu plano de vida sozinhos. Para os que rezou fora dele, toque em +. No total de cima, cada Santo Rosário vale quatro terços.': [
-    'The rosaries and chaplets that you finish here in the app go to the right counter and mark the practice in your plan of life by themselves. For those prayed outside it, tap +. In the total above, each full Rosary of twenty decades counts as four.',
-    'I rosari e le coroncine che finisci qui nell’app entrano nel contatore giusto e segnano da soli la pratica del tuo piano di vita. Per quelli recitati fuori, tocca +. Nel totale in alto, ogni Rosario completo di venti decine vale quattro.',
+  'O contador e o plano de vida andam juntos: o terço marcado no plano entra aqui sozinho, e o que você conclui no app ou soma no + marca a prática de hoje. No total de cima, cada Santo Rosário vale quatro terços.': [
+    'The counter and your plan of life go together: a rosary or chaplet marked in the plan is added here by itself, and one that you finish in the app or add with + marks today’s practice. In the total above, each full Rosary of twenty decades counts as four.',
+    'Il contatore e il piano di vita vanno insieme: il rosario o la coroncina che segni nel piano entra qui da solo, e quello che finisci nell’app o aggiungi con + segna la pratica di oggi. Nel totale in alto, ogni Rosario completo di venti decine vale quattro.',
   ],
   'Hoje {today} · Este mês {thisMonth}': [
     'Today {today} · This month {thisMonth}',
