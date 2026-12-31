@@ -92,7 +92,11 @@ function RecordAssistantCard() {
       const answer = await postToAi<RecordAnswer>('record', token, {
         text: request,
         today: devotion.today,
-        options: options.map(({ title, group }) => ({ title, group })),
+        options: options.map(({ title, group, target }) =>
+          target.kind === 'practice'
+            ? { title, group, frequency: target.practice.frequency, weekdays: target.practice.weekdays }
+            : { title, group },
+        ),
       });
       const current = latestRef.current;
 
@@ -204,7 +208,7 @@ function RecordAssistantCard() {
       {token ? (
         <AiConsent
           label={t('Registrar com a IA')}
-          sends={t('Ela recebe o que você escrever aqui e os nomes das práticas do seu plano.')}>
+          sends={t('Ela recebe o que você escrever aqui e os nomes e os dias das práticas do seu plano.')}>
           <TextInput
             accessibilityLabel={t('O que você rezou ou fez')}
             placeholder={t('Ex.: rezei o terço e a oração da manhã')}
