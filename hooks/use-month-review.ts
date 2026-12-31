@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { readNovenaMark } from '@/constants/novenas';
 import { findPrayer } from '@/constants/prayers';
 import { ROSARY_COUNTERS } from '@/constants/rosary-sequences';
 import { useAuth } from '@/contexts/auth-context';
@@ -104,7 +105,10 @@ export function useMonthReview(month: string) {
             today,
             { prayersByDay, practices, marksByPractice, massDays, rosaries },
             {
-              prayer: (id) => findPrayer(id, language)?.title,
+              prayer: (id) => {
+                const novena = readNovenaMark(id)?.novena;
+                return novena ? t(novena.title) : findPrayer(id, language)?.title;
+              },
               // The other ones were added by hand before the counter asked which chaplet it was.
               chaplet: (id) =>
                 t(ROSARY_COUNTERS.find((counter) => counter.id === counterOf(id))?.name ?? 'Terço'),

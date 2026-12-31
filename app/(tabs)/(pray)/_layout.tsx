@@ -11,6 +11,7 @@ export default function PrayLayout() {
     <AreaStack>
       <Stack.Screen name="pray" options={{ title: t('Rezar'), headerShown: false }} />
       <Stack.Screen name="prayers" options={{ title: t('Orações') }} />
+      <Stack.Screen name="novenas" options={{ title: t('Novenas') }} />
       <Stack.Screen name="rosaries" options={{ title: t('Terços') }} />
     </AreaStack>
   );
