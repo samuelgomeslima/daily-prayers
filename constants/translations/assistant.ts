@@ -13,9 +13,9 @@ export const assistant: Catalogue = {
     'Add to the plan and record: {title}',
     'Aggiungi al piano e registra: {title}',
   ],
-  'Ela recebe o que você escrever aqui e os nomes das práticas do seu plano.': [
-    'It receives what you write here and the names of the practices in your plan.',
-    'Riceve ciò che scrivi qui e i nomi delle pratiche del tuo piano.',
+  'Ela recebe o que você escrever aqui e os nomes e os dias das práticas do seu plano.': [
+    'It receives what you write here and the names and days of the practices in your plan.',
+    'Riceve ciò che scrivi qui e i nomi e i giorni delle pratiche del tuo piano.',
   ],
   'O que você rezou ou fez': ['What you prayed or did', 'Che cosa hai pregato o fatto'],
   'Ex.: rezei o terço e a oração da manhã': [
@@ -69,8 +69,8 @@ export const assistant: Catalogue = {
     'The assistant did not answer now. Nothing was recorded. Try again.',
     'L’assistente non ha risposto ora. Nulla è stato registrato. Riprova.',
   ],
-  'Assistente da tela Hoje: o que você escreve nele e os nomes das práticas do seu plano, para saber o que registrar.': [
-    'Assistant on the Today screen: what you write in it and the names of the practices in your plan, to know what to record.',
-    'Assistente della schermata Oggi: ciò che vi scrivi e i nomi delle pratiche del tuo piano, per sapere che cosa registrare.',
+  'Assistente da tela Hoje: o que você escreve nele e os nomes e os dias das práticas do seu plano, para saber o que registrar.': [
+    'Assistant on the Today screen: what you write in it and the names and days of the practices in your plan, to know what to record.',
+    'Assistente della schermata Oggi: ciò che vi scrivi e i nomi e i giorni delle pratiche del tuo piano, per sapere che cosa registrare.',
   ],
 };
