@@ -8,7 +8,6 @@ export const novenaReminders: Catalogue = {
     'Scegli le novene che vuoi pregare e scopri quando iniziano',
   ],
   'Suas novenas': ['Your novenas', 'Le tue novene'],
-  'De {start} a {end}': ['From {start} to {end}', 'Da {start} a {end}'],
   'Começa amanhã, {start}': ['Starts tomorrow, {start}', 'Inizia domani, {start}'],
   'Hoje é o dia {day} de 9': ['Today is day {day} of 9', 'Oggi è il giorno {day} di 9'],
   'Escolha as novenas que quer rezar. O app calcula as datas de cada ano e avisa na tela Hoje, da véspera ao último dia.': [

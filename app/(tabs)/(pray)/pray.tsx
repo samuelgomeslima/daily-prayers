@@ -28,16 +28,22 @@ export default function PrayScreen() {
           href="/prayers"
         />
         <LinkRow
-          icon="circle.grid.3x3.fill"
-          title={t('Terços')}
-          description={t('Mistérios, outros terços e o total que você rezou')}
-          href="/rosaries"
+          icon="calendar"
+          title={t('Novenas')}
+          description={t('Nove dias de oração antes das grandes festas')}
+          href="/novenas"
         />
         <LinkRow
           icon="calendar"
           title={t('Lembretes de novenas')}
           description={t('Escolha as novenas que quer rezar e saiba quando começam')}
           href="/novena-reminders"
+        />
+        <LinkRow
+          icon="circle.grid.3x3.fill"
+          title={t('Terços')}
+          description={t('Mistérios, outros terços e o total que você rezou')}
+          href="/rosaries"
         />
       </RowGroup>
     </Screen>

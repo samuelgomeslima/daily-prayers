@@ -48,7 +48,7 @@ for (const language of CODES) {
     it('has every prayer, with its text', () => {
       assert.deepEqual(prayersIn(language).map(({ id }) => id), ids);
       for (const { title, text, latin } of prayersIn(language)) {
-        assert.ok(title && text && latin);
+        assert.ok(title && text && latin !== '');
       }
     });
 

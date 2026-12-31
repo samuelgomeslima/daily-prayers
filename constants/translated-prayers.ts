@@ -1,3 +1,5 @@
+import { litany } from '@/constants/bilingual-prayers';
+
 type TranslatedPrayer = Record<'en-US' | 'it-IT', { title: string; text: string }>;
 
 const HAIL_MARY =
@@ -18,6 +20,18 @@ const AVE_MARIA =
  * - The bishops of Italy: to Saint Joseph. Vatican News: the new "Padre nostro".
  * - Holy See Press Office, 29 September 2018: to Saint Michael.
  * - Amoris laetitia, 325, as in Vatican News: to the Holy Family.
+ * - The Raccolta, the official collection of indulgenced prayers (Rome, 1886, and the English
+ *   edition of 1910): Memorare and "My Queen, my Mother" in English, to Our Lady of Mount Carmel
+ *   and the Memorare to Saint Joseph.
+ * - vatican.va: the litany of Our Lady and Patris corde (Hail, Guardian of the Redeemer). The
+ *   consecration to Our Lady of Aparecida in English.
+ * - The bishops of the United States and opusdei.org: the titles of the litany of Saint Joseph,
+ *   with the ones that the Holy See added in 2021.
+ * - "L’italiano cattolico" (1918): the thanksgiving to the Guardian Angel, in Italian.
+ *
+ * Translated for this app: the collect of the Guardian Angels (from Latin), the thanksgiving to
+ * the Guardian Angel (from Italian, into English), the consecration to Our Lady of Aparecida
+ * (from Portuguese, into Italian), and "O mia Signora, o Madre mia" (from Latin).
  *
  * Not found in an official source: what follows the first sentence of "Vieni, Santo Spirito".
  */
@@ -214,6 +228,241 @@ Preghiamo: Infondi nel nostro spirito la tua grazia, o Padre; tu, che nell’ann
     'it-IT': {
       title: 'Atto di carità',
       text: 'Mio Dio, ti amo con tutto il cuore sopra ogni cosa, perché sei bene infinito e nostra eterna felicità; e per amor tuo amo il prossimo come me stesso, e perdono le offese ricevute. Signore, che io ti ami sempre più. Amen.',
+    },
+  },
+  'lembrai-vos': {
+    'en-US': {
+      title: 'Memorare',
+      text: 'Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession, was left unaided. Inspired with this confidence, I fly unto thee, O Virgin of virgins, my Mother; to thee I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy clemency hear and answer me. Amen.',
+    },
+    'it-IT': {
+      title: 'Ricordati, o piissima Vergine Maria (Memorare)',
+      text: 'Ricordati, o piissima Vergine Maria, che non si è mai udito al mondo che alcuno abbia ricorso al tuo patrocinio, implorato il tuo aiuto, chiesto la tua protezione e sia stato abbandonato. Animato da tale confidenza, a te ricorro, o Madre, Vergine delle vergini, a te vengo e, peccatore contrito, innanzi a te mi prostro. Non volere, o Madre del Verbo, disprezzare le mie preghiere, ma ascoltami propizia ed esaudiscimi. Amen.',
+    },
+  },
+  'o-senhora-minha': {
+    'en-US': {
+      title: 'My Queen, my Mother',
+      text: 'My Queen, my Mother! I give thee all myself, and, to show my devotion to thee, I consecrate to thee this day my eyes, ears, mouth, heart, my entire self. Wherefore, O loving Mother, as I am thy own, keep me, defend me, as thy property and possession. Amen.',
+    },
+    'it-IT': {
+      title: 'O mia Signora, o Madre mia',
+      text: 'O mia Signora, o Madre mia, io mi offro tutto a te e, per darti prova della mia devozione, ti consacro oggi i miei occhi, le mie orecchie, la mia bocca, il mio cuore e tutto me stesso. Poiché dunque sono tuo, o buona Madre, custodiscimi e difendimi come cosa e proprietà tua. Amen.',
+    },
+  },
+  'rainha-do-ceu': {
+    'en-US': {
+      title: 'Queen of Heaven (Regina Caeli)',
+      text: `Queen of heaven, rejoice, alleluia.
+For he whom you did merit to bear, alleluia.
+Has risen, as he said, alleluia.
+Pray for us to God, alleluia.
+
+V. Rejoice and be glad, O Virgin Mary, alleluia.
+R. For the Lord has truly risen, alleluia.
+
+Let us pray: O God, who gave joy to the world through the resurrection of thy Son, our Lord Jesus Christ, grant, we beseech thee, that through the intercession of the Virgin Mary, his Mother, we may obtain the joys of everlasting life. Through the same Christ our Lord. Amen.`,
+    },
+    'it-IT': {
+      title: 'Regina dei cieli (Regina Caeli)',
+      text: `Regina dei cieli, rallegrati, alleluia;
+Cristo, che hai portato nel grembo, alleluia,
+è risorto, come aveva promesso, alleluia.
+Prega il Signore per noi, alleluia.
+
+V. Rallegrati, Vergine Maria, alleluia.
+R. Il Signore è veramente risorto, alleluia.
+
+Preghiamo: O Dio, che nella gloriosa risurrezione del tuo Figlio hai ridato la gioia al mondo intero, per intercessione di Maria Vergine concedi a noi di godere la gioia della vita senza fine. Per Cristo nostro Signore. Amen.`,
+    },
+  },
+  'nossa-senhora-do-carmo': {
+    'en-US': {
+      title: 'Prayer to Our Lady of Mount Carmel',
+      text: 'O most blessed Virgin Immaculate, the beauty and splendor of Carmel, thou who regardest with eyes of special love those who wear thy blessed habit, look kindly upon me and spread over me the mantle of thy maternal protection. Strengthen my weakness with thy power, illuminate the darkness of my mind with thy wisdom, increase in me the virtues of faith, hope and charity. Adorn my soul with such graces and virtues that it may be ever dear to thy divine Son and to thee. Assist me in life, console me in death with thy dear presence, and present me to the Holy Trinity as thy child and devoted servant, eternally to praise and bless thee in Paradise. Amen.',
+    },
+    'it-IT': {
+      title: 'Preghiera alla Vergine del Carmine',
+      text: 'O beatissima Vergine immacolata, decoro e splendore del Carmelo, voi, che riguardate con occhio di particolare bontà chi veste il benedetto vostro abito, riguardate benignamente anche me e ricopritemi col manto della vostra materna protezione. Fortificate la mia fiacchezza col vostro potere, illuminate le tenebre della mia mente con la vostra sapienza, accrescete in me la fede, la speranza e la carità. Adornate l’anima mia di tali grazie e virtù, che sia sempre cara al vostro divin Figliuolo e a voi. Assistetemi in vita, consolatemi in morte con la vostra amabilissima presenza, e presentatemi all’augustissima Trinità come vostro figlio e servo devoto, per eternamente lodarvi e benedirvi in Paradiso. Amen.',
+    },
+  },
+  'consagracao-aparecida': {
+    'en-US': {
+      title: 'Consecration to Our Lady of Aparecida',
+      text: 'Mary Most Holy, by the merits of Our Lord Jesus Christ, in your beloved image of Aparecida, spread infinite favors over all Brazil. I, unworthy to be counted among your sons and daughters but full of desire to share in the blessings of your mercy, lie prostrate at your feet. To you I consecrate my intentions, that they may ever dwell on the love that you merit; to you I consecrate my tongue that it may ever praise you and spread your devotion; to you I consecrate my heart, that, after God, I may love you above all things. Receive me, incomparable Queen, you whom Christ Crucified gave to us as Mother, and count me among your blessed sons and daughters; take me under your protection; come to my aid in all my needs, both spiritual and temporal, and above all at the hour of my death. Bless me, heavenly helper, and through your powerful intercession, give me strength in my weakness, so that, by serving you faithfully in this life, I may praise you, love you and give you thanks in heaven, for all eternity. Let it be!',
+    },
+    'it-IT': {
+      title: 'Consacrazione alla Madonna di Aparecida',
+      text: 'O Maria Santissima, per i meriti di Nostro Signore Gesù Cristo, nella vostra amata immagine di Aparecida, voi spargete innumerevoli benefici su tutto il Brasile. Io, benché indegno di appartenere al numero dei vostri figli e figlie, ma pieno del desiderio di partecipare ai benefici della vostra misericordia, prostrato ai vostri piedi, vi consacro la mia mente, perché sempre pensi all’amore che meritate; vi consacro la mia lingua, perché sempre vi lodi e diffonda la vostra devozione; vi consacro il mio cuore, perché, dopo Dio, vi ami sopra ogni cosa. Ricevetemi, o Regina incomparabile, voi che Cristo crocifisso ci ha dato per Madre, nel numero beato dei vostri figli e figlie; accoglietemi sotto la vostra protezione; soccorretemi in tutte le mie necessità, spirituali e temporali, soprattutto nell’ora della mia morte. Beneditemi, o celeste cooperatrice, e con la vostra potente intercessione fortificatemi nella mia debolezza, affinché, servendovi fedelmente in questa vita, possa lodarvi, amarvi e rendervi grazie in cielo, per tutta l’eternità. Così sia!',
+    },
+  },
+  'ladainha-de-nossa-senhora': {
+    'en-US': {
+      title: 'Litany of Our Lady',
+      text: `Lord, have mercy.
+Christ, have mercy.
+Lord, have mercy.
+Christ, hear us.
+Christ, graciously hear us.
+
+God, the Father of heaven, have mercy on us.
+God the Son, Redeemer of the world.
+God the Holy Spirit.
+Holy Trinity, one God.
+
+${litany('pray for us', 'Holy Mary, Holy Mother of God, Holy Virgin of virgins, Mother of Christ, Mother of the Church, Mother of mercy, Mother of divine grace, Mother of hope, Mother most pure, Mother most chaste, Mother inviolate, Mother undefiled, Mother most amiable, Mother most admirable, Mother of good counsel, Mother of our Creator, Mother of our Savior, Virgin most prudent, Virgin most venerable, Virgin most renowned, Virgin most powerful, Virgin most merciful, Virgin most faithful, Mirror of justice, Seat of wisdom, Cause of our joy, Spiritual vessel, Vessel of honor, Singular vessel of devotion, Mystical rose, Tower of David, Tower of ivory, House of gold, Ark of the covenant, Gate of heaven, Morning star, Health of the sick, Refuge of sinners, Solace of migrants, Comfort of the afflicted, Help of Christians, Queen of angels, Queen of patriarchs, Queen of prophets, Queen of apostles, Queen of martyrs, Queen of confessors, Queen of virgins, Queen of all saints, Queen conceived without original sin, Queen assumed into heaven, Queen of the most holy Rosary, Queen of families, Queen of peace')}
+
+Lamb of God, who take away the sins of the world, spare us, O Lord.
+Lamb of God, who take away the sins of the world, graciously hear us, O Lord.
+Lamb of God, who take away the sins of the world, have mercy on us.
+
+V. Pray for us, O holy Mother of God.
+R. That we may be made worthy of the promises of Christ.
+
+Let us pray: Grant, we beseech thee, O Lord God, that we, thy servants, may enjoy perpetual health of mind and body, and, by the glorious intercession of blessed Mary, ever Virgin, may be delivered from present sorrow and enjoy eternal happiness. Through Christ our Lord. Amen.`,
+    },
+    'it-IT': {
+      title: 'Litanie della Beata Vergine Maria',
+      text: `Signore, pietà.
+Cristo, pietà.
+Signore, pietà.
+Cristo, ascoltaci.
+Cristo, esaudiscici.
+
+Padre del cielo, che sei Dio, abbi pietà di noi.
+Figlio, Redentore del mondo, che sei Dio.
+Spirito Santo, che sei Dio.
+Santa Trinità, unico Dio.
+
+${litany('prega per noi', 'Santa Maria, Santa Madre di Dio, Santa Vergine delle vergini, Madre di Cristo, Madre della Chiesa, Madre di misericordia, Madre della divina grazia, Madre della speranza, Madre purissima, Madre castissima, Madre sempre vergine, Madre immacolata, Madre degna d’amore, Madre ammirabile, Madre del buon consiglio, Madre del Creatore, Madre del Salvatore, Vergine prudente, Vergine degna di onore, Vergine degna di lode, Vergine potente, Vergine clemente, Vergine fedele, Specchio di perfezione, Sede della Sapienza, Fonte della nostra gioia, Tempio dello Spirito Santo, Tabernacolo dell’eterna gloria, Dimora consacrata di Dio, Rosa mistica, Torre della santa città di Davide, Fortezza inespugnabile, Santuario della divina presenza, Arca dell’alleanza, Porta del cielo, Stella del mattino, Salute degli infermi, Rifugio dei peccatori, Conforto dei migranti, Consolatrice degli afflitti, Aiuto dei cristiani, Regina degli angeli, Regina dei patriarchi, Regina dei profeti, Regina degli apostoli, Regina dei martiri, Regina dei confessori della fede, Regina delle vergini, Regina di tutti i santi, Regina concepita senza peccato, Regina assunta in cielo, Regina del rosario, Regina della famiglia, Regina della pace')}
+
+Agnello di Dio, che togli i peccati del mondo, perdonaci, o Signore.
+Agnello di Dio, che togli i peccati del mondo, ascoltaci, o Signore.
+Agnello di Dio, che togli i peccati del mondo, abbi pietà di noi.
+
+V. Prega per noi, santa Madre di Dio.
+R. E saremo degni delle promesse di Cristo.
+
+Preghiamo: Concedi ai tuoi fedeli, Signore Dio nostro, di godere sempre la salute del corpo e dello spirito, per la gloriosa intercessione di Maria santissima, sempre vergine; salvaci dai mali che ora ci rattristano e guidaci alla gioia senza fine. Per Cristo nostro Signore. Amen.`,
+    },
+  },
+  'lembrai-vos-sao-jose': {
+    'en-US': {
+      title: 'Memorare to Saint Joseph',
+      text: 'Remember, most pure spouse of Mary ever Virgin, my loving protector, Saint Joseph, that never has it been heard that anyone ever invoked thy protection, or besought aid of thee, without being consoled. In this confidence I come before thee, I fervently recommend myself to thee. Despise not my prayer, foster father of our Redeemer, but do thou in thy pity receive it. Amen.',
+    },
+    'it-IT': {
+      title: 'Vi ricordi, o purissimo Sposo di Maria',
+      text: 'Vi ricordi, o purissimo Sposo di Maria Vergine, o dolce Protettore mio San Giuseppe, che mai non si udì aver alcuno invocata la vostra protezione e chiesto aiuto da voi senza essere stato consolato. Con questa fiducia io vengo al cospetto vostro e a voi fervorosamente mi raccomando. Deh! non abbiate in dispregio la mia preghiera, o Padre putativo del Redentore, ma ricevetela pietosamente. Amen.',
+    },
+  },
+  'salve-guardiao-do-redentor': {
+    'en-US': {
+      title: 'Hail, Guardian of the Redeemer',
+      text: `Hail, Guardian of the Redeemer,
+Spouse of the Blessed Virgin Mary.
+To you God entrusted his only Son;
+in you Mary placed her trust;
+with you Christ became man.
+
+Blessed Joseph, to us too,
+show yourself a father
+and guide us in the path of life.
+Obtain for us grace, mercy, and courage,
+and defend us from every evil. Amen.`,
+    },
+    'it-IT': {
+      title: 'Salve, custode del Redentore',
+      text: `Salve, custode del Redentore,
+e sposo della Vergine Maria.
+A te Dio affidò il suo Figlio;
+in te Maria ripose la sua fiducia;
+con te Cristo diventò uomo.
+
+O Beato Giuseppe, mostrati padre anche per noi,
+e guidaci nel cammino della vita.
+Ottienici grazia, misericordia e coraggio,
+e difendici da ogni male. Amen.`,
+    },
+  },
+  'ladainha-de-sao-jose': {
+    'en-US': {
+      title: 'Litany of Saint Joseph',
+      text: `Lord, have mercy.
+Christ, have mercy.
+Lord, have mercy.
+Christ, hear us.
+Christ, graciously hear us.
+
+God, the Father of heaven, have mercy on us.
+God the Son, Redeemer of the world.
+God the Holy Spirit.
+Holy Trinity, one God.
+
+${litany('pray for us', 'Holy Mary, Saint Joseph, Illustrious son of David, Light of patriarchs, Spouse of the Mother of God, Guardian of the Redeemer, Pure guardian of the Virgin, Provider for the Son of God, Zealous defender of Christ, Servant of Christ, Minister of salvation, Head of the Holy Family, Joseph most just, Joseph most chaste, Joseph most prudent, Joseph most brave, Joseph most obedient, Joseph most loyal, Mirror of patience, Lover of poverty, Model for workers, Glory of family life, Guardian of virgins, Cornerstone of families, Support in difficulties, Comfort of the sorrowing, Hope of the sick, Patron of exiles, Patron of the afflicted, Patron of the poor, Patron of the dying, Terror of demons, Protector of the holy Church')}
+
+Lamb of God, who take away the sins of the world, spare us, O Lord.
+Lamb of God, who take away the sins of the world, graciously hear us, O Lord.
+Lamb of God, who take away the sins of the world, have mercy on us.
+
+V. He made him master of his house.
+R. And ruler of all his possessions.
+
+Let us pray: O God, who in thine ineffable providence didst vouchsafe to choose blessed Joseph to be the spouse of thy most holy Mother; grant, we beseech thee, that we may have him for our intercessor in heaven, whom on earth we venerate as our holy protector. Who livest and reignest, world without end. Amen.`,
+    },
+    'it-IT': {
+      title: 'Litanie di San Giuseppe',
+      text: `Signore, pietà.
+Cristo, pietà.
+Signore, pietà.
+Cristo, ascoltaci.
+Cristo, esaudiscici.
+
+Padre del cielo, che sei Dio, abbi pietà di noi.
+Figlio, Redentore del mondo, che sei Dio.
+Spirito Santo, che sei Dio.
+Santa Trinità, unico Dio.
+
+${litany('prega per noi', 'Santa Maria, San Giuseppe, Glorioso figlio di Davide, Splendore dei Patriarchi, Sposo della Madre di Dio, Custode del Redentore, Custode purissimo della Vergine, Tu che nutristi il Figlio di Dio, Solerte difensore di Cristo, Servo di Cristo, Ministro della salvezza, Capo dell’alma Famiglia, O Giuseppe giustissimo, O Giuseppe castissimo, O Giuseppe prudentissimo, O Giuseppe fortissimo, O Giuseppe obbedientissimo, O Giuseppe fedelissimo, Modello di pazienza, Amante della povertà, Modello dei lavoratori, Decoro della vita domestica, Custode dei vergini, Sostegno delle famiglie, Sostegno nelle difficoltà, Conforto dei sofferenti, Speranza degli infermi, Patrono degli esuli, Patrono degli afflitti, Patrono dei poveri, Patrono dei moribondi, Terrore dei demoni, Protettore della santa Chiesa')}
+
+Agnello di Dio, che togli i peccati del mondo, perdonaci, o Signore.
+Agnello di Dio, che togli i peccati del mondo, ascoltaci, o Signore.
+Agnello di Dio, che togli i peccati del mondo, abbi pietà di noi.
+
+V. Lo ha costituito padrone della sua casa.
+R. E principe sopra ogni suo possedimento.
+
+Preghiamo: O Dio, che con ineffabile provvidenza ti sei degnato di scegliere il beato Giuseppe a sposo della tua santissima Madre, concedici che meritiamo di avere intercessore in cielo colui che veneriamo protettore in terra. Tu che vivi e regni nei secoli dei secoli. Amen.`,
+    },
+  },
+  'santos-anjos-da-guarda': {
+    'en-US': {
+      title: 'To the Holy Guardian Angels',
+      text: 'O God, who in thine ineffable providence dost vouchsafe to send thy holy angels to guard us, grant to us who pray to thee that we may always be defended by their protection and rejoice in their company for ever. Through Christ our Lord. Amen.',
+    },
+    'it-IT': {
+      title: 'Ai Santi Angeli Custodi',
+      text: 'O Dio, che con ineffabile provvidenza ti degni di inviare i tuoi santi Angeli a nostra custodia, concedi a noi che ti supplichiamo di essere sempre difesi dalla loro protezione e di godere eternamente della loro compagnia. Per Cristo nostro Signore. Amen.',
+    },
+  },
+  'meu-anjo-da-guarda': {
+    'en-US': {
+      title: 'Thanksgiving to the Guardian Angel',
+      text: 'My Guardian Angel, true friend, faithful companion and my sure guide, I thank thee for the untiring charity, watchfulness and patience with which thou hast assisted me and dost continually assist me in my spiritual and temporal needs. I ask thy pardon for the displeasure I have so often given thee by disobeying thy loving counsels, by resisting thy wholesome warnings, and by profiting so little from thy holy instructions. Continue, I pray thee, throughout my life, thy most kind protection, so that together with thee I may thank, bless and praise our common Lord for all eternity. Amen.',
+    },
+    'it-IT': {
+      title: 'All’Angelo Custode',
+      text: 'Angelo mio Custode, vero amico, compagno fedele e sicura guida mia, io vi ringrazio di quell’indefessa carità, vigilanza e pazienza con cui mi avete assistito e continuamente mi assistete nei miei spirituali e temporali bisogni. Vi domando perdono dei disgusti che tante volte vi ho dato con la disubbidienza ai vostri amorevoli consigli, con la resistenza alle vostre salutevoli ammonizioni, e col profitto così scarso delle vostre sante istruzioni. Continuatemi, vi prego, in tutta la mia vita la benignissima vostra protezione, acciocché possa insieme con voi ringraziare, benedire e lodare per tutta l’eternità il comun Signore. Amen.',
+    },
+  },
+  'visitai-senhor-esta-casa': {
+    'en-US': {
+      title: 'Visit this house, O Lord',
+      text: 'Visit, we beseech thee, O Lord, this dwelling, and drive far from it all the snares of the enemy; let thy holy angels dwell herein, to preserve us in peace; and let thy blessing be always upon us. Through Christ our Lord. Amen.',
+    },
+    'it-IT': {
+      title: 'Visita, o Padre, la nostra casa',
+      text: 'Visita, o Padre, la nostra casa e tieni lontano le insidie del nemico; vengano i santi angeli a custodirci nella pace, e la tua benedizione rimanga sempre con noi. Per Cristo nostro Signore. Amen.',
     },
   },
 };
