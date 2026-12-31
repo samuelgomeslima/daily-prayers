@@ -101,9 +101,9 @@ function buildMessages(facts, language = DEFAULT_LANGUAGE) {
   ];
 }
 
-async function writeReview(facts, apiKey, language) {
+async function writeReview(facts, ai, language) {
   const messages = buildMessages(facts, language);
-  const text = await chat({ messages, max_completion_tokens: MAX_COMPLETION_TOKENS }, apiKey);
+  const text = await chat({ messages, max_completion_tokens: MAX_COMPLETION_TOKENS }, ai);
   return text.trim();
 }
 

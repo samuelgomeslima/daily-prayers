@@ -26,14 +26,16 @@ app.http('month-review', {
       return errorResponse(503, 'A retrospectiva ainda não está configurada no servidor.');
     }
 
-    const refusal = await authorizeAiRequest(request, context);
+    const { refusal, model } = await authorizeAiRequest(request, context);
 
     if (refusal) {
       return refusal;
     }
 
+    const ai = { apiKey, model };
+
     try {
-      return { status: 200, jsonBody: { text: await writeReview(facts, apiKey, readLanguage(request)) } };
+      return { status: 200, jsonBody: { text: await writeReview(facts, ai, readLanguage(request)) } };
     } catch (error) {
       context.error('Failed to write the month review.', error);
       return error.status === 429

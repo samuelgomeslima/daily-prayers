@@ -194,7 +194,7 @@ function readChanges(changes, practiceCount) {
  */
 async function proposeChanges(
   { text, plan, practiceCount, isRoutine, language = DEFAULT_LANGUAGE },
-  apiKey,
+  ai,
 ) {
   const answer = await chat(
     {
@@ -216,7 +216,7 @@ async function proposeChanges(
         json_schema: { name: 'plan_changes', strict: true, schema: SCHEMA },
       },
     },
-    apiKey,
+    ai,
   );
   const { changes, message } = JSON.parse(answer);
 

@@ -56,7 +56,7 @@ O login e os dados de cada pessoa ficam no projeto **Daily Prayers** do [Supabas
 - O lembrete de confissão por e-mail está pronto, mas desligado, e a opção só aparece quando existir `resend_api_key` no Vault. Antes disso, verifique o domínio no [Resend](https://resend.com) e inclua o Resend na política de privacidade.
 - `delete_account()` apaga a conta de quem chama, e as tabelas apagam o resto em cascata. Toda tabela nova com dados pessoais precisa de `references auth.users (id) on delete cascade`, e toda chave nova no aparelho deve terminar com o id da pessoa e ser gravada com `saveOnDevice()` ([`utils/device-data.ts`](utils/device-data.ts)).
 - A política de privacidade fica em [`constants/privacy-policy.ts`](constants/privacy-policy.ts). Atualize o texto e a data quando mudar o que o app guarda ou envia a outro serviço. O e-mail de contato fica em [`constants/contact.ts`](constants/contact.ts). As lojas usam os endereços `/privacy` e `/delete-account`.
-- `consume_ai_quota()` conta o uso diário da IA. Os limites ficam em `private.ai_limits`: 20 pedidos por pessoa e 100 no total por dia, e 10 mil no total por mês, o que mantém o gasto abaixo de 50 dólares por mês mesmo no plano pago do Groq. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
+- `consume_ai_request()` conta o uso da IA e diz qual modelo responde. Os limites ficam em `private.ai_limits`: 20 pedidos por pessoa e 85 no total por dia, somando o áudio, e 10 mil no total por mês, o que mantém o gasto abaixo de 50 dólares por mês mesmo no plano pago do Groq. As Azure Functions chamam essa função com o token da pessoa, recebido no cabeçalho `X-Session-Token`. O `Authorization` não serve, porque o Azure Static Web Apps o substitui antes de chamar as funções.
 
    > [!TIP]
    > `EXPO_PUBLIC_CHAT_BASE_URL` must be available **wherever the Expo bundle is built** so that native apps can call the proxy. When Azure Static Web Apps builds the project via the generated GitHub Action, define this variable as a GitHub repository secret (Settings → Secrets and variables → Actions) and expose it in the workflow. If you build elsewhere, configure the same variable in that environment before running `expo start`/`expo export`.
@@ -97,7 +97,7 @@ You can start developing by editing the files inside the **app** directory. This
 ### Doutrina: respostas com base em documentos
 
 - `POST /api/doctrine` procura os trechos mais próximos da pergunta na biblioteca ([`api/src/lib/library.js`](api/src/lib/library.js)) e pede ao gpt-oss, modelo aberto da OpenAI hospedado no Groq, uma resposta só com eles. Uma resposta sem citação não é mostrada. Perguntas sobre suicídio, em qualquer dos três idiomas, recebem um contato de ajuda, como o CVV, sem passar pela IA ([`api/src/lib/crisis.js`](api/src/lib/crisis.js)).
-- A chave fica em `GROQ_API_KEY`, nas variáveis do Azure Static Web Apps. `GROQ_MODEL` é opcional. O plano gratuito aceita 100 pedidos por dia e 8 mil tokens por minuto, para o app todo.
+- A chave fica em `GROQ_API_KEY`, nas variáveis do Azure Static Web Apps. O plano gratuito aceita, em cada modelo, 100 pedidos por dia e 8 mil tokens por minuto, divididos com os outros apps que usam o Groq. Por isso, `private.ai_models` dá a este app 45 pedidos por dia no `gpt-oss-120b` e, quando eles acabam, 40 no `gpt-oss-20b`. Essa conta é de chamadas ao Groq: uma pergunta à Doutrina em outro idioma gasta três.
 - Cada documento é um arquivo em `api/src/data/library`, com `passages` de `ref`, `section`, `text` e, quando a norma mudou, `note`. Só entram textos em domínio público ou com autorização escrita. Os textos do site do Vaticano, como o Catecismo atual e as encíclicas recentes, exigem essa autorização.
 - A biblioteca tem o Catecismo de São Pio X (1912) e trechos escolhidos do Catecismo Romano (1566) e de seis encíclicas de Leão XIII. Tudo foi traduzido por IA, do italiano ou de versões antigas em inglês, e precisa de revisão. O campo `omitted` diz o que ficou de fora.
 - Nos trechos sem pergunta própria, `heading` guarda, com palavras nossas, as perguntas que o trecho responde. Ele só ajuda a busca e não aparece na tela.
@@ -107,19 +107,19 @@ You can start developing by editing the files inside the **app** directory. This
 
 - `POST /api/transcribe` recebe até 3 minutos de áudio e devolve o texto, com o `whisper-large-v3-turbo` no Groq. As gravações vão até 10 minutos nas anotações e 5 no plano; o navegador as divide em partes de até 3, cortando nas pausas, e cada parte conta como um pedido. Ele também converte cada parte para WAV mono de 16 kHz ([`utils/voice.ts`](utils/voice.ts)). Nesse formato o tamanho do arquivo diz a duração, que é o que o Groq cobra, e o servidor recusa qualquer outro.
 - `POST /api/life-plan` recebe o texto e o plano atual e devolve mudanças sugeridas pelo gpt-oss ([`api/src/lib/life-plan.js`](api/src/lib/life-plan.js)). Com `isRoutine`, a pessoa conta a rotina dela e o modelo sugere um plano inicial; o app só oferece isso com o plano vazio. A função não grava nada: a pessoa confere as mudanças e o app salva as que ela escolher.
-- As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_quota()`, um pedido cada. Um plano por áudio de até 3 minutos gasta dois pedidos, e uma anotação de 10 minutos, quatro. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
+- As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_request()`, um pedido cada. Um plano por áudio de até 3 minutos gasta dois pedidos, e uma anotação de 10 minutos, quatro. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
 - O áudio fica só na memória e não é guardado pelo app. A gravação funciona no navegador; nos aplicativos nativos, o botão não aparece.
 
 ### Assistente para registrar orações
 
 - Na tela Hoje, a pessoa escreve o que rezou ou fez, e o app registra. `POST /api/record` recebe o texto e uma lista de títulos: as práticas do plano, os terços, a Missa, a confissão, as orações do app e as sugestões. O gpt-oss só devolve quais itens da lista ela fez, em que dia e quantas vezes ([`api/src/lib/record.js`](api/src/lib/record.js)). Nenhum texto escrito pela IA aparece na tela.
 - O que marcar é decidido no aparelho, por [`utils/record-request.ts`](utils/record-request.ts), com as mesmas regras das telas: um terço marca a prática do plano que espera por ele e conta uma vez só. O registro é feito na hora, e cada um pode ser desfeito.
-- Vale para hoje e os 14 dias anteriores. Cada pedido conta um em `consume_ai_quota()` e custa menos de US$ 0,002 no plano pago do Groq.
+- Vale para hoje e os 14 dias anteriores. Cada pedido conta um em `consume_ai_request()` e custa menos de US$ 0,002 no plano pago do Groq.
 
 ### Busca nas anotações pelo sentido
 
 - `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
-- Cada busca conta como um pedido em `consume_ai_quota()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
+- Cada busca conta como um pedido em `consume_ai_request()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
 
 ### Teste fechado do Google Play
 

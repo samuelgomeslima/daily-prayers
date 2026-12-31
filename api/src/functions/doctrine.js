@@ -12,6 +12,8 @@ const { DEFAULT_LANGUAGE, readLanguage } = require('../lib/language');
 const { createLibrary, readDocuments } = require('../lib/library');
 
 const MAX_QUESTION_LENGTH = 1000;
+/** The question, the answer and the passages, in answerInOtherLanguage(). */
+const TRANSLATED_CALLS = 3;
 
 let library;
 const getLibrary = () => (library ??= createLibrary(readDocuments()));
@@ -23,21 +25,21 @@ function errorResponse(status, message) {
 const notFound = (language) => ({ found: false, answer: NOT_FOUND_ANSWERS[language], sources: [] });
 
 /** The library is in Portuguese: the question goes to it, and its passages come back. */
-async function answerInOtherLanguage(question, language, apiKey, context) {
-  const passages = getLibrary().search(await translateQuestion(question, apiKey));
+async function answerInOtherLanguage(question, language, ai, context) {
+  const passages = getLibrary().search(await translateQuestion(question, ai));
 
   if (passages.length === 0) {
     return notFound(language);
   }
 
-  const answer = await askModel(question, passages, apiKey, language);
+  const answer = await askModel(question, passages, ai, language);
 
   if (!answer.found) {
     return answer;
   }
 
   try {
-    const sources = await translatePassages(answer.sources, language, apiKey);
+    const sources = await translatePassages(answer.sources, language, ai);
     return { ...answer, sources, isTranslated: true };
   } catch (error) {
     // The answer is still good with its passages in Portuguese.
@@ -89,18 +91,20 @@ app.http('doctrine', {
       return { status: 200, jsonBody: notFound(language) };
     }
 
-    const refusal = await authorizeAiRequest(request, context);
+    const { refusal, model } = await authorizeAiRequest(request, context, isPortuguese ? 1 : TRANSLATED_CALLS);
 
     if (refusal) {
       return refusal;
     }
 
+    const ai = { apiKey, model };
+
     try {
       return {
         status: 200,
         jsonBody: isPortuguese
-          ? await askModel(question, passages, apiKey)
-          : await answerInOtherLanguage(question, language, apiKey, context),
+          ? await askModel(question, passages, ai)
+          : await answerInOtherLanguage(question, language, ai, context),
       };
     } catch (error) {
       context.error('Failed to answer from the library.', error);

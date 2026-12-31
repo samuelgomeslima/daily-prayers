@@ -1,5 +1,4 @@
 const GROQ_URL = 'https://api.groq.com/openai/v1';
-const DEFAULT_CHAT_MODEL = 'openai/gpt-oss-120b';
 const TIMEOUT_MS = 30000;
 
 /** Sends one request to Groq. Throws an error with `status` when Groq refuses. */
@@ -20,14 +19,17 @@ async function callGroq(path, { apiKey, headers, body, timeout = TIMEOUT_MS }) {
   return response.json();
 }
 
-/** Asks the chat model and returns the text of its answer. */
-async function chat({ timeout, ...options }, apiKey) {
+/**
+ * Asks the chat model and returns the text of its answer. The model comes from
+ * authorizeAiRequest(), which counted the request on it.
+ */
+async function chat({ timeout, ...options }, { apiKey, model }) {
   const payload = await callGroq('chat/completions', {
     apiKey,
     timeout,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: process.env.GROQ_MODEL?.trim() || DEFAULT_CHAT_MODEL,
+      model,
       reasoning_effort: 'low',
       include_reasoning: false,
       ...options,

@@ -67,6 +67,8 @@ describe('transcribe', () => {
   });
 });
 
+const ai = { apiKey: 'key', model: 'openai/gpt-oss-20b' };
+
 const keep = {
   ref: null, title: null, description: null, category: 'keep',
   frequency: 'keep', weekdays: [], time_of_day: null, tracker: 'keep',
@@ -120,8 +122,8 @@ describe('proposeChanges', () => {
       return Response.json({ choices: [{ message: { content: '{"changes":[],"message":" Oi "}' } }] });
     };
     const request = { text: 'Acordo às seis', plan: '1. Terço | todo dia', practiceCount: 1 };
-    assert.deepEqual(await proposeChanges(request, 'key'), { changes: [], message: 'Oi' });
-    await proposeChanges({ ...request, isRoutine: true }, 'key');
+    assert.deepEqual(await proposeChanges(request, ai), { changes: [], message: 'Oi' });
+    await proposeChanges({ ...request, isRoutine: true }, ai);
     assert.match(sent[0].messages[1].content, /1\. Terço/);
     assert.doesNotMatch(sent[1].messages[1].content, /Terço/);
     assert.notEqual(sent[0].messages[0].content, sent[1].messages[0].content);

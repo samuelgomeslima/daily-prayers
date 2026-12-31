@@ -97,7 +97,7 @@ describe('readRecord', () => {
     };
     const answer = await readRecord(
       { text: 'rezei o terço ontem', list: 'No app:\n1. Santo Terço', optionCount: 1, days: recentDays('2026-12-31') },
-      'key',
+      { apiKey: 'key', model: 'model' },
     );
     assert.deepEqual(answer, { items: [{ ref: 1, day: '2026-12-30', times: 1 }], notUnderstood: false });
     assert.match(sent, /1\. Santo Terço\n\nDias:\n2026-12-31 \(quinta; hoje\)\n2026-12-30 \(quarta; ontem\)\n2026-12-29 \(terça\)/);

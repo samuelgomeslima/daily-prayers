@@ -41,16 +41,18 @@ app.http('notes-search', {
       return errorResponse(503, 'A busca pelo sentido ainda não está configurada no servidor.');
     }
 
-    const refusal = await authorizeAiRequest(request, context);
+    const { refusal, model } = await authorizeAiRequest(request, context);
 
     if (refusal) {
       return refusal;
     }
 
+    const ai = { apiKey, model };
+
     try {
       const answer = await chat(
         { messages: buildMessages(query, language), max_completion_tokens: MAX_COMPLETION_TOKENS },
-        apiKey,
+        ai,
       );
       return { status: 200, jsonBody: { terms: parseTerms(answer) } };
     } catch (error) {

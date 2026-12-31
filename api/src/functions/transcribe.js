@@ -31,7 +31,7 @@ app.http('transcribe', {
       return errorResponse(503, 'A transcrição ainda não está configurada no servidor.');
     }
 
-    const refusal = await authorizeAiRequest(request, context);
+    const { refusal } = await authorizeAiRequest(request, context, 0);
 
     if (refusal) {
       return refusal;

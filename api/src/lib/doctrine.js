@@ -84,14 +84,14 @@ function withSources(answer, passages, language = DEFAULT_LANGUAGE) {
 }
 
 /** Asks the model. Throws an error with `status` when Groq refuses. */
-async function askModel(question, passages, apiKey, language = DEFAULT_LANGUAGE) {
+async function askModel(question, passages, ai, language = DEFAULT_LANGUAGE) {
   const answer = await chat(
     {
       messages: buildMessages(question, passages, language),
       max_completion_tokens: MAX_COMPLETION_TOKENS,
       ...(language !== DEFAULT_LANGUAGE && { timeout: ANSWER_TIMEOUT_MS }),
     },
-    apiKey,
+    ai,
   );
 
   return withSources(answer, passages, language);
@@ -115,7 +115,7 @@ const TRANSLATION_SCHEMA = {
 };
 
 /** The library is in Portuguese, and so is the search in it. */
-async function translateQuestion(question, apiKey) {
+async function translateQuestion(question, ai) {
   const answer = await chat(
     {
       messages: [
@@ -129,13 +129,13 @@ async function translateQuestion(question, apiKey) {
       max_completion_tokens: MAX_QUESTION_TOKENS,
       timeout: QUESTION_TIMEOUT_MS,
     },
-    apiKey,
+    ai,
   );
   return answer.trim();
 }
 
 /** Throws an error when the translation does not have the same passages. */
-async function translatePassages(passages, language, apiKey) {
+async function translatePassages(passages, language, ai) {
   const answer = await chat(
     {
       messages: [
@@ -157,7 +157,7 @@ async function translatePassages(passages, language, apiKey) {
         json_schema: { name: 'passages', strict: true, schema: TRANSLATION_SCHEMA },
       },
     },
-    apiKey,
+    ai,
   );
   const translated = JSON.parse(answer).passages;
 

@@ -13,52 +13,53 @@ const signInRequired = () =>
   deny(401, 'unauthorized', 'Entre na sua conta para usar os recursos de IA.');
 
 /**
- * Checks the session and counts one request against the limits, which live in the
- * database. Returns null to go on, or the response that must be sent instead. Call it last,
- * right before the paid request. Fails closed: when in doubt, nobody reaches the AI.
+ * Checks the session and counts one request against the limits, which live in the database.
+ * "chatCalls" is how many times the chat model will be asked, 0 for audio. Returns { model }, with
+ * the model to ask, or { refusal }, with the response that must be sent instead. Call it last,
+ * right before the request to Groq. Fails closed: when in doubt, nobody reaches the AI.
  *
  * The session comes in X-Session-Token because Azure Static Web Apps replaces the
  * Authorization header on its way to the managed functions.
  */
-async function authorizeAiRequest(request, context) {
+async function authorizeAiRequest(request, context, chatCalls = 1) {
   const token = request.headers.get('x-session-token');
 
   if (!token) {
-    return signInRequired();
+    return { refusal: signInRequired() };
   }
 
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/consume_ai_quota`, {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/consume_ai_request`, {
       method: 'POST',
       headers: {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: '{}',
+      body: JSON.stringify({ p_chat_calls: chatCalls }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
 
     if (response.status === 401 || response.status === 403) {
-      return signInRequired();
+      return { refusal: signInRequired() };
     }
 
-    const allowed = response.ok ? await response.json() : null;
+    const answer = response.ok ? await response.json() : null;
 
-    if (allowed === true) {
-      return null;
+    if (answer?.allowed === true && (chatCalls === 0 || answer.model)) {
+      return { model: answer.model };
     }
 
-    if (allowed === false) {
-      return deny(429, 'daily_limit', 'O limite de uso da IA foi atingido. Tente novamente amanhã.');
+    if (answer?.allowed === false) {
+      return { refusal: deny(429, 'daily_limit', 'O limite de uso da IA foi atingido. Tente novamente amanhã.') };
     }
 
-    context.error('Unexpected answer from consume_ai_quota.', response.status);
+    context.error('Unexpected answer from consume_ai_request.', response.status);
   } catch (error) {
     context.error('Failed to check the session and the daily quota.', error);
   }
 
-  return deny(503, 'auth_unavailable', 'Não foi possível verificar sua conta agora. Tente novamente em instantes.');
+  return { refusal: deny(503, 'auth_unavailable', 'Não foi possível verificar sua conta agora. Tente novamente em instantes.') };
 }
 
 module.exports = { authorizeAiRequest };
