@@ -23,7 +23,8 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Seu plano de vida e o que você cumpriu dele.',
       'Os dias em que você foi à missa.',
       'As datas das suas confissões e se o lembrete está ligado. Os pecados nunca vão para a conta.',
-      'O número da sua conversa com o bot do Telegram, se você o conectar para receber o lembrete mensal, e quando cada lembrete foi enviado.',
+      'As novenas das quais você quer receber lembrete, com o nome e a data da festa das que você adicionar.',
+      'O número da sua conversa com o bot do Telegram, se você o conectar para receber lembretes, e quando cada lembrete foi enviado.',
       'As respostas da IA que você denunciar, com o seu comentário. Na Doutrina, a pergunta vai junto. Quem mantém o app lê essas denúncias.',
       'Quantas vezes por dia você usou a IA, para respeitar o limite de uso.',
     ],
@@ -60,7 +61,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
       'Supabase: guarda as contas e os dados, em servidores no Brasil.',
       'Microsoft Azure: hospeda o site e o servidor do app.',
       'Groq: processa os pedidos de IA. Pelas regras dela, os pedidos não são guardados por padrão, mas podem ficar por até 30 dias, nos Estados Unidos, para investigar falhas ou abusos.',
-      'Telegram: só se você conectar o bot. Ele entrega o lembrete mensal de confissão e recebe o que você escrever ao bot. Essas conversas ficam nos servidores do Telegram, fora do Brasil. Para parar, desconecte em Configurações ou envie /parar ao bot.',
+      'Telegram: só se você conectar o bot. Ele entrega os lembretes de confissão e de novenas, com o nome de cada novena, e recebe o que você escrever ao bot. Essas conversas ficam nos servidores do Telegram, fora do Brasil. Para parar, desconecte em Configurações ou envie /parar ao bot.',
     ],
   },
   {

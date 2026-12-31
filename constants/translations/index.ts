@@ -5,6 +5,7 @@ import { library } from './library';
 import { lifePlan } from './life-plan';
 import { liturgicalYear } from './liturgical-year';
 import { messages } from './messages';
+import { novenaReminders } from './novena-reminders';
 import { privacy } from './privacy';
 import { rosary } from './rosary';
 import { screens } from './screens';
@@ -16,6 +17,7 @@ export const TRANSLATIONS: Catalogue = {
   ...liturgicalYear,
   ...confession,
   ...lifePlan,
+  ...novenaReminders,
   ...privacy,
   ...rosary,
   ...library,

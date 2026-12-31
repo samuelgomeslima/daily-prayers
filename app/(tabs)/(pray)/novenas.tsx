@@ -7,7 +7,7 @@ import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { RowGroup } from '@/components/ui/link-row';
+import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { ReadingSheet } from '@/components/ui/reading-sheet';
 import { type NovenaPart, novenaPrayers } from '@/constants/novena-prayers';
 import { type Novena, novenaMark, NOVENAS, readNovenaMark } from '@/constants/novenas';
@@ -81,6 +81,13 @@ export default function NovenasScreen() {
         )}
       </ThemedText>
       {isReady ? <DevotionNotice /> : null}
+      <RowGroup>
+        <LinkRow
+          title={t('Lembretes de novenas')}
+          description={t('Escolha as novenas que quer rezar e saiba quando começam')}
+          href="/novena-reminders"
+        />
+      </RowGroup>
 
       {groups.map((group) => (
         <RowGroup key={group.title} title={t(group.title)}>
