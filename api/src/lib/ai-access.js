@@ -1,4 +1,9 @@
-const { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, TIMEOUT_MS } = require('./supabase');
+// Public values, the same ones the app ships in utils/supabase.ts.
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://chzlmjsqkfjywnwoakzh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
+
+const TIMEOUT_MS = 10000;
 
 function deny(status, code, message) {
   return { status, jsonBody: { error: { code, message } } };

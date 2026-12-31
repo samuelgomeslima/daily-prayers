@@ -14,7 +14,6 @@ export default function MeLayout() {
       <Stack.Screen name="notes" options={{ title: t('Anotações') }} />
       <Stack.Screen name="month-review" options={{ title: t('Retrospectiva do mês') }} />
       <Stack.Screen name="settings" options={{ title: t('Configurações') }} />
-      <Stack.Screen name="siri" options={{ title: t('Registrar pela Siri') }} />
       <Stack.Screen name="privacy" options={{ title: t('Política de privacidade') }} />
       <Stack.Screen name="delete-account" options={{ title: t('Excluir a conta') }} />
       <Stack.Screen name="testers" options={{ title: t('Teste no Android') }} />

@@ -24,7 +24,7 @@ const SKIPPED = [
 
 /** Names, and texts only for who develops the app. */
 const NOT_TRANSLATED = [
-  /^(Santificai-vos$|America\/Sao_Paulo$|Samuel|Contagem$|Canção Nova$|Vatican News$|Belo Horizonte MG$|Telegram$|Siri$)/,
+  /^(Santificai-vos$|America\/Sao_Paulo$|Samuel|Contagem$|Canção Nova$|Vatican News$|Belo Horizonte MG$|Telegram$)/,
   /deve ser usado dentro de/,
   /^(NotAllowedError|NotFoundError|Content-Type|Cache-Control)$/,
   /^(Mulish|Alegreya)_/,
