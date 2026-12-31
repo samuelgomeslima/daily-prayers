@@ -120,14 +120,6 @@ You can start developing by editing the files inside the **app** directory. This
 - `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
 - Cada busca conta como um pedido em `consume_ai_quota()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
 
-### Registrar pela Siri
-
-- O site não aparece para a Siri, então a pessoa cria atalhos no app Atalhos, da Apple, e a Siri os executa pelo nome. Cada atalho abre um link de `GET /api/siri` e mostra a resposta, que a Siri lê. A tela [`/siri`](app/(tabs)/(me)/siri.tsx), aberta por Configurações, dá os links e os passos.
-- O link leva uma chave da pessoa, criada por `create_siri_key()` e guardada em `private.siri_keys`. Ela só serve para ler o plano e registrar, por `siri_plan()` e `siri_record()`. O fuso horário vem do aparelho que criou a chave.
-- As regras do que marcar ficam em [`api/src/lib/siri.js`](api/src/lib/siri.js) e repetem as de `utils/rosary-counters.ts` e `utils/life-plan.ts`, porque as Azure Functions não importam arquivos de fora de `api`. Um teste compara as duas: mude uma e mude a outra.
-- Um terço igual a outro dos últimos 5 minutos não conta de novo, porque o iPhone pode repetir um pedido.
-- A Apple só instala atalhos prontos assinados em um Mac com iCloud, e por isso cada pessoa monta os seus.
-
 ### Teste fechado do Google Play
 
 - O convite aos testadores fica em `/testers`, e os dois links dele, em [`constants/android-test.ts`](constants/android-test.ts). Sem o grupo, a página diz que as inscrições não abriram, e o convite em Meu espaço não aparece. Sem o link do Google Play, ela avisa que o app ainda não pode ser instalado.

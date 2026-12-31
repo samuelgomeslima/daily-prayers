@@ -1,11 +1,11 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ReminderSettings } from '@/components/reminder-settings';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
-import { LinkRow, RowGroup } from '@/components/ui/link-row';
+import { RowGroup } from '@/components/ui/link-row';
 import { spacing } from '@/constants/spacing';
 import { useAiConsent } from '@/contexts/ai-consent-context';
 import { useLanguage } from '@/contexts/language-context';
@@ -54,15 +54,6 @@ export default function SettingsScreen() {
       </RowGroup>
       <ThemedText tone="textMuted" style={styles.description}>{t('A cor principal acompanha o calendário litúrgico do Brasil e muda sozinha.')}</ThemedText>
       <ReminderSettings />
-      {Platform.OS === 'android' ? null : (
-        <RowGroup title={'Siri'}>
-          <LinkRow
-            title={t('Registrar pela Siri')}
-            description={t('Marque terços e práticas falando com o iPhone')}
-            href="/siri"
-          />
-        </RowGroup>
-      )}
       {hasConsent ? (
         <>
           <ThemedText type="subtitle" accessibilityRole="header">{t('Inteligência artificial')}</ThemedText>

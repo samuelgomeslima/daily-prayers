@@ -146,12 +146,4 @@ export const privacy: Catalogue = {
     'If this policy changes, the date at the top of the page changes too.',
     'Se questa informativa cambia, cambia anche la data all’inizio della pagina.',
   ],
-  'Se você ativar a Siri, a chave que liga os seus atalhos à conta e o fuso horário do aparelho.': [
-    'If you turn on Siri, the key that links your shortcuts to the account and the time zone of the device.',
-    'Se attivi Siri, la chiave che collega i tuoi comandi rapidi all’account e il fuso orario del dispositivo.',
-  ],
-  'Apple: só se você criar atalhos da Siri. Ela processa o que você fala, segundo a política dela, e a Siri lê em voz alta a resposta do app. O link de cada atalho, com a chave, fica no app Atalhos do seu aparelho e no seu iCloud. Para parar, desative em Configurações.': [
-    'Apple: only if you create Siri shortcuts. It processes what you say, under its own policy, and Siri reads the answer of the app aloud. The link of each shortcut, with the key, stays in the Shortcuts app of your device and in your iCloud. To stop, turn it off in Settings.',
-    'Apple: solo se crei comandi rapidi per Siri. Elabora ciò che dici, secondo la propria informativa, e Siri legge ad alta voce la risposta dell’app. Il link di ogni comando, con la chiave, resta nell’app Comandi Rapidi del tuo dispositivo e nel tuo iCloud. Per smettere, disattivalo in Impostazioni.',
-  ],
 };
