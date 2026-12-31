@@ -5,7 +5,6 @@ export const assistant: Catalogue = {
   Assistente: ['Assistant', 'Assistente'],
   'Santa Missa': ['Holy Mass', 'Santa Messa'],
   'Registrar com a IA': ['Record with the AI', 'Registra con l’IA'],
-  Registrar: ['Record', 'Registra'],
   'Registrando...': ['Recording...', 'Registrazione in corso...'],
   Desfazer: ['Undo', 'Annulla'],
   'Desfazer: {title}': ['Undo: {title}', 'Annulla: {title}'],
