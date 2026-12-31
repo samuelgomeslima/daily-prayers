@@ -45,7 +45,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
     ],
     items: [
       'Doutrina: a pergunta que você escreveu ou gravou.',
-      'Assistente da tela Hoje: o que você escreve nele e os nomes das práticas do seu plano, para saber o que registrar.',
+      'Assistente da tela Hoje: o que você escreve nele e os nomes e os dias das práticas do seu plano, para saber o que registrar.',
       'Áudio: a gravação, para virar texto.',
       'Plano de vida por áudio: o texto da gravação e o seu plano atual.',
       'Busca nas anotações pelo sentido: só as palavras da busca. As anotações não são enviadas.',

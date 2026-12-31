@@ -21,6 +21,14 @@ describe('describeOptions', () => {
     );
   });
 
+  it('tells when each practice of the plan is done', () => {
+    const plan = (frequency, weekdays) => ({ title: 'A', group: 'plan', frequency, weekdays });
+    assert.equal(
+      describeOptions([plan('daily', []), plan('weekly', [0, 3]), plan('weekly', []), plan('monthly', [])]),
+      'Plano de vida:\n1. A (todo dia)\n2. A (domingo, quarta)\n3. A (uma vez por semana)\n4. A (uma vez por mês)',
+    );
+  });
+
   it('refuses what is not a list of options, or is too long', () => {
     const option = { title: 'a'.repeat(120), group: 'app' };
     for (const options of [undefined, [], [null], [{ title: 'A' }], [{ title: 'A', group: 'constructor' }], Array(100).fill(option)]) {
