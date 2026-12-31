@@ -29,13 +29,17 @@ export const privacy: Catalogue = {
     'The days when you went to Mass.',
     'I giorni in cui sei andato a Messa.',
   ],
+  'As novenas das quais você quer receber lembrete, com o nome e a data da festa das que você adicionar.': [
+    'The novenas you want to be reminded of, with the name and the feast day of those you add.',
+    'Le novene di cui vuoi ricevere il promemoria, con il nome e la data della festa di quelle che aggiungi.',
+  ],
   'As datas das suas confissões e se o lembrete está ligado. Os pecados nunca vão para a conta.': [
     'The dates of your confessions and whether the reminder is on. Sins never go to the account.',
     'Le date delle tue confessioni e se il promemoria è attivo. I peccati non vanno mai nell’account.',
   ],
-  'O número da sua conversa com o bot do Telegram, se você o conectar para receber o lembrete mensal, e quando cada lembrete foi enviado.': [
-    'The number of your chat with the Telegram bot, if you connect it to receive the monthly reminder, and when each reminder was sent.',
-    'Il numero della tua chat con il bot di Telegram, se lo colleghi per ricevere il promemoria mensile, e quando è stato inviato ogni promemoria.',
+  'O número da sua conversa com o bot do Telegram, se você o conectar para receber lembretes, e quando cada lembrete foi enviado.': [
+    'The number of your chat with the Telegram bot, if you connect it to receive reminders, and when each reminder was sent.',
+    'Il numero della tua chat con il bot di Telegram, se lo colleghi per ricevere i promemoria, e quando è stato inviato ogni promemoria.',
   ],
   'As respostas da IA que você denunciar, com o seu comentário. Na Doutrina, a pergunta vai junto. Quem mantém o app lê essas denúncias.': [
     'The AI answers that you report, with your comment. In Doctrine, the question goes with them. The person who runs the app reads these reports.',
@@ -106,9 +110,9 @@ export const privacy: Catalogue = {
     'Groq: processes the AI requests. Under its rules, requests are not kept by default, but they may stay for up to 30 days, in the United States, to investigate failures or abuse.',
     'Groq: elabora le richieste di IA. Secondo le sue regole, le richieste non vengono conservate per impostazione predefinita, ma possono restare fino a 30 giorni, negli Stati Uniti, per indagare su guasti o abusi.',
   ],
-  'Telegram: só se você conectar o bot. Ele entrega o lembrete mensal de confissão e recebe o que você escrever ao bot. Essas conversas ficam nos servidores do Telegram, fora do Brasil. Para parar, desconecte em Configurações ou envie /parar ao bot.': [
-    'Telegram: only if you connect the bot. It delivers the monthly confession reminder and receives what you write to the bot. These chats stay on Telegram’s servers, outside Brazil. To stop, disconnect in Settings or send /parar to the bot.',
-    'Telegram: solo se colleghi il bot. Consegna il promemoria mensile della confessione e riceve ciò che scrivi al bot. Queste chat restano sui server di Telegram, fuori dal Brasile. Per smettere, scollegalo in Impostazioni o invia /parar al bot.',
+  'Telegram: só se você conectar o bot. Ele entrega os lembretes de confissão e de novenas, com o nome de cada novena, e recebe o que você escrever ao bot. Essas conversas ficam nos servidores do Telegram, fora do Brasil. Para parar, desconecte em Configurações ou envie /parar ao bot.': [
+    'Telegram: only if you connect the bot. It delivers the confession and novena reminders, with the name of each novena, and receives what you write to the bot. These chats stay on Telegram’s servers, outside Brazil. To stop, disconnect in Settings or send /parar to the bot.',
+    'Telegram: solo se colleghi il bot. Consegna i promemoria della confessione e delle novene, con il nome di ciascuna, e riceve ciò che scrivi al bot. Queste chat restano sui server di Telegram, fuori dal Brasile. Per smettere, scollegalo in Impostazioni o invia /parar al bot.',
   ],
   'Segurança e registros técnicos': [
     'Security and technical records',

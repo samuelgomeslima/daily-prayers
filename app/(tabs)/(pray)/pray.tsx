@@ -33,6 +33,12 @@ export default function PrayScreen() {
           description={t('Mistérios, outros terços e o total que você rezou')}
           href="/rosaries"
         />
+        <LinkRow
+          icon="calendar"
+          title={t('Lembretes de novenas')}
+          description={t('Escolha as novenas que quer rezar e saiba quando começam')}
+          href="/novena-reminders"
+        />
       </RowGroup>
     </Screen>
   );

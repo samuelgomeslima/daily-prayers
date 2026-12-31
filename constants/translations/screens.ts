@@ -827,26 +827,14 @@ export const screens: Catalogue = {
     'Tocca di nuovo per rimuovere la pratica e i suoi segni',
   ],
   'Remover do plano': ['Remove from the plan', 'Rimuovi dal piano'],
-  'Lembrete mensal de confissão': [
-    'Monthly confession reminder',
-    'Promemoria mensile della confessione',
-  ],
   'Receber fora do app': ['Receive it outside the app', 'Ricevilo fuori dall’app'],
   'Entre na sua conta para ativar.': [
     'Sign in to your account to turn it on.',
     'Accedi al tuo account per attivarlo.',
   ],
-  'Conectado. O lembrete chega na conversa com o bot.': [
-    'Connected. The reminder arrives in the chat with the bot.',
-    'Collegato. Il promemoria arriva nella chat con il bot.',
-  ],
   'Abra o Telegram, toque em Iniciar na conversa e volte para cá.': [
     'Open Telegram, tap Start in the chat and come back here.',
     'Apri Telegram, tocca Avvia nella chat e torna qui.',
-  ],
-  'Receba uma mensagem do bot do app.': [
-    'Receive a message from the app’s bot.',
-    'Ricevi un messaggio dal bot dell’app.',
   ],
   Desconectar: ['Disconnect', 'Scollega'],
   'Abrir o Telegram': ['Open Telegram', 'Apri Telegram'],

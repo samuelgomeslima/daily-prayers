@@ -13,7 +13,7 @@ import { useReminderChannels } from '@/hooks/use-reminder-channels';
 
 // A little less than the 15 minutes that create_telegram_link() gives.
 const TELEGRAM_LINK_MS = 14 * 60 * 1000;
-const TITLE = 'Lembrete mensal de confissão';
+const TITLE = 'Lembretes fora do app';
 // Only the web version paints the active thumb with a color of its own.
 const WEB_SWITCH_PROPS = Platform.OS === 'web' ? { activeThumbColor: '#ffffff' } : {};
 
@@ -97,10 +97,10 @@ export function ReminderSettings() {
                 accessibilityLiveRegion="polite"
                 style={styles.description}>
                 {isLinked
-                  ? t('Conectado. O lembrete chega na conversa com o bot.')
+                  ? t('Conectado. Os lembretes chegam na conversa com o bot.')
                   : telegramUrl
                     ? t('Abra o Telegram, toque em Iniciar na conversa e volte para cá.')
-                    : t('Receba uma mensagem do bot do app.')}
+                    : t('Receba os lembretes de confissão e de novenas em uma mensagem do bot do app.')}
               </ThemedText>
             </View>
             {isLinked ? (
@@ -136,6 +136,12 @@ export function ReminderSettings() {
           title={t('Minhas confissões')}
           description={t('O lembrete chega um mês depois da última que você registrou.')}
           href="/confession"
+          leavesArea
+        />
+        <LinkRow
+          title={t('Minhas novenas')}
+          description={t('O lembrete chega na manhã do primeiro dia de cada novena que você escolheu.')}
+          href="/novena-reminders"
           leavesArea
         />
       </RowGroup>
