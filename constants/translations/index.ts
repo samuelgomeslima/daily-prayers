@@ -1,3 +1,4 @@
+import { assistant } from './assistant';
 import type { Catalogue } from './catalogue';
 import { confession } from './confession';
 import { library } from './library';
@@ -18,4 +19,5 @@ export const TRANSLATIONS: Catalogue = {
   ...privacy,
   ...rosary,
   ...library,
+  ...assistant,
 };

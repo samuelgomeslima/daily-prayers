@@ -2,7 +2,7 @@ type PolicySection = { title: string; paragraphs: string[]; items?: string[] };
 
 // The policy describes what the code does. Whoever changes what the app stores, or sends to
 // another service, must update the text and the date here, and the data forms of the stores.
-export const PRIVACY_UPDATED_ON = '2026-12-30';
+export const PRIVACY_UPDATED_ON = '2026-12-31';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
@@ -45,6 +45,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
     ],
     items: [
       'Doutrina: a pergunta que você escreveu ou gravou.',
+      'Assistente da tela Hoje: o que você escreve nele e os nomes das práticas do seu plano, para saber o que registrar.',
       'Áudio: a gravação, para virar texto.',
       'Plano de vida por áudio: o texto da gravação e o seu plano atual.',
       'Busca nas anotações pelo sentido: só as palavras da busca. As anotações não são enviadas.',

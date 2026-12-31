@@ -13,7 +13,7 @@ export type Rows = {
   mass_attendances: { attended_on: string };
   confessions: { confessed_on: string };
   prayer_marks: { prayed_on: string; prayer_id: string };
-  /** Only those that go with a mark of the plan. The counter reads and keeps the whole list. */
+  /** Only those of a mark of the plan or of the assistant. The counter reads and keeps the whole list. */
   rosary_completions: PrayedChaplet;
 };
 
