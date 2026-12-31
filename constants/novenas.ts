@@ -1,5 +1,5 @@
-import { addDays } from '@/utils/life-plan';
-import { easterOf } from '@/utils/liturgical-calendar';
+/** The day that a novena prepares: a date of every year, or a number of days after Easter. */
+export type NovenaFeast = { month: number; day: number } | { easterOffset: number };
 
 /**
  * The novenas of the app. The ids are saved with the prayer marks and with the reminders of each
@@ -8,69 +8,48 @@ import { easterOf } from '@/utils/liturgical-calendar';
 export type Novena = {
   id: string;
   title: string;
-  /** The feast that the novena prepares: a date of every year, "MM-DD", or days after Easter. */
-  feast: { monthDay: string } | { daysAfterEaster: number };
+  feast: NovenaFeast;
 };
 
-export const NOVENA_LENGTH = 9;
-
 export const NOVENAS: Novena[] = [
-  { id: 'sao-jose', title: 'Novena a São José', feast: { monthDay: '03-19' } },
-  { id: 'espirito-santo', title: 'Novena ao Espírito Santo', feast: { daysAfterEaster: 49 } },
+  { id: 'saint-joseph', title: 'Novena a São José', feast: { month: 3, day: 19 } },
+  { id: 'holy-spirit', title: 'Novena ao Espírito Santo', feast: { easterOffset: 49 } },
   {
-    id: 'sagrado-coracao',
+    id: 'sacred-heart',
     title: 'Novena ao Sagrado Coração de Jesus',
-    feast: { daysAfterEaster: 68 },
+    feast: { easterOffset: 68 },
   },
-  { id: 'santo-antonio', title: 'Novena a Santo Antônio', feast: { monthDay: '06-13' } },
+  { id: 'saint-anthony', title: 'Novena a Santo Antônio', feast: { month: 6, day: 13 } },
   {
-    id: 'nossa-senhora-do-carmo',
+    id: 'our-lady-of-mount-carmel',
     title: 'Novena a Nossa Senhora do Carmo',
-    feast: { monthDay: '07-16' },
+    feast: { month: 7, day: 16 },
   },
   {
-    id: 'assuncao',
+    id: 'assumption',
     title: 'Novena da Assunção de Nossa Senhora',
-    feast: { monthDay: '08-15' },
+    feast: { month: 8, day: 15 },
   },
-  { id: 'sao-miguel', title: 'Novena a São Miguel Arcanjo', feast: { monthDay: '09-29' } },
+  { id: 'saint-michael', title: 'Novena a São Miguel Arcanjo', feast: { month: 9, day: 29 } },
   {
-    id: 'santa-teresinha',
+    id: 'saint-therese',
     title: 'Novena a Santa Teresinha',
-    feast: { monthDay: '10-01' },
+    feast: { month: 10, day: 1 },
   },
   {
-    id: 'anjo-da-guarda',
+    id: 'guardian-angel',
     title: 'Novena ao Anjo da Guarda',
-    feast: { monthDay: '10-02' },
+    feast: { month: 10, day: 2 },
   },
   {
-    id: 'nossa-senhora-aparecida',
+    id: 'our-lady-of-aparecida',
     title: 'Novena a Nossa Senhora Aparecida',
-    feast: { monthDay: '10-12' },
+    feast: { month: 10, day: 12 },
   },
   {
-    id: 'imaculada-conceicao',
+    id: 'immaculate-conception',
     title: 'Novena da Imaculada Conceição',
-    feast: { monthDay: '12-08' },
+    feast: { month: 12, day: 8 },
   },
-  { id: 'natal', title: 'Novena de Natal', feast: { monthDay: '12-25' } },
+  { id: 'christmas', title: 'Novena de Natal', feast: { month: 12, day: 25 } },
 ];
-
-export type NovenaDates = { start: string; end: string; feast: string };
-
-/** The nine days before the feast of a year. The last one is the eve. */
-export function novenaDates({ feast }: Novena, year: number): NovenaDates {
-  const day =
-    'monthDay' in feast
-      ? `${year}-${feast.monthDay}`
-      : addDays(easterOf(year), feast.daysAfterEaster);
-  return { start: addDays(day, -NOVENA_LENGTH), end: addDays(day, -1), feast: day };
-}
-
-/** The novena under way on a day, or the next one to start. */
-export function nextNovenaDates(novena: Novena, today: string): NovenaDates {
-  const year = Number(today.slice(0, 4));
-  const dates = novenaDates(novena, year);
-  return dates.end >= today ? dates : novenaDates(novena, year + 1);
-}
