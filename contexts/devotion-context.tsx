@@ -28,7 +28,7 @@ import {
 import { readLegacyLifePlan, removeLegacyLifePlan } from '@/utils/legacy-life-plan';
 import { addDays, toDayKey, type Practice } from '@/utils/life-plan';
 import { reviewsKey } from '@/utils/month-review';
-import { planChaplet, planChapletId } from '@/utils/rosary-counters';
+import { planChaplet, planChapletId, type PrayedChaplet } from '@/utils/rosary-counters';
 import { getSupabase } from '@/utils/supabase';
 
 /** Who the marks belong to while nobody is signed in. They move to the next account to enter. */
@@ -319,6 +319,13 @@ function useDevotionState() {
     [data],
   );
 
+  /** Adds a chaplet that is in no practice of the plan to the rosary counter, or removes it. */
+  const setChaplet = useCallback(
+    (chaplet: PrayedChaplet, prayed: boolean) =>
+      save([{ id: createId(), table: 'rosary_completions', row: chaplet, remove: !prayed }]),
+    [save],
+  );
+
   const setPrayer = useCallback(
     (day: string, prayerId: string, prayed: boolean) =>
       save([
@@ -390,6 +397,7 @@ function useDevotionState() {
     chapletChanges,
     setMass,
     setConfession,
+    setChaplet,
     setPrayer,
     setPracticeMarks,
     savePractice,

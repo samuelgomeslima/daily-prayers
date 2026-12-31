@@ -109,6 +109,12 @@ You can start developing by editing the files inside the **app** directory. This
 - As duas usam a mesma `GROQ_API_KEY` e contam em `consume_ai_quota()`, um pedido cada. Um plano por áudio de até 3 minutos gasta dois pedidos, e uma anotação de 10 minutos, quatro. No plano pago, um pedido de qualquer tipo custa menos de US$ 0,004, então 10 mil por mês ficam abaixo de US$ 40. Refaça essa conta ao mudar um modelo ou um limite.
 - O áudio fica só na memória e não é guardado pelo app. A gravação funciona no navegador; nos aplicativos nativos, o botão não aparece.
 
+### Assistente para registrar orações
+
+- Na tela Hoje, a pessoa escreve o que rezou ou fez, e o app registra. `POST /api/record` recebe o texto e uma lista de títulos: as práticas do plano, os terços, a Missa, a confissão, as orações do app e as sugestões. O gpt-oss só devolve quais itens da lista ela fez, em que dia e quantas vezes ([`api/src/lib/record.js`](api/src/lib/record.js)). Nenhum texto escrito pela IA aparece na tela.
+- O que marcar é decidido no aparelho, por [`utils/record-request.ts`](utils/record-request.ts), com as mesmas regras das telas: um terço marca a prática do plano que espera por ele e conta uma vez só. O registro é feito na hora, e cada um pode ser desfeito.
+- Vale para hoje e os 14 dias anteriores. Cada pedido conta um em `consume_ai_quota()` e custa menos de US$ 0,002 no plano pago do Groq.
+
 ### Busca nas anotações pelo sentido
 
 - `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
