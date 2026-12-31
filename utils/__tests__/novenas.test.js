@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 
 const { loadTs } = require('./load-ts');
 
-const { NOVENAS, novenaMark, novenaOfMark } = loadTs('constants/novenas.ts');
+const { NOVENAS, novenaMark, readNovenaMark } = loadTs('constants/novenas.ts');
 const { novenaPrayers } = loadTs('constants/novena-prayers/index.ts');
 const { findPrayer } = loadTs('constants/prayers.ts');
 const { nextNovenaDates, novenaDates, novenaDay } = loadTs('utils/novena-dates.ts');
@@ -32,22 +32,25 @@ describe('dates of the novenas', () => {
 describe('day of the novena', () => {
   const christmas = find('christmas');
 
+  const read = (days) => (day) => days[day];
+
   it('follows the calendar until somebody starts to pray', () => {
-    assert.equal(novenaDay(christmas, [], '2026-12-16'), 1);
-    assert.equal(novenaDay(christmas, [], '2026-12-24'), 9);
-    assert.equal(novenaDay(christmas, [], '2026-08-01'), 1);
+    assert.equal(novenaDay(christmas, read({}), '2026-12-16'), 1);
+    assert.equal(novenaDay(christmas, read({}), '2026-12-24'), 9);
+    assert.equal(novenaDay(christmas, read({}), '2026-08-01'), 1);
   });
 
-  it('follows the count of whoever is praying it', () => {
-    assert.equal(novenaDay(christmas, ['2026-08-01'], '2026-08-02'), 2);
-    assert.equal(novenaDay(christmas, ['2026-08-01', '2026-08-02'], '2026-08-02'), 2);
-    assert.equal(novenaDay(christmas, ['2026-08-01'], '2026-08-03'), 1);
+  it('goes on from the day that was read', () => {
+    // Joined late, on the fifth day of the calendar.
+    assert.equal(novenaDay(christmas, read({ '2026-12-20': 5 }), '2026-12-20'), 5);
+    assert.equal(novenaDay(christmas, read({ '2026-12-20': 5 }), '2026-12-21'), 6);
+    // Prayed on its own dates.
+    assert.equal(novenaDay(christmas, read({ '2026-08-01': 1 }), '2026-08-02'), 2);
+    assert.equal(novenaDay(christmas, read({ '2026-08-01': 1 }), '2026-08-03'), 1);
   });
 
   it('starts again after nine days', () => {
-    const days = Array.from({ length: 9 }, (_, index) => `2026-08-0${index + 1}`);
-    assert.equal(novenaDay(christmas, days, '2026-08-09'), 9);
-    assert.equal(novenaDay(christmas, days, '2026-08-10'), 1);
+    assert.equal(novenaDay(christmas, read({ '2026-08-09': 9 }), '2026-08-10'), 1);
   });
 });
 
@@ -74,7 +77,7 @@ describe('words of the novenas', () => {
   }
 
   it('finds the novena of a mark', () => {
-    assert.equal(novenaOfMark(novenaMark('christmas')).id, 'christmas');
-    assert.equal(novenaOfMark('credo'), undefined);
+    assert.deepEqual(readNovenaMark(novenaMark('christmas', 5)), { novena: find('christmas'), day: 5 });
+    assert.equal(readNovenaMark('credo'), undefined);
   });
 });

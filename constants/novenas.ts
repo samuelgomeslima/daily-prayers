@@ -54,8 +54,11 @@ export const NOVENAS: Novena[] = [
   { id: 'christmas', title: 'Novena de Natal', feast: { month: 12, day: 25 } },
 ];
 
-/** What marks a day of a novena, among the marks of the prayers. */
-export const novenaMark = (id: string) => `novena-${id}`;
+/** What records, among the marks of the prayers, which of the nine days was read. */
+export const novenaMark = (id: string, day: number) => `novena-${id}-${day}`;
 
-export const novenaOfMark = (mark: string): Novena | undefined =>
-  NOVENAS.find(({ id }) => novenaMark(id) === mark);
+export function readNovenaMark(mark: string): { novena: Novena; day: number } | undefined {
+  const [, id, day] = /^novena-(.+)-([1-9])$/.exec(mark) ?? [];
+  const novena = NOVENAS.find((other) => other.id === id);
+  return novena && { novena, day: Number(day) };
+}

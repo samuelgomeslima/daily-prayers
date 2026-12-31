@@ -27,29 +27,25 @@ export function nextNovenaDates(novena: Pick<Novena, 'feast'>, today: string): N
   return dates.end >= today ? dates : novenaDates(novena, year + 1);
 }
 
-/** How many days in a row were prayed, up to today, or up to yesterday while today waits. */
-function daysInARow(prayedDays: string[], today: string): number {
-  let day = prayedDays.includes(today) ? today : addDays(today, -1);
-  let count = 0;
+/**
+ * Which of the nine days to pray today. Whoever prayed it yesterday goes on to the day after the
+ * one they read, because a novena may start on any date. Otherwise it is the day of the calendar,
+ * or the first one.
+ */
+export function novenaDay(
+  novena: Pick<Novena, 'feast'>,
+  readOn: (day: string) => number | undefined,
+  today: string,
+): number {
+  const readToday = readOn(today);
+  const readYesterday = readOn(addDays(today, -1));
 
-  while (prayedDays.includes(day)) {
-    count += 1;
-    day = addDays(day, -1);
+  if (readToday) {
+    return readToday;
   }
 
-  return count;
-}
-
-/**
- * Which of the nine days to pray today. Whoever is praying it follows their own count, because a
- * novena may start on any date. Otherwise it is the day of the calendar, or the first one.
- */
-export function novenaDay(novena: Pick<Novena, 'feast'>, prayedDays: string[], today: string) {
-  const count = daysInARow(prayedDays, today);
-
-  if (count > 0) {
-    const next = prayedDays.includes(today) ? count : count + 1;
-    return ((next - 1) % NOVENA_LENGTH) + 1;
+  if (readYesterday) {
+    return (readYesterday % NOVENA_LENGTH) + 1;
   }
 
   const { start } = nextNovenaDates(novena, today);
