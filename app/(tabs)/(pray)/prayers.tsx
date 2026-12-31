@@ -10,7 +10,7 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ReadingSheet } from '@/components/ui/reading-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { type Prayer, prayersIn } from '@/constants/prayers';
+import { type Prayer, PRAYER_THEMES, prayersIn } from '@/constants/prayers';
 import { spacing } from '@/constants/spacing';
 import { Colors, Fonts } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
@@ -51,10 +51,14 @@ export default function PrayersScreen() {
     }
 
     return prayers.filter((prayer) => {
-      const combinedText = `${prayer.title}\n${prayer.text}\n${prayer.latin}`;
+      const combinedText = `${prayer.title}\n${prayer.text}\n${prayer.latin ?? ''}`;
       return normalizeText(combinedText).includes(normalizedQuery);
     });
   }, [prayers, searchQuery]);
+  const groups = PRAYER_THEMES.map((theme) => ({
+    ...theme,
+    prayers: filteredPrayers.filter((prayer) => prayer.theme === theme.id),
+  })).filter((group) => group.prayers.length > 0);
 
   return (
     <ParallaxScrollView>
@@ -120,57 +124,64 @@ export default function PrayersScreen() {
           <ThemedText style={styles.emptyStateText}>{t('Nenhuma oração encontrada. Ajuste sua busca e tente novamente.')}</ThemedText>
         </ThemedView>
       ) : (
-        <View style={styles.prayerList}>
-          {filteredPrayers.map((prayer) => {
-            const prayed = prayedIds.includes(prayer.id);
+        <View style={styles.groups}>
+          {groups.map((group) => (
+            <View key={group.id} style={styles.prayerList}>
+              <ThemedText type="subtitle" accessibilityRole="header">
+                {t(group.title)}
+              </ThemedText>
+              {group.prayers.map((prayer) => {
+                const prayed = prayedIds.includes(prayer.id);
 
-            return (
-              <ThemedView
-                key={prayer.id}
-                style={[
-                  styles.prayerCard,
-                  {
-                    borderColor: `${palette.border}99`,
-                    shadowColor: `${palette.tint}1A`,
-                  },
-                ]}
-                lightColor={Colors.light.surface}
-                darkColor={Colors.dark.surface}
-              >
-                <Pressable
-                  accessibilityRole="checkbox"
-                  accessibilityLabel={t('Rezei {title}', { title: prayer.title })}
-                  aria-checked={prayed}
-                  disabled={!isReady}
-                  onPress={() => void setPrayer(day, prayer.id, !prayed)}
-                  style={styles.prayerCheck}
-                >
-                  <MaterialIcons
-                    name={prayed ? 'check-circle' : 'radio-button-unchecked'}
-                    size={26}
-                    color={prayed ? palette.tint : palette.icon}
-                  />
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('Visualizar a oração {title}', { title: prayer.title })}
-                  onPress={() => handleSelectPrayer(prayer)}
-                  style={({ pressed }) => [
-                    styles.prayerPressable,
-                    pressed && styles.prayerPressablePressed,
-                  ]}
-                >
-                  <ThemedText
-                    type="subtitle"
-                    style={styles.prayerTitle}
+                return (
+                  <ThemedView
+                    key={prayer.id}
+                    style={[
+                      styles.prayerCard,
+                      {
+                        borderColor: `${palette.border}99`,
+                        shadowColor: `${palette.tint}1A`,
+                      },
+                    ]}
+                    lightColor={Colors.light.surface}
+                    darkColor={Colors.dark.surface}
                   >
-                    {prayer.title}
-                  </ThemedText>
-                  <IconSymbol name="chevron.right" size={20} color={palette.tint} />
-                </Pressable>
-              </ThemedView>
-            );
-          })}
+                    <Pressable
+                      accessibilityRole="checkbox"
+                      accessibilityLabel={t('Rezei {title}', { title: prayer.title })}
+                      aria-checked={prayed}
+                      disabled={!isReady}
+                      onPress={() => void setPrayer(day, prayer.id, !prayed)}
+                      style={styles.prayerCheck}
+                    >
+                      <MaterialIcons
+                        name={prayed ? 'check-circle' : 'radio-button-unchecked'}
+                        size={26}
+                        color={prayed ? palette.tint : palette.icon}
+                      />
+                    </Pressable>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={t('Visualizar a oração {title}', { title: prayer.title })}
+                      onPress={() => handleSelectPrayer(prayer)}
+                      style={({ pressed }) => [
+                        styles.prayerPressable,
+                        pressed && styles.prayerPressablePressed,
+                      ]}
+                    >
+                      <ThemedText
+                        type="subtitle"
+                        style={styles.prayerTitle}
+                      >
+                        {prayer.title}
+                      </ThemedText>
+                      <IconSymbol name="chevron.right" size={20} color={palette.tint} />
+                    </Pressable>
+                  </ThemedView>
+                );
+              })}
+            </View>
+          ))}
         </View>
       )}
       <ReadingSheet
@@ -179,6 +190,7 @@ export default function PrayersScreen() {
         closeLabel={t('Fechar oração')}
         onClose={() => setSelectedPrayer(null)}
         header={
+          selectedPrayer?.latin ? (
           <View style={styles.languageToggleContainer}>
               {(['own', 'latin'] as const).map((option) => (
                 <Pressable
@@ -210,6 +222,7 @@ export default function PrayersScreen() {
                 </Pressable>
               ))}
           </View>
+          ) : null
         }
         footer={
           selectedPrayer && isReady ? (
@@ -243,9 +256,12 @@ const styles = StyleSheet.create({
   lead: {
     lineHeight: 22,
   },
+  groups: {
+    gap: spacing.xxl,
+    marginTop: spacing.xs,
+  },
   prayerList: {
     gap: spacing.md,
-    marginTop: spacing.xs,
   },
   prayerPressable: {
     flex: 1,

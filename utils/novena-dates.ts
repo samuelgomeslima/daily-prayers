@@ -1,5 +1,5 @@
 import type { Novena } from '@/constants/novenas';
-import { addDays } from '@/utils/life-plan';
+import { addDays, fromDayKey } from '@/utils/life-plan';
 import { easterOf } from '@/utils/liturgical-calendar';
 
 export const NOVENA_LENGTH = 9;
@@ -26,3 +26,35 @@ export function nextNovenaDates(novena: Pick<Novena, 'feast'>, today: string): N
   const dates = novenaDates(novena, year);
   return dates.end >= today ? dates : novenaDates(novena, year + 1);
 }
+
+/** How many days in a row were prayed, up to today, or up to yesterday while today waits. */
+function daysInARow(prayedDays: string[], today: string): number {
+  let day = prayedDays.includes(today) ? today : addDays(today, -1);
+  let count = 0;
+
+  while (prayedDays.includes(day)) {
+    count += 1;
+    day = addDays(day, -1);
+  }
+
+  return count;
+}
+
+/**
+ * Which of the nine days to pray today. Whoever is praying it follows their own count, because a
+ * novena may start on any date. Otherwise it is the day of the calendar, or the first one.
+ */
+export function novenaDay(novena: Pick<Novena, 'feast'>, prayedDays: string[], today: string) {
+  const count = daysInARow(prayedDays, today);
+
+  if (count > 0) {
+    const next = prayedDays.includes(today) ? count : count + 1;
+    return ((next - 1) % NOVENA_LENGTH) + 1;
+  }
+
+  const { start } = nextNovenaDates(novena, today);
+  return start <= today ? daysBetween(start, today) + 1 : 1;
+}
+
+const daysBetween = (from: string, to: string) =>
+  Math.round((fromDayKey(to).getTime() - fromDayKey(from).getTime()) / 86_400_000);

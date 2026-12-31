@@ -3,7 +3,7 @@ export type NovenaFeast = { month: number; day: number } | { easterOffset: numbe
 
 /**
  * The novenas of the app. The ids are saved with the prayer marks and with the reminders of each
- * person, so they never change. The words of each novena are in novena-prayers.ts.
+ * person, so they never change. The words of each novena are in novena-prayers.
  */
 export type Novena = {
   id: string;
@@ -53,3 +53,9 @@ export const NOVENAS: Novena[] = [
   },
   { id: 'christmas', title: 'Novena de Natal', feast: { month: 12, day: 25 } },
 ];
+
+/** What marks a day of a novena, among the marks of the prayers. */
+export const novenaMark = (id: string) => `novena-${id}`;
+
+export const novenaOfMark = (mark: string): Novena | undefined =>
+  NOVENAS.find(({ id }) => novenaMark(id) === mark);

@@ -1011,4 +1011,59 @@ export const screens: Catalogue = {
     'Non è stato possibile scrivere ora.',
   ],
   'Vatican News em português': ['Vatican News in English', 'Vatican News in italiano'],
+  'Orações de sempre': ['Everyday prayers', 'Preghiere di sempre'],
+  'A Nossa Senhora': ['To Our Lady', 'Alla Madonna'],
+  'A São José': ['To Saint Joseph', 'A San Giuseppe'],
+  'Aos santos anjos': ['To the holy angels', 'Ai santi angeli'],
+  Novenas: ['Novenas', 'Novene'],
+  'Nove dias de oração antes das grandes festas': [
+    'Nine days of prayer before the great feasts',
+    'Nove giorni di preghiera prima delle grandi feste',
+  ],
+  'Cada novena começa nove dias antes da festa e termina na véspera, mas você pode rezá-la em qualquer época do ano.':
+    [
+      'Each novena begins nine days before the feast and ends on its eve, but you can pray it at any time of the year.',
+      'Ogni novena inizia nove giorni prima della festa e termina alla vigilia, ma puoi pregarla in qualsiasi periodo dell’anno.',
+    ],
+  'Acontecendo agora': ['Happening now', 'In corso'],
+  'Próximas novenas': ['Next novenas', 'Prossime novene'],
+  'De {start} a {end}': ['From {start} to {end}', 'Dal {start} al {end}'],
+  'Abrir a {title}': ['Open the {title}', 'Apri la {title}'],
+  'Fechar novena': ['Close the novena', 'Chiudi la novena'],
+  'Dia {day} de 9': ['Day {day} of 9', 'Giorno {day} di 9'],
+  'De onde vêm os textos': ['Where the texts come from', 'Da dove vengono i testi'],
+  'Marcar a novena de hoje como rezada': [
+    'Mark today’s novena as prayed',
+    'Segna la novena di oggi come recitata',
+  ],
+  'Novena a São José': ['Novena to Saint Joseph', 'Novena a San Giuseppe'],
+  'Novena ao Espírito Santo': ['Novena to the Holy Spirit', 'Novena allo Spirito Santo'],
+  'Novena ao Sagrado Coração de Jesus': [
+    'Novena to the Sacred Heart of Jesus',
+    'Novena al Sacro Cuore di Gesù',
+  ],
+  'Novena a Santo Antônio': ['Novena to Saint Anthony', 'Novena a Sant’Antonio'],
+  'Novena a Nossa Senhora do Carmo': [
+    'Novena to Our Lady of Mount Carmel',
+    'Novena alla Madonna del Carmine',
+  ],
+  'Novena da Assunção de Nossa Senhora': [
+    'Novena for the Assumption of Our Lady',
+    'Novena dell’Assunzione di Maria',
+  ],
+  'Novena a São Miguel Arcanjo': [
+    'Novena to Saint Michael the Archangel',
+    'Novena a San Michele Arcangelo',
+  ],
+  'Novena a Santa Teresinha': ['Novena to Saint Thérèse', 'Novena a Santa Teresina'],
+  'Novena ao Anjo da Guarda': ['Novena to the Guardian Angel', 'Novena all’Angelo Custode'],
+  'Novena a Nossa Senhora Aparecida': [
+    'Novena to Our Lady of Aparecida',
+    'Novena alla Madonna di Aparecida',
+  ],
+  'Novena da Imaculada Conceição': [
+    'Novena for the Immaculate Conception',
+    'Novena dell’Immacolata Concezione',
+  ],
+  'Novena de Natal': ['Christmas Novena', 'Novena di Natale'],
 };
