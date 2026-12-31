@@ -10,7 +10,7 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
 import { ReadingSheet } from '@/components/ui/reading-sheet';
 import { type NovenaPart, novenaPrayers } from '@/constants/novena-prayers';
-import { type Novena, novenaMark, NOVENAS } from '@/constants/novenas';
+import { type Novena, novenaMark, NOVENAS, readNovenaMark } from '@/constants/novenas';
 import { findPrayer } from '@/constants/prayers';
 import { spacing } from '@/constants/spacing';
 import { Fonts } from '@/constants/theme';
@@ -27,8 +27,9 @@ export default function NovenasScreen() {
   const palette = usePalette();
   const { isReady, today, prayersByDay, setPrayer } = useDevotion();
   const [novena, setNovena] = useState<Novena | null>(null);
-  // Null follows the day that comes next for whoever is praying it.
-  const [chosenDay, setChosenDay] = useState<number | null>(null);
+  // Null follows the day that comes next for whoever is praying it. A choice lasts until midnight,
+  // so that a sheet left open does not offer yesterday's words for today.
+  const [chosen, setChosen] = useState<{ day: number; on: string } | null>(null);
 
   // The reminders open their novena straight away, by its id.
   const { open } = useLocalSearchParams<{ open?: string }>();
@@ -39,14 +40,14 @@ export default function NovenasScreen() {
 
     if (next) {
       setNovena(next);
-      setChosenDay(null);
+      setChosen(null);
       navigation.setParams({ open: undefined } as never);
     }
   }, [open, navigation]);
 
   const show = (next: Novena) => {
     setNovena(next);
-    setChosenDay(null);
+    setChosen(null);
   };
 
   const list = NOVENAS.map((item) => ({ item, dates: nextNovenaDates(item, today) })).sort((a, b) =>
@@ -60,10 +61,13 @@ export default function NovenasScreen() {
       ].filter((group) => group.list.length > 0)
     : [];
 
-  const mark = novena ? novenaMark(novena.id) : '';
-  const prayedDays = Object.keys(prayersByDay).filter((day) => prayersByDay[day].includes(mark));
-  const isPrayedToday = prayedDays.includes(today);
-  const day = chosenDay ?? (novena ? novenaDay(novena, prayedDays, today) : 1);
+  const marksOn = (other: string) =>
+    (prayersByDay[other] ?? []).filter((mark) => readNovenaMark(mark)?.novena === novena);
+  const readOn = (other: string) => readNovenaMark(marksOn(other).sort().at(-1) ?? '')?.day;
+  const todayMarks = marksOn(today);
+  const isPrayedToday = todayMarks.length > 0;
+  const nextDay = novena ? novenaDay(novena, readOn, today) : 1;
+  const day = chosen?.on === today ? chosen.day : nextDay;
   const words = novena ? novenaPrayers(novena.id, language) : null;
   const parts: NovenaPart[] = words
     ? [...words.before, ...(words.days ? [words.days[day - 1]] : []), ...words.after]
@@ -125,7 +129,7 @@ export default function NovenasScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={t('Dia {day} de 9', { day: number })}
                   aria-selected={isSelected}
-                  onPress={() => setChosenDay(number)}
+                  onPress={() => setChosen({ day: number, on: today })}
                   style={[
                     styles.day,
                     {
@@ -152,14 +156,19 @@ export default function NovenasScreen() {
               variant={isPrayedToday ? 'outline' : 'filled'}
               label={isPrayedToday ? t('Desmarcar') : t('Marcar a novena de hoje como rezada')}
               onPress={() => {
-                // Marking moves the count, and the words on the screen must not change with it.
-                setChosenDay(day);
-                void setPrayer(today, mark, !isPrayedToday);
+                // Unmarking moves the count, and the words on the screen must not change with it.
+                setChosen({ day, on: today });
+
+                if (isPrayedToday) {
+                  todayMarks.forEach((mark) => void setPrayer(today, mark, false));
+                } else if (novena) {
+                  void setPrayer(today, novenaMark(novena.id, day), true);
+                }
               }}
             />
           ) : null
         }>
-        <ScrollView key={`${mark}-${day}`} contentContainerStyle={styles.content}>
+        <ScrollView key={`${novena?.id}-${day}`} contentContainerStyle={styles.content}>
           <ThemedText type="subtitle" accessibilityRole="header">
             {t('Dia {day} de 9', { day })}
           </ThemedText>
