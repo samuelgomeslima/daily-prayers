@@ -10,7 +10,7 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ReadingSheet } from '@/components/ui/reading-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { type Prayer, PRAYER_THEMES, prayersIn } from '@/constants/prayers';
+import { findPrayer, type Prayer, PRAYER_THEMES, prayersIn } from '@/constants/prayers';
 import { spacing } from '@/constants/spacing';
 import { Colors, Fonts } from '@/constants/theme';
 import { useDevotion } from '@/contexts/devotion-context';
@@ -34,7 +34,10 @@ export default function PrayersScreen() {
   // Null follows today, also when the day turns with the app open.
   const [pastDay, setPastDay] = useState<string | null>(null);
   const day = pastDay ?? today;
-  const prayedIds = prayersByDay[day] ?? [];
+  // The days of the novenas are marked among the prayers, but on their own screen.
+  const prayedOn = (other: string) =>
+    (prayersByDay[other] ?? []).filter((id) => findPrayer(id, language));
+  const prayedIds = prayedOn(day);
   const isSelectedPrayed = selectedPrayer !== null && prayedIds.includes(selectedPrayer.id);
 
   const handleSelectPrayer = (prayer: Prayer) => {
@@ -77,7 +80,7 @@ export default function PrayersScreen() {
               today={today}
               selected={day}
               onSelect={(next) => setPastDay(next === today ? null : next)}
-              isMarked={(other) => (prayersByDay[other]?.length ?? 0) > 0}
+              isMarked={(other) => prayedOn(other).length > 0}
             />
             <ThemedText style={styles.marksSummary}>
               {day === today ? t('Hoje') : formatDay(day, language)}:{' '}
@@ -191,7 +194,7 @@ export default function PrayersScreen() {
         onClose={() => setSelectedPrayer(null)}
         header={
           selectedPrayer?.latin ? (
-          <View style={styles.languageToggleContainer}>
+            <View style={styles.languageToggleContainer}>
               {(['own', 'latin'] as const).map((option) => (
                 <Pressable
                   key={option}
@@ -221,7 +224,7 @@ export default function PrayersScreen() {
                   </ThemedText>
                 </Pressable>
               ))}
-          </View>
+            </View>
           ) : null
         }
         footer={
