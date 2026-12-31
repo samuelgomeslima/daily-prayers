@@ -131,7 +131,10 @@ function RecordAssistantCard() {
     setLines((current) => current.map((line) => (line.id === id ? { ...line, ...values } : line)));
 
   const undo = (line: Line) => {
-    if (line.added) {
+    // Removing a practice erases all of its marks, so it stays if another day was marked too.
+    const marks = line.added ? (devotion.marksByPractice[line.added.id] ?? []) : [];
+
+    if (line.added && marks.every((day) => day === line.day)) {
       void devotion.removePractice(line.added);
     } else {
       line.actions.forEach((action) => apply(action, false));
