@@ -3,6 +3,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import { AppState, Platform } from 'react-native';
 
 import { eraseDeviceData } from '@/utils/device-data';
+import { logFailure } from '@/utils/error-report';
 import { forgetSavedSession, getSupabase, readSavedUser } from '@/utils/supabase';
 
 export type AuthenticatedUser = {
@@ -147,13 +148,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const { error } = await getSupabase().rpc('delete_account');
 
     if (error) {
-      console.warn('Não foi possível excluir a conta.', error);
+      logFailure('Não foi possível excluir a conta.', error);
       throw new Error('Não foi possível excluir a conta. Verifique sua internet e tente novamente.');
     }
 
     // From here on the account is gone, so a failure on this device must not look like it is not.
     await eraseDeviceData(accountId).catch((failure) =>
-      console.warn('Não foi possível limpar este aparelho.', failure),
+      logFailure('Não foi possível limpar este aparelho.', failure),
     );
     const { error: signOutError } = await getSupabase().auth.signOut({ scope: 'local' });
 

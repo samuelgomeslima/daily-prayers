@@ -16,6 +16,8 @@ import {
   writeAsStringAsync,
 } from 'expo-file-system/legacy';
 
+import { logFailure } from '@/utils/error-report';
+
 type ThemePreference = 'system' | 'light' | 'dark';
 
 type ThemeSettingsContextValue = {
@@ -100,7 +102,7 @@ async function readStoredPreference(): Promise<ThemePreference | null> {
 
     return sanitizePreference((parsed as { preference?: unknown }).preference);
   } catch (error) {
-    console.warn('Não foi possível carregar a preferência de tema.', error);
+    logFailure('Não foi possível carregar a preferência de tema.', error);
     return null;
   }
 }
@@ -126,7 +128,7 @@ async function persistPreference(preference: ThemePreference) {
 
     await writeAsStringAsync(uri, serialized);
   } catch (error) {
-    console.warn('Não foi possível salvar a preferência de tema.', error);
+    logFailure('Não foi possível salvar a preferência de tema.', error);
   }
 }
 

@@ -2,6 +2,7 @@ const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
 const { CRISIS_ANSWERS, needsHelp } = require('../lib/crisis');
+const { logError } = require('../lib/error-report');
 const { chat } = require('../lib/groq');
 const { readLanguage } = require('../lib/language');
 const { buildMessages, parseTerms } = require('../lib/notes-search');
@@ -56,7 +57,7 @@ app.http('notes-search', {
       );
       return { status: 200, jsonBody: { terms: parseTerms(answer) } };
     } catch (error) {
-      context.error('Failed to find related words.', error);
+      await logError(context, 'Failed to find related words.', error);
       return error.status === 429
         ? errorResponse(429, 'O limite gratuito da IA foi atingido. Tente daqui a um minuto ou amanhã.')
         : errorResponse(502, 'A IA não respondeu agora. Tente novamente em instantes.');

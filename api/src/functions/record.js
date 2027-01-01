@@ -2,6 +2,7 @@ const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
 const { CRISIS_ANSWERS, needsHelp } = require('../lib/crisis');
+const { logError } = require('../lib/error-report');
 const { readLanguage } = require('../lib/language');
 const { MAX_TEXT_LENGTH, describeOptions, readRecord, recentDays } = require('../lib/record');
 
@@ -51,7 +52,7 @@ app.http('record', {
         jsonBody: await readRecord({ text, list, optionCount: body.options.length, days }, ai),
       };
     } catch (error) {
-      context.error('Failed to read what to record.', error);
+      await logError(context, 'Failed to read what to record.', error);
       return error.status === 429
         ? errorResponse(429, 'Muitos pedidos ao mesmo tempo, ou o limite gratuito de hoje acabou. Tente daqui a um minuto ou amanhã.')
         : errorResponse(502, 'O assistente não respondeu agora. Nada foi registrado. Tente de novo.');

@@ -2,6 +2,7 @@ const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
 const { CRISIS_ANSWERS, needsHelp } = require('../lib/crisis');
+const { logError } = require('../lib/error-report');
 const { readLanguage } = require('../lib/language');
 const { MAX_PLAN_LENGTH, MAX_TEXT_LENGTH, describePlan, proposeChanges } = require('../lib/life-plan');
 
@@ -61,7 +62,7 @@ app.http('life-plan', {
         ),
       };
     } catch (error) {
-      context.error('Failed to propose changes to the life plan.', error);
+      await logError(context, 'Failed to propose changes to the life plan.', error);
       return error.status === 429
         ? errorResponse(429, 'Muitos pedidos ao mesmo tempo, ou o limite gratuito de hoje acabou. Tente daqui a um minuto ou amanhã.')
         : errorResponse(502, 'Não foi possível montar as mudanças agora. Tente de novo, ou peça menos mudanças de uma vez.');

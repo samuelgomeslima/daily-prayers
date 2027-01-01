@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useAuth } from '@/contexts/auth-context';
+import { logFailure } from '@/utils/error-report';
 import { getSupabase } from '@/utils/supabase';
 
 type ConfessionData = {
@@ -65,7 +66,7 @@ export function useConfessions() {
         setError(null);
       }
     } catch (caught) {
-      console.warn('Não foi possível carregar as confissões.', caught);
+      logFailure('Não foi possível carregar as confissões.', caught);
 
       if (isCurrent()) {
         setError('Não foi possível carregar suas confissões. Verifique sua internet.');
@@ -91,7 +92,7 @@ export function useConfessions() {
       await reload();
       return true;
     } catch (caught) {
-      console.warn('Não foi possível salvar a alteração.', caught);
+      logFailure('Não foi possível salvar a alteração.', caught);
 
       if (activeUserRef.current === userId) {
         setError('Não foi possível salvar. Verifique sua internet e tente novamente.');

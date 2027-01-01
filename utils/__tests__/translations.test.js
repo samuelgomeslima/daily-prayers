@@ -31,6 +31,8 @@ const NOT_TRANSLATED = [
   /deve ser usado dentro de/,
   /^(NotAllowedError|NotFoundError|Content-Type|Cache-Control)$/,
   /^(Mulish|Alegreya)_/,
+  // The label of the errors in utils/watch-errors.ts.
+  /^Erro inesperado\.$/,
   /must be used within|^The library answered|^public, max-age/,
   // The columns of a table.
   /^[a-z_]+(, [a-z_]+)+$/,
@@ -53,7 +55,7 @@ const isProse = (text) =>
   /[À-ú]/.test(text) || /\p{L}+,? \p{L}/u.test(text) || /^[A-ZÀ-Ú][a-zà-ú]+/.test(text);
 
 const isLog = (node) =>
-  ts.isCallExpression(node) && /^(console|context)\./.test(node.expression.getText());
+  ts.isCallExpression(node) && /^(console|context)\.|^(logError|logFailure|reportError)$/.test(node.expression.getText());
 
 /** The texts written in a file that somebody may read on the screen. */
 function textsOf(name) {

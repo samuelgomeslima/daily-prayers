@@ -8,6 +8,7 @@ const {
   translatePassages,
   translateQuestion,
 } = require('../lib/doctrine');
+const { logError } = require('../lib/error-report');
 const { DEFAULT_LANGUAGE, readLanguage } = require('../lib/language');
 const { createLibrary, readDocuments } = require('../lib/library');
 
@@ -107,7 +108,7 @@ app.http('doctrine', {
           : await answerInOtherLanguage(question, language, ai, context),
       };
     } catch (error) {
-      context.error('Failed to answer from the library.', error);
+      await logError(context, 'Failed to answer from the library.', error);
       return error.status === 429
         ? errorResponse(429, 'Muitas perguntas ao mesmo tempo, ou o limite gratuito de hoje acabou. Tente daqui a um minuto ou amanhã.')
         : errorResponse(502, 'Não foi possível responder agora. Tente novamente em instantes.');

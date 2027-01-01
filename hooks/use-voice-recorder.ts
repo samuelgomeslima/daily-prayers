@@ -1,6 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { logFailure } from '@/utils/error-report';
 import { toWavParts, transcribe } from '@/utils/voice';
 
 export type VoiceStatus = 'idle' | 'starting' | 'recording' | 'transcribing' | 'failed';
@@ -156,7 +157,7 @@ export function useVoiceRecorder(maxSeconds: number, onText: (text: string) => v
             return;
           }
         } catch (failure) {
-          console.warn('Não foi possível ler a gravação.', failure);
+          logFailure('Não foi possível ler a gravação.', failure);
 
           if (isCurrent()) {
             setStatus('idle');

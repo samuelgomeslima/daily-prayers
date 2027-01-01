@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { logFailure } from '@/utils/error-report';
 import type { Practice } from '@/utils/life-plan';
 import type { PrayedChaplet } from '@/utils/rosary-counters';
 
@@ -173,7 +174,7 @@ export async function sendChanges(supabase: SupabaseClient, userId: string, chan
           if (!rowError) {
             sent.push(change);
           } else if (isRefusedForGood(rowError)) {
-            console.warn('O banco recusou um registro.', rowError);
+            logFailure('O banco recusou um registro.', rowError);
             rejected.push(change);
           } else {
             throw rowError;

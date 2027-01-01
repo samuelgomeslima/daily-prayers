@@ -144,6 +144,13 @@ You can start developing by editing the files inside the **app** directory. This
 - Tudo o que envia algo à IA fica dentro de [`AiConsent`](components/ai-consent.tsx), que pede a permissão da pessoa. Um recurso novo de IA precisa dele e, se mostrar um texto gerado, de [`ReportAnswer`](components/report-answer.tsx).
 - As denúncias ficam na tabela `ai_reports`. O app só grava; a leitura é pelo [painel do Supabase](https://supabase.com/dashboard/project/chzlmjsqkfjywnwoakzh/editor).
 
+### Registro de erros
+
+- Os erros das telas e das Azure Functions vão para `monitoring.app_errors`, pela função `report_error()`. O painel do dono lê essa tabela e depende do nome dela, das colunas e dos valores `tela` e `servidor` em `source`.
+- O texto de um erro pode repetir o que a pessoa escreveu. Por isso, só vão para a tabela o rótulo escrito no código, o tipo e o código do erro e a posição no arquivo, escolhidos por [`summarizeError()`](api/src/lib/error-summary.js). O rótulo nunca pode ter dados da pessoa.
+- Nas telas, use `logFailure()` ([`utils/error-report.ts`](utils/error-report.ts)) no lugar de `console.warn`. Nas funções, use `await logError()` ([`api/src/lib/error-report.js`](api/src/lib/error-report.js)) no lugar de `context.error`. Falhas de internet no aparelho e erros em desenvolvimento não são registrados.
+- O banco aceita por dia 200 erros de cada origem e 20 iguais, e o `pg_cron` apaga os de mais de 30 dias. Como o app funciona sem conta, qualquer pessoa pode chamar `report_error()`: trate o que está na tabela como texto sem confiança.
+
 ### Recursos oficiais do Vaticano
 
 - Acesse diretamente o portal [vatican.va](https://www.vatican.va/content/vatican/pt.html) para consultar constituições apostólicas, homilias e documentos litúrgicos da Santa Sé, preservando a experiência original publicada pelo Vaticano.

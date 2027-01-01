@@ -1,5 +1,6 @@
 const { app } = require('@azure/functions');
 
+const { logError } = require('../lib/error-report');
 const { SOURCE, createMassTimesLoader } = require('../lib/mass-times');
 
 const loadMassTimes = createMassTimesLoader({
@@ -18,7 +19,7 @@ app.http('mass-times', {
         jsonBody: await loadMassTimes(),
       };
     } catch (error) {
-      context.error('Failed to load the mass schedule.', error);
+      await logError(context, 'Failed to load the mass schedule.', error);
       return {
         status: 502,
         jsonBody: {

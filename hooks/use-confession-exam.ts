@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/auth-context';
 import { saveOnDevice } from '@/utils/device-data';
 import { toDateKey } from '@/utils/confession-dates';
+import { logFailure } from '@/utils/error-report';
 
 type Exam = {
   marked: string[];
@@ -23,7 +24,7 @@ async function readExam(owner: string): Promise<Exam> {
     const raw = await AsyncStorage.getItem(examKey(owner));
     return raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<Exam>) } : EMPTY;
   } catch (error) {
-    console.warn('Não foi possível ler o exame.', error);
+    logFailure('Não foi possível ler o exame.', error);
     return EMPTY;
   }
 }

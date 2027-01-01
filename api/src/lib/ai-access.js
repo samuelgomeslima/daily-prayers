@@ -1,7 +1,5 @@
-// Public values, the same ones the app ships in utils/supabase.ts.
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://chzlmjsqkfjywnwoakzh.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY =
-  process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
+const { logError } = require('./error-report');
+const { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } = require('./supabase');
 
 const TIMEOUT_MS = 10000;
 
@@ -54,9 +52,9 @@ async function authorizeAiRequest(request, context, chatCalls = 1) {
       return { refusal: deny(429, 'daily_limit', 'O limite de uso da IA foi atingido. Tente novamente amanhã.') };
     }
 
-    context.error('Unexpected answer from consume_ai_request.', response.status);
+    await logError(context, 'Unexpected answer from consume_ai_request.', response.status);
   } catch (error) {
-    context.error('Failed to check the session and the daily quota.', error);
+    await logError(context, 'Failed to check the session and the daily quota.', error);
   }
 
   return { refusal: deny(503, 'auth_unavailable', 'Não foi possível verificar sua conta agora. Tente novamente em instantes.') };
