@@ -15,10 +15,16 @@ type Status = 'idle' | 'preparing' | 'ready' | 'failed' | 'copied' | 'copyFailed
 
 const STATUS_TEXT: Record<Exclude<Status, 'idle'>, string> = {
   preparing: 'Preparando o vídeo...',
-  ready: 'O vídeo está pronto. Toque de novo em Compartilhar o vídeo.',
+  ready: 'O vídeo está pronto. Toque de novo no botão para enviá-lo.',
   failed: 'Não foi possível preparar o vídeo. Tente de novo ou baixe-o.',
   copied: 'Link copiado. Agora cole na conversa.',
   copyFailed: 'Não foi possível copiar. Selecione o link abaixo.',
+};
+
+/** On a phone, the text below the buttons may be out of sight. */
+const SHARE_LABEL: Partial<Record<Status, string>> = {
+  preparing: 'Preparando o vídeo...',
+  ready: 'Toque para enviar',
 };
 
 const isNamed = (error: unknown, name: string) => error instanceof Error && error.name === name;
@@ -125,7 +131,7 @@ export function HowToUseVideo() {
         {canShare ? (
           <Button
             variant="outline"
-            label={t('Compartilhar o vídeo')}
+            label={t(SHARE_LABEL[status] ?? 'Compartilhar o vídeo')}
             onPress={() => {
               if (status !== 'preparing') {
                 void shareVideo();
@@ -133,7 +139,7 @@ export function HowToUseVideo() {
             }}
           />
         ) : null}
-        <Button variant="outline" label={t('Enviar o link')} onPress={() => void sendLink()} />
+        <Button variant="outline" label={t(status === 'copied' ? 'Link copiado' : 'Enviar o link')} onPress={() => void sendLink()} />
       </View>
       <ThemedText role="status" style={[styles.text, status === 'idle' && styles.hidden]}>
         {status === 'idle' ? null : t(STATUS_TEXT[status])}

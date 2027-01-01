@@ -58,10 +58,12 @@ export const screens: Catalogue = {
   'Compartilhar o vídeo': ['Share the video', 'Condividi il video'],
   'Enviar o link': ['Send the link', 'Invia il link'],
   'Preparando o vídeo...': ['Preparing the video...', 'Preparazione del video...'],
-  'O vídeo está pronto. Toque de novo em Compartilhar o vídeo.': [
-    'The video is ready. Tap Share the video again.',
-    'Il video è pronto. Tocca di nuovo Condividi il video.',
+  'O vídeo está pronto. Toque de novo no botão para enviá-lo.': [
+    'The video is ready. Tap the button again to send it.',
+    'Il video è pronto. Tocca di nuovo il pulsante per inviarlo.',
   ],
+  'Toque para enviar': ['Tap to send', 'Tocca per inviare'],
+  'Link copiado': ['Link copied', 'Link copiato'],
   'Não foi possível preparar o vídeo. Tente de novo ou baixe-o.': [
     'It was not possible to prepare the video. Try again or download it.',
     'Non è stato possibile preparare il video. Riprova o scaricalo.',
