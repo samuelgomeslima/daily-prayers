@@ -1,6 +1,7 @@
 const { app } = require('@azure/functions');
 
 const { authorizeAiRequest } = require('../lib/ai-access');
+const { logError } = require('../lib/error-report');
 const { readLanguage } = require('../lib/language');
 const { MAX_BYTES, isValidRecording, transcribe } = require('../lib/transcription');
 
@@ -40,7 +41,7 @@ app.http('transcribe', {
     try {
       return { status: 200, jsonBody: { text: await transcribe(audio, apiKey, readLanguage(request)) } };
     } catch (error) {
-      context.error('Failed to transcribe.', error);
+      await logError(context, 'Failed to transcribe.', error);
       return error.status === 429
         ? errorResponse(429, 'Muitos áudios ao mesmo tempo, ou o limite gratuito acabou. Tente daqui a alguns minutos ou amanhã.')
         : errorResponse(502, 'Não foi possível transcrever agora. Tente novamente em instantes.');

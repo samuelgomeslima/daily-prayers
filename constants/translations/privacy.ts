@@ -126,6 +126,10 @@ export const privacy: Catalogue = {
     'As on any website, Supabase and Microsoft may record the IP address and the time of each visit, for the period that each one sets.',
     'Come per qualsiasi sito, Supabase e Microsoft possono registrare l’indirizzo IP e l’ora di ogni accesso, per il periodo che ciascuno stabilisce.',
   ],
+  'Quando algo falha, o app registra no banco a hora, a tela ou a função em que aconteceu e o tipo do erro, para que possa ser corrigido. Esse registro não diz quem você é nem contém o que você escreveu, e é apagado depois de 30 dias.': [
+    'When something fails, the app records in the database the time, the screen or function where it happened and the type of error, so that it can be fixed. This record does not say who you are or contain what you wrote, and it is deleted after 30 days.',
+    'Quando qualcosa non funziona, l’app registra nel database l’ora, la schermata o la funzione in cui è successo e il tipo di errore, per poterlo correggere. Questa registrazione non dice chi sei né contiene ciò che hai scritto, e viene cancellata dopo 30 giorni.',
+  ],
   'Por quanto tempo': ['For how long', 'Per quanto tempo'],
   'Os dados ficam na conta até você apagá-los ou excluir a conta. A exclusão apaga tudo do banco na hora e não pode ser desfeita. Em outro aparelho em que você usava a conta, apague também os dados do app ou do navegador.': [
     'The data stay in the account until you delete them or delete the account. Deleting the account erases everything from the database right away and cannot be undone. On another device where you used the account, also delete the data of the app or of the browser.',

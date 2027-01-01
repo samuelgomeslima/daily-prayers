@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useAuth } from '@/contexts/auth-context';
+import { logFailure } from '@/utils/error-report';
 import { getSupabase } from '@/utils/supabase';
 
 /** The answer of reminder_channels() in the database. */
@@ -40,7 +41,7 @@ export function useReminderChannels() {
     }
 
     if (error) {
-      console.warn('Não foi possível carregar os lembretes.', error);
+      logFailure('Não foi possível carregar os lembretes.', error);
       return;
     }
 
@@ -69,7 +70,7 @@ export function useReminderChannels() {
       // The link of one account must never show on the screen of another.
       return activeUserRef.current === userId ? result.data : null;
     } catch (caught) {
-      console.warn('Não foi possível mudar os lembretes.', caught);
+      logFailure('Não foi possível mudar os lembretes.', caught);
 
       if (activeUserRef.current === userId) {
         setHasError(true);

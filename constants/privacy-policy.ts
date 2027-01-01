@@ -2,7 +2,7 @@ type PolicySection = { title: string; paragraphs: string[]; items?: string[] };
 
 // The policy describes what the code does. Whoever changes what the app stores, or sends to
 // another service, must update the text and the date here, and the data forms of the stores.
-export const PRIVACY_UPDATED_ON = '2026-12-31';
+export const PRIVACY_UPDATED_ON = '2027-01-01';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
@@ -69,6 +69,7 @@ export const PRIVACY_POLICY: PolicySection[] = [
     paragraphs: [
       'Os dados trafegam cifrados, e o banco só permite que cada pessoa leia o que é dela. O responsável pelo app administra o banco e tem acesso técnico a ele.',
       'Como em qualquer site, o Supabase e a Microsoft podem registrar o endereço IP e a hora de cada acesso, pelo prazo que cada um define.',
+      'Quando algo falha, o app registra no banco a hora, a tela ou a função em que aconteceu e o tipo do erro, para que possa ser corrigido. Esse registro não diz quem você é nem contém o que você escreveu, e é apagado depois de 30 dias.',
     ],
   },
   {

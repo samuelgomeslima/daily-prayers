@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { spacing } from '@/constants/spacing';
 import { useLanguage } from '@/contexts/language-context';
 import { usePalette } from '@/hooks/use-palette';
+import { logFailure } from '@/utils/error-report';
 import { getSupabase } from '@/utils/supabase';
 
 /** Keep in step with the table ai_reports. */
@@ -41,7 +42,7 @@ export function ReportAnswer({ feature, question = '', answer }: ReportAnswerPro
       });
 
     if (failure) {
-      console.warn('Não foi possível enviar a denúncia.', failure);
+      logFailure('Não foi possível enviar a denúncia.', failure);
       setError('Não foi possível enviar. Verifique sua internet e tente novamente.');
       setStep('open');
     } else {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { Novena } from '@/constants/novenas';
 import { useAuth } from '@/contexts/auth-context';
+import { logFailure } from '@/utils/error-report';
 import { fromRow, type NovenaReminderRow, toRow } from '@/utils/novena-reminders';
 import { getSupabase } from '@/utils/supabase';
 
@@ -37,7 +38,7 @@ export function useNovenaReminders() {
     }
 
     if (failure) {
-      console.warn('Não foi possível carregar os lembretes de novenas.', failure);
+      logFailure('Não foi possível carregar os lembretes de novenas.', failure);
       setError('Não foi possível carregar seus lembretes. Verifique sua internet.');
       return;
     }
@@ -64,7 +65,7 @@ export function useNovenaReminders() {
       await reload();
       return true;
     } catch (caught) {
-      console.warn('Não foi possível salvar o lembrete.', caught);
+      logFailure('Não foi possível salvar o lembrete.', caught);
 
       if (activeUserRef.current === userId) {
         setError('Não foi possível salvar. Verifique sua internet e tente novamente.');

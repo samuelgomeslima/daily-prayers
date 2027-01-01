@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/auth-context';
 import { useDevotion } from '@/contexts/devotion-context';
 import { createId } from '@/utils/create-id';
 import { saveOnDevice } from '@/utils/device-data';
+import { logFailure } from '@/utils/error-report';
 import {
   countRosaries,
   type PrayedChaplet,
@@ -23,7 +24,7 @@ async function readPending(userId: string): Promise<Completion[]> {
     const raw = await AsyncStorage.getItem(pendingKey(userId));
     return raw ? (JSON.parse(raw) as Completion[]) : [];
   } catch (error) {
-    console.warn('Não foi possível ler os terços pendentes.', error);
+    logFailure('Não foi possível ler os terços pendentes.', error);
     return [];
   }
 }
@@ -147,7 +148,7 @@ export function useRosaryCounter() {
           fetched = await fetchRosaries(userId);
         } catch (error) {
           failed = true;
-          console.warn('Não foi possível sincronizar os terços.', error);
+          logFailure('Não foi possível sincronizar os terços.', error);
         }
 
         const stillPending = await readPending(userId);
@@ -222,7 +223,7 @@ export function useRosaryCounter() {
       try {
         nextPending = await updatePending(userId, (current) => [...current, completion]);
       } catch (error) {
-        console.warn('Não foi possível guardar o terço neste aparelho.', error);
+        logFailure('Não foi possível guardar o terço neste aparelho.', error);
         setHasError(true);
         return;
       }

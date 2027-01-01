@@ -1,13 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-// Both values are public by design: they ship inside the app, and row level security in the
-// database decides what each signed-in person can reach. Never put a secret key here.
-const SUPABASE_URL =
-  process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://chzlmjsqkfjywnwoakzh.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY =
-  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-  'sb_publishable_whcaj0FhRedFo2vzcI8sKA_x6AB-1cc';
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '@/utils/supabase-project';
 
 // The library's own default, spelled out so that readSavedUser() can find it.
 const SESSION_STORAGE_KEY = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`;

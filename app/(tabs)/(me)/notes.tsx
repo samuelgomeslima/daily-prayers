@@ -25,6 +25,7 @@ import { useLanguage } from '@/contexts/language-context';
 import { MAX_SEARCH_LENGTH, useNotesSearch } from '@/hooks/use-notes-search';
 import { usePalette } from '@/hooks/use-palette';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import { logFailure } from '@/utils/error-report';
 import type { Language } from '@/utils/languages';
 import { getSupabase } from '@/utils/supabase';
 
@@ -77,7 +78,7 @@ function formatUpdatedAt(value: string, language: Language) {
 
     return `${datePart} · ${timePart}`;
   } catch (error) {
-    console.warn('Não foi possível formatar a data da anotação.', error);
+    logFailure('Não foi possível formatar a data da anotação.', error);
     return date.toISOString();
   }
 }
@@ -133,7 +134,7 @@ export default function NotesScreen() {
       .order('updated_at', { ascending: false });
 
     if (error) {
-      console.warn('Falha ao carregar as anotações.', error);
+      logFailure('Falha ao carregar as anotações.', error);
       setNotesError('Não foi possível carregar as anotações. Tente novamente.');
     } else {
       setNotes(data.map(toNote));
@@ -174,7 +175,7 @@ export default function NotesScreen() {
       .single();
 
     if (error) {
-      console.warn('Falha ao salvar a anotação.', error);
+      logFailure('Falha ao salvar a anotação.', error);
       setNotesError('Não foi possível salvar a anotação. Tente novamente.');
     } else {
       const savedNote = toNote(data);
@@ -205,7 +206,7 @@ export default function NotesScreen() {
       const { error } = await getSupabase().from('notes').delete().eq('id', id);
 
       if (error) {
-        console.warn('Falha ao remover a anotação.', error);
+        logFailure('Falha ao remover a anotação.', error);
         setNotesError('Não foi possível remover a anotação. Tente novamente.');
         return;
       }

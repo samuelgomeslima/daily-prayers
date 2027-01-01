@@ -408,7 +408,7 @@ async function fetchPage(url, fetchImpl) {
   });
 
   if (!response.ok) {
-    throw new Error(`${url} answered ${response.status}.`);
+    throw Object.assign(new Error(`${url} answered ${response.status}.`), { status: response.status });
   }
 
   return response.text();

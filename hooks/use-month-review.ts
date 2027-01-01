@@ -11,6 +11,7 @@ import { useLanguage } from '@/contexts/language-context';
 import { fetchRosaries } from '@/hooks/use-rosary-counter';
 import { postToAi, SessionExpiredError } from '@/utils/ai-request';
 import { saveOnDevice } from '@/utils/device-data';
+import { logFailure } from '@/utils/error-report';
 import { fromDayKey, toDayKey } from '@/utils/life-plan';
 import { type Language, SOURCE_LANGUAGE } from '@/utils/languages';
 import { buildMonthFacts, type MonthFacts, reviewMonths, reviewsKey } from '@/utils/month-review';
@@ -67,7 +68,7 @@ export function useMonthReview(month: string) {
         );
       }
     } catch (failure) {
-      console.warn('Não foi possível ler os terços do mês.', failure);
+      logFailure('Não foi possível ler os terços do mês.', failure);
 
       if (isMounted.current) {
         setHasLoadError(true);
@@ -93,7 +94,7 @@ export function useMonthReview(month: string) {
           setReviews((current) => ({ ...saved, ...current }));
         }
       },
-      (failure) => console.warn('Não foi possível ler as retrospectivas.', failure),
+      (failure) => logFailure('Não foi possível ler as retrospectivas.', failure),
     );
   }, [userId]);
 
@@ -144,7 +145,7 @@ export function useMonthReview(month: string) {
       );
       setReviews(next);
       await saveOnDevice(reviewsKey(userId), JSON.stringify(next)).catch((failure) =>
-        console.warn('Não foi possível guardar a retrospectiva.', failure),
+        logFailure('Não foi possível guardar a retrospectiva.', failure),
       );
     } catch (failure) {
       if (isMounted.current) {

@@ -25,6 +25,7 @@ import {
   type Change,
   type DevotionData,
 } from '@/utils/devotion-sync';
+import { logFailure } from '@/utils/error-report';
 import { readLegacyLifePlan, removeLegacyLifePlan } from '@/utils/legacy-life-plan';
 import { addDays, toDayKey, type Practice } from '@/utils/life-plan';
 import { reviewsKey } from '@/utils/month-review';
@@ -69,7 +70,7 @@ function loadData(owner: string) {
     try {
       legacy = await readLegacyLifePlan();
     } catch (error) {
-      console.warn('Não foi possível ler o plano de vida antigo.', error);
+      logFailure('Não foi possível ler o plano de vida antigo.', error);
     }
 
     const guestData = owner === GUEST ? emptyData() : await readData(GUEST);
@@ -177,7 +178,7 @@ function useDevotionState() {
         }
 
         if (failure) {
-          console.warn('Não foi possível sincronizar as marcações.', failure);
+          logFailure('Não foi possível sincronizar as marcações.', failure);
         }
 
         if (ownerRef.current === userId) {
@@ -202,13 +203,13 @@ function useDevotionState() {
 
     if (previous && previous !== GUEST && previous !== owner) {
       forgetData(previous).catch((error) =>
-        console.warn('Não foi possível limpar as marcações deste aparelho.', error),
+        logFailure('Não foi possível limpar as marcações deste aparelho.', error),
       );
     }
 
     loadData(owner)
       .catch((error) => {
-        console.warn('Não foi possível ler as marcações deste aparelho.', error);
+        logFailure('Não foi possível ler as marcações deste aparelho.', error);
         return emptyData();
       })
       .then((data) => {
@@ -254,7 +255,7 @@ function useDevotionState() {
       try {
         await updateData(owner, (data) => addChanges(data, changes));
       } catch (error) {
-        console.warn('Não foi possível guardar a marcação neste aparelho.', error);
+        logFailure('Não foi possível guardar a marcação neste aparelho.', error);
 
         if (ownerRef.current === owner) {
           setProblem('storage');

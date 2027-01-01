@@ -6,7 +6,7 @@ import { Mulish_700Bold } from '@expo-google-fonts/mulish/700Bold';
 import { Mulish_800ExtraBold } from '@expo-google-fonts/mulish/800ExtraBold';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useEffect } from 'react';
@@ -21,16 +21,24 @@ import { LiturgicalProvider } from '@/contexts/liturgical-context';
 import { ThemeSettingsProvider, useThemeSettings } from '@/contexts/theme-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { usePalette } from '@/hooks/use-palette';
+import { setReportedScreen } from '@/utils/error-report';
+import { watchErrors } from '@/utils/watch-errors';
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
+
+watchErrors();
 
 if (Platform.OS !== 'web') {
   void SplashScreen.preventAutoHideAsync();
 }
 
 export default function RootLayout() {
+  const segments = useSegments();
+
+  useEffect(() => setReportedScreen(segments), [segments]);
+
   return (
     <LanguageProvider>
       <ThemeSettingsProvider>

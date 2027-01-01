@@ -11,6 +11,7 @@ import {
 import { Platform } from 'react-native';
 
 import { setRequestLanguage } from '@/utils/ai-request';
+import { logFailure } from '@/utils/error-report';
 import { translatorFor } from '@/utils/i18n';
 import {
   chooseLanguage,
@@ -70,7 +71,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLanguage = useCallback((next: Language) => {
     setCurrent(next);
     AsyncStorage.setItem(STORAGE_KEY, next).catch((error) =>
-      console.warn('Não foi possível guardar o idioma.', error),
+      logFailure('Não foi possível guardar o idioma.', error),
     );
   }, []);
 

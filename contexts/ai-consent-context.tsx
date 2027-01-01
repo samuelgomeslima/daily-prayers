@@ -11,6 +11,7 @@ import {
 
 import { useAuth } from '@/contexts/auth-context';
 import { saveOnDevice } from '@/utils/device-data';
+import { logFailure } from '@/utils/error-report';
 
 const consentKey = (userId: string) => `@daily-prayers/ai-consent/${userId}`;
 
@@ -47,7 +48,7 @@ export function AiConsentProvider({ children }: { children: ReactNode }) {
     if (userId) {
       setAllowedBy(userId);
       saveOnDevice(consentKey(userId), new Date().toISOString()).catch((error) =>
-        console.warn('Não foi possível guardar a permissão da IA.', error),
+        logFailure('Não foi possível guardar a permissão da IA.', error),
       );
     }
   }, [userId]);
@@ -56,7 +57,7 @@ export function AiConsentProvider({ children }: { children: ReactNode }) {
     if (userId) {
       setAllowedBy(null);
       AsyncStorage.removeItem(consentKey(userId)).catch((error) =>
-        console.warn('Não foi possível retirar a permissão da IA.', error),
+        logFailure('Não foi possível retirar a permissão da IA.', error),
       );
     }
   }, [userId]);
