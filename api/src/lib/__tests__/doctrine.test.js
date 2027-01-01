@@ -105,7 +105,7 @@ describe('askModel', () => {
       sent = JSON.parse(options.body);
       return Response.json({ choices: [{ message: { content: 'É elevar a alma a Deus [1].' } }] });
     };
-    const result = await askModel('O que é a oração?', passages, 'key');
+    const result = await askModel('O que é a oração?', passages, { apiKey: 'key', model: 'model' });
     assert.deepEqual(sent.messages, buildMessages('O que é a oração?', passages));
     assert.match(sent.messages[1].content, /\[1\] Documento A, n\. 1/);
     assert.equal(result.sources[0].source, 'https://example.com/a');
@@ -113,7 +113,7 @@ describe('askModel', () => {
 
   it('passes on the status when Groq refuses', async () => {
     global.fetch = async () => new Response('slow down', { status: 429 });
-    await assert.rejects(askModel('oração', [], 'key'), { status: 429 });
+    await assert.rejects(askModel('oração', [], { apiKey: 'key', model: 'model' }), { status: 429 });
   });
 });
 
@@ -133,14 +133,14 @@ describe('in another language', () => {
   it('asks for the language and says in it that nothing was found', async () => {
     assert.match(buildMessages('Why?', passages, 'en-US')[0].content, /Responda em inglês/);
     answerWith(NOT_FOUND);
-    assert.equal((await askModel('Why?', passages, 'key', 'en-US')).answer, NOT_FOUND_ANSWERS['en-US']);
+    assert.equal((await askModel('Why?', passages, { apiKey: 'key', model: 'model' }, 'en-US')).answer, NOT_FOUND_ANSWERS['en-US']);
   });
 
   it('translates the passages and never loses a note', async () => {
     answerWith(JSON.stringify({
       passages: [{ ref: 'question 1', text: 'A text.', note: '' }, { ref: 'question 2', text: 'Another.', note: '' }],
     }));
-    assert.deepEqual(await translatePassages(passages, 'en-US', 'key'), [
+    assert.deepEqual(await translatePassages(passages, 'en-US', { apiKey: 'key', model: 'model' }), [
       { title: 'A', ref: 'question 1', text: 'A text.', note: 'Hoje é uma hora.' },
       { title: 'B', ref: 'question 2', text: 'Another.', note: undefined },
     ]);
@@ -148,7 +148,7 @@ describe('in another language', () => {
 
   it('refuses a translation without all the passages', async () => {
     answerWith(JSON.stringify({ passages: [{ ref: 'question 1', text: 'A text.', note: '' }] }));
-    await assert.rejects(translatePassages(passages, 'en-US', 'key'));
+    await assert.rejects(translatePassages(passages, 'en-US', { apiKey: 'key', model: 'model' }));
   });
 });
 

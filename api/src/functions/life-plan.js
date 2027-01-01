@@ -38,11 +38,13 @@ app.http('life-plan', {
       return errorResponse(503, 'O plano por áudio ainda não está configurado no servidor.');
     }
 
-    const refusal = await authorizeAiRequest(request, context);
+    const { refusal, model } = await authorizeAiRequest(request, context);
 
     if (refusal) {
       return refusal;
     }
+
+    const ai = { apiKey, model };
 
     try {
       return {
@@ -55,7 +57,7 @@ app.http('life-plan', {
             isRoutine: body.isRoutine === true,
             language,
           },
-          apiKey,
+          ai,
         ),
       };
     } catch (error) {

@@ -37,16 +37,18 @@ app.http('record', {
       return errorResponse(503, 'O assistente ainda não está configurado no servidor.');
     }
 
-    const refusal = await authorizeAiRequest(request, context);
+    const { refusal, model } = await authorizeAiRequest(request, context);
 
     if (refusal) {
       return refusal;
     }
 
+    const ai = { apiKey, model };
+
     try {
       return {
         status: 200,
-        jsonBody: await readRecord({ text, list, optionCount: body.options.length, days }, apiKey),
+        jsonBody: await readRecord({ text, list, optionCount: body.options.length, days }, ai),
       };
     } catch (error) {
       context.error('Failed to read what to record.', error);

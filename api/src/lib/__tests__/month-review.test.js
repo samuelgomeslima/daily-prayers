@@ -67,7 +67,7 @@ describe('writeReview', () => {
       sent = JSON.parse(options.body);
       return Response.json({ choices: [{ message: { content: ' Você registrou 9 terços. ' } }] });
     };
-    assert.equal(await writeReview(facts, 'key'), 'Você registrou 9 terços.');
+    assert.equal(await writeReview(facts, { apiKey: 'key', model: 'model' }), 'Você registrou 9 terços.');
     assert.equal(sent.max_completion_tokens, 1000);
     // The monthly limit supposes at most 5,000 tokens of input in each request.
     assert.ok(JSON.stringify(sent.messages).length < 5000);

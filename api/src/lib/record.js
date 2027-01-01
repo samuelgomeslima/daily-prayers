@@ -125,7 +125,7 @@ function readItems(items, optionCount, days) {
 }
 
 /** Finds what the person says that they did among the options. Nothing is saved here. */
-async function readRecord({ text, list, optionCount, days }, apiKey) {
+async function readRecord({ text, list, optionCount, days }, ai) {
   const dates = days
     .map(({ day, weekday }, index) => `${day} (${weekday}${['; hoje', '; ontem'][index] ?? ''})`)
     .join('\n');
@@ -141,7 +141,7 @@ async function readRecord({ text, list, optionCount, days }, apiKey) {
         json_schema: { name: 'record', strict: true, schema: SCHEMA },
       },
     },
-    apiKey,
+    ai,
   );
   const parsed = JSON.parse(answer);
   const { items, hasUnknown } = readItems(parsed.items, optionCount, days);
