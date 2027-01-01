@@ -40,6 +40,44 @@ export const screens: Catalogue = {
     'The current text, on the Vatican website. It is not in the library: check there what applies today.',
     'Il testo attuale, sul sito del Vaticano. Non è nella biblioteca: verifica lì che cosa vale oggi.',
   ],
+  'Como usar': ['How to use it', 'Come si usa'],
+  'Um vídeo curto para ver, baixar e enviar': [
+    'A short video to watch, download and send',
+    'Un breve video da guardare, scaricare e inviare',
+  ],
+  'Como usar o Santificai-vos': ['How to use Santificai-vos', 'Come si usa Santificai-vos'],
+  'Veja em 39 segundos como organizar sua vida de oração.': [
+    'See in 39 seconds how to organize your prayer life. The video is in Portuguese.',
+    'Guarda in 39 secondi come organizzare la tua vita di preghiera. Il video è in portoghese.',
+  ],
+  'Vídeo que mostra as telas do app': [
+    'Video that shows the screens of the app',
+    'Video che mostra le schermate dell’app',
+  ],
+  'Baixar o vídeo': ['Download the video', 'Scarica il video'],
+  'Compartilhar o vídeo': ['Share the video', 'Condividi il video'],
+  'Enviar o link': ['Send the link', 'Invia il link'],
+  'Preparando o vídeo...': ['Preparing the video...', 'Preparazione del video...'],
+  'O vídeo está pronto. Toque de novo em Compartilhar o vídeo.': [
+    'The video is ready. Tap Share the video again.',
+    'Il video è pronto. Tocca di nuovo Condividi il video.',
+  ],
+  'Não foi possível preparar o vídeo. Tente de novo ou baixe-o.': [
+    'It was not possible to prepare the video. Try again or download it.',
+    'Non è stato possibile preparare il video. Riprova o scaricalo.',
+  ],
+  'Link copiado. Agora cole na conversa.': [
+    'Link copied. Now paste it into the conversation.',
+    'Link copiato. Ora incollalo nella conversazione.',
+  ],
+  'Não foi possível copiar. Selecione o link abaixo.': [
+    'It was not possible to copy. Select the link below.',
+    'Non è stato possibile copiare. Seleziona il link qui sotto.',
+  ],
+  'No iPhone, o vídeo baixado vai para o app Arquivos. Para guardá-lo em Fotos, toque em Compartilhar o vídeo e em Salvar Vídeo. Para publicá-lo em uma rede social, toque em Compartilhar o vídeo e escolha o aplicativo dela.': [
+    'On an iPhone, the downloaded video goes to the Files app. To keep it in Photos, tap Share the video and then Save Video. To post it on a social network, tap Share the video and choose its app.',
+    'Su iPhone, il video scaricato va nell’app File. Per salvarlo in Foto, tocca Condividi il video e poi Salva video. Per pubblicarlo su un social, tocca Condividi il video e scegli la sua app.',
+  ],
   'Meu espaço': ['My space', 'Il mio spazio'],
   'Minha conta': ['My account', 'Il mio account'],
   Anotações: ['Notes', 'Note'],

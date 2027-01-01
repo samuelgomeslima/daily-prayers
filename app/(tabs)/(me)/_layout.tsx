@@ -16,6 +16,7 @@ export default function MeLayout() {
       <Stack.Screen name="settings" options={{ title: t('Configurações') }} />
       <Stack.Screen name="privacy" options={{ title: t('Política de privacidade') }} />
       <Stack.Screen name="delete-account" options={{ title: t('Excluir a conta') }} />
+      <Stack.Screen name="how-to-use" options={{ title: t('Como usar') }} />
       <Stack.Screen name="testers" options={{ title: t('Teste no Android') }} />
     </AreaStack>
   );

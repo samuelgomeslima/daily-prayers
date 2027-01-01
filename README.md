@@ -127,6 +127,11 @@ You can start developing by editing the files inside the **app** directory. This
 - Os e-mails dos testadores ficam em um Grupo do Google, indicado como lista de testadores no Play Console, e não passam pelo banco do app. Se um dia forem guardados aqui, atualize a política de privacidade e a exclusão de dados.
 - Quando o Google liberar a produção, esvazie os dois links.
 
+### Vídeo de como usar
+
+- A página `/how-to-use` toca o vídeo, e cada pessoa pode baixá-lo, compartilhá-lo ou enviar o link, sem conta. Para trocar o vídeo, substitua os arquivos em [`public/videos`](public/videos), a duração citada no texto e, se preciso, [`constants/how-to-use-video.ts`](constants/how-to-use-video.ts).
+- O vídeo só existe no site: nos aplicativos nativos, a página não aparece em Meu espaço.
+
 ### Doações por Pix
 
 - O cartão no início da tela Hoje ([`components/pix-donation-card.web.tsx`](components/pix-donation-card.web.tsx)) mostra o QR Code e o código "copia e cola". Ele só existe no site: os aplicativos nativos não o recebem, porque as lojas têm regras próprias para doações.

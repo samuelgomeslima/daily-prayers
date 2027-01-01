@@ -43,6 +43,14 @@ export default function MeScreen() {
           description={t('Que dados o app guarda e como apagá-los')}
           href="/privacy"
         />
+        {Platform.OS === 'web' ? (
+          <LinkRow
+            icon="play.circle.fill"
+            title={t('Como usar')}
+            description={t('Um vídeo curto para ver, baixar e enviar')}
+            href="/how-to-use"
+          />
+        ) : null}
         {Platform.OS === 'web' && ANDROID_TEST.groupUrl ? (
           <LinkRow
             icon="heart.fill"
