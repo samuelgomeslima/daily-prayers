@@ -29,7 +29,7 @@ const SKIPPED = [
 const NOT_TRANSLATED = [
   /^(Santificai-vos$|America\/Sao_Paulo$|Samuel|Contagem$|Canção Nova$|Vatican News$|Belo Horizonte MG$|Telegram$)/,
   /deve ser usado dentro de/,
-  /^(NotAllowedError|NotFoundError|Content-Type|Cache-Control)$/,
+  /^(AbortError|NotAllowedError|NotFoundError|Content-Type|Cache-Control)$/,
   /^(Mulish|Alegreya)_/,
   // The label of the errors in utils/watch-errors.ts.
   /^Erro inesperado\.$/,

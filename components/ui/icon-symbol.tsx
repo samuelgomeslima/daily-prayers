@@ -35,6 +35,7 @@ const MAPPING = {
   sparkles: 'blur-circular',
   'chevron.right.circle': 'chevron-right',
   'arrow.up.right': 'arrow-outward',
+  'play.circle.fill': 'play-circle',
   'chevron.up.circle.fill': 'arrow-circle-up',
   'chevron.down.circle': 'arrow-circle-down',
 } as IconMapping;

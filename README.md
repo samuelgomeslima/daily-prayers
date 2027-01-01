@@ -127,6 +127,12 @@ You can start developing by editing the files inside the **app** directory. This
 - Os e-mails dos testadores ficam em um Grupo do Google, indicado como lista de testadores no Play Console, e não passam pelo banco do app. Se um dia forem guardados aqui, atualize a política de privacidade e a exclusão de dados.
 - Quando o Google liberar a produção, esvazie os dois links.
 
+### Vídeos de como usar
+
+- A página `/how-to-use` toca os vídeos, e cada pessoa pode baixá-los, compartilhá-los ou enviar o link de um deles, sem conta. Para acrescentar um, ponha `<id>.mp4` e a capa `<id>.jpg` em [`public/videos`](public/videos) e inclua-o em [`constants/how-to-use-videos.ts`](constants/how-to-use-videos.ts).
+- Use MP4 com H.264 e AAC, de até 10 MB cada um: o plano gratuito do Azure Static Web Apps limita o site a 250 MB.
+- Os vídeos só existem no site: nos aplicativos nativos, a página não aparece em Meu espaço.
+
 ### Doações por Pix
 
 - O cartão no início da tela Hoje ([`components/pix-donation-card.web.tsx`](components/pix-donation-card.web.tsx)) mostra o QR Code e o código "copia e cola". Ele só existe no site: os aplicativos nativos não o recebem, porque as lojas têm regras próprias para doações.
