@@ -2,6 +2,9 @@
   "platform": {
     "apiRuntime": "node:22"
   },
+  "mimeTypes": {
+    ".mp4": "video/mp4"
+  },
   "routes": [
     {
       "route": "/more",
