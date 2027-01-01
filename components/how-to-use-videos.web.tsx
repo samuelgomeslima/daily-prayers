@@ -55,6 +55,7 @@ function download(video: HowToUseVideo) {
 export function HowToUseVideos() {
   const { t } = useLanguage();
   const { video: wanted } = useLocalSearchParams();
+  const page = useRef<View>(null);
   const [isMounted, setIsMounted] = useState(false);
   // The page is built ahead with the first video, and the first render must match it.
   const video = findVideo(isMounted ? wanted : null);
@@ -62,8 +63,15 @@ export function HowToUseVideos() {
 
   useEffect(() => setIsMounted(true), []);
 
+  // The list is below the player, and the screen stays where it was when the video changes.
+  useEffect(() => {
+    if (wanted) {
+      (page.current as unknown as HTMLElement | null)?.scrollIntoView();
+    }
+  }, [wanted]);
+
   return (
-    <View style={styles.page}>
+    <View ref={page} style={styles.page}>
       <Head>
         <title>Como usar o Santificai-vos</title>
         <meta property="og:title" content="Como usar o Santificai-vos" />
