@@ -52,9 +52,82 @@ export const screens: Catalogue = {
   ],
   'Mais vídeos': ['More videos', 'Altri video'],
   'Conheça o Santificai-vos': ['Discover Santificai-vos', 'Scopri Santificai-vos'],
-  'Veja em 39 segundos como organizar sua vida de oração.': [
-    'See in 39 seconds how to organize your prayer life. The video is in Portuguese.',
-    'Guarda in 39 secondi come organizzare la tua vita di preghiera. Il video è in portoghese.',
+  'Os vídeos estão em português.': ['The videos are in Portuguese.', 'I video sono in portoghese.'],
+  'Um resumo do app: plano de vida, terço, orações, novenas e as cores do ano litúrgico.': [
+    'An overview of the app: plan of life, rosary, prayers, novenas and the colors of the liturgical year.',
+    'Una panoramica dell’app: piano di vita, rosario, preghiere, novene e i colori dell’anno liturgico.',
+  ],
+  'Reze o terço sem se perder': [
+    'Pray the rosary without losing your place',
+    'Recita il rosario senza perdere il segno',
+  ],
+  'Os mistérios do dia, a meditação de cada um e o texto das orações, conta por conta.': [
+    'The mysteries of the day, the meditation for each one and the text of the prayers, bead by bead.',
+    'I misteri del giorno, la meditazione di ciascuno e il testo delle preghiere, grano dopo grano.',
+  ],
+  'Monte o seu plano de vida': [
+    'Build your plan of life',
+    'Crea il tuo piano di vita',
+  ],
+  'Escolha as suas práticas, defina o dia e o horário e marque o que já cumpriu.': [
+    'Choose your practices, set the day and the time, and mark what you have done.',
+    'Scegli le tue pratiche, stabilisci il giorno e l’ora e segna ciò che hai fatto.',
+  ],
+  'Encontre as orações': [
+    'Find the prayers',
+    'Trova le preghiere',
+  ],
+  'Busque pelo nome ou por um trecho, leia em português e em latim e marque o que rezou.': [
+    'Search by name or by a passage, read in Portuguese and in Latin, and mark what you have prayed.',
+    'Cerca per nome o per un passo, leggi in portoghese e in latino e segna ciò che hai pregato.',
+  ],
+  'Não perca a próxima novena': [
+    'Do not miss the next novena',
+    'Non perdere la prossima novena',
+  ],
+  'Escolha as novenas que quer rezar, receba o aviso na tela Hoje e reze com o texto de cada dia.': [
+    'Choose the novenas you want to pray, see the reminder on the Today screen and pray with the text of each day.',
+    'Scegli le novene che vuoi pregare, ricevi l’avviso nella schermata Oggi e prega con il testo di ogni giorno.',
+  ],
+  'Prepare-se para a confissão': [
+    'Prepare for confession',
+    'Preparati alla confessione',
+  ],
+  'Faça o exame de consciência, veja o passo a passo e guarde a data para receber o lembrete mensal.': [
+    'Make your examination of conscience, see the steps and save the date to get the monthly reminder.',
+    'Fai l’esame di coscienza, guarda i passaggi e salva la data per ricevere il promemoria mensile.',
+  ],
+  'Encontre missas e confissões em Belo Horizonte': [
+    'Find Masses and confessions in Belo Horizonte',
+    'Trova Messe e confessioni a Belo Horizonte',
+  ],
+  'Veja os horários por dia e por bairro e marque no calendário as missas a que você foi.': [
+    'See the times by day and by neighborhood, and mark on the calendar the Masses you attended.',
+    'Guarda gli orari per giorno e per quartiere e segna sul calendario le Messe a cui hai partecipato.',
+  ],
+  'Registre o seu dia com o assistente': [
+    'Record your day with the assistant',
+    'Registra la tua giornata con l’assistente',
+  ],
+  'Escreva o que rezou, e a IA marca para você; ela também sugere mudanças no plano, que só valem quando você confirma.': [
+    'Write what you prayed and the AI marks it for you. It also suggests changes to the plan, which only apply when you confirm.',
+    'Scrivi che cosa hai pregato e l’IA lo segna per te. Suggerisce anche modifiche al piano, che valgono solo quando le confermi.',
+  ],
+  'Tire dúvidas sobre a fé': [
+    'Ask questions about the faith',
+    'Chiarisci i dubbi sulla fede',
+  ],
+  'Pergunte com as suas palavras e receba uma resposta com o trecho do documento da Igreja para conferir.': [
+    'Ask in your own words and get an answer with the passage of the Church document to check.',
+    'Chiedi con parole tue e ricevi una risposta con il passo del documento della Chiesa da verificare.',
+  ],
+  'Guarde anotações e veja o seu mês': [
+    'Keep notes and review your month',
+    'Conserva le note e rivedi il tuo mese',
+  ],
+  'Anote reflexões, encontre-as pelo sentido, veja a retrospectiva do mês e escolha o tema e o idioma.': [
+    'Write down reflections, find them by meaning, see the month in review and choose the theme and the language.',
+    'Annota riflessioni, ritrovale per significato, guarda il riepilogo del mese e scegli il tema e la lingua.',
   ],
   'Baixar o vídeo': ['Download the video', 'Scarica il video'],
   'Compartilhar o vídeo': ['Share the video', 'Condividi il video'],

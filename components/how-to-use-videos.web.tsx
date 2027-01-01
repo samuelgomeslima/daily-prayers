@@ -19,6 +19,7 @@ import {
 import { spacing } from '@/constants/spacing';
 import { useLanguage } from '@/contexts/language-context';
 import { logFailure } from '@/utils/error-report';
+import { SOURCE_LANGUAGE } from '@/utils/languages';
 
 type Status = 'idle' | 'preparing' | 'ready' | 'failed' | 'copied' | 'copyFailed';
 
@@ -53,7 +54,7 @@ function download(video: HowToUseVideo) {
 }
 
 export function HowToUseVideos() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { video: wanted } = useLocalSearchParams();
   const page = useRef<View>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -81,6 +82,11 @@ export function HowToUseVideos() {
         <meta property="og:image" content={LINK_PREVIEW_URL} />
       </Head>
       <Player key={video.id} video={video} />
+      {language === SOURCE_LANGUAGE ? null : (
+        <ThemedText tone="textMuted" style={styles.small}>
+          {t('Os vídeos estão em português.')}
+        </ThemedText>
+      )}
       {others.length > 0 ? (
         <RowGroup title={t('Mais vídeos')}>
           {others.map(({ id, title, description }) => (
