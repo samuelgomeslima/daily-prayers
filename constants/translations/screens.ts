@@ -41,18 +41,20 @@ export const screens: Catalogue = {
     'Il testo attuale, sul sito del Vaticano. Non è nella biblioteca: verifica lì che cosa vale oggi.',
   ],
   'Como usar': ['How to use it', 'Come si usa'],
-  'Um vídeo curto para ver, baixar e enviar': [
-    'A short video to watch, download and send',
-    'Un breve video da guardare, scaricare e inviare',
+  'Vídeos curtos para ver, baixar e enviar': [
+    'Short videos to watch, download and send',
+    'Brevi video da guardare, scaricare e inviare',
   ],
   'Como usar o Santificai-vos': ['How to use Santificai-vos', 'Come si usa Santificai-vos'],
+  'Vídeos curtos que mostram o que o app faz.': [
+    'Short videos that show what the app does.',
+    'Brevi video che mostrano che cosa fa l’app.',
+  ],
+  'Mais vídeos': ['More videos', 'Altri video'],
+  'Conheça o Santificai-vos': ['Discover Santificai-vos', 'Scopri Santificai-vos'],
   'Veja em 39 segundos como organizar sua vida de oração.': [
     'See in 39 seconds how to organize your prayer life. The video is in Portuguese.',
     'Guarda in 39 secondi come organizzare la tua vita di preghiera. Il video è in portoghese.',
-  ],
-  'Vídeo que mostra as telas do app': [
-    'Video that shows the screens of the app',
-    'Video che mostra le schermate dell’app',
   ],
   'Baixar o vídeo': ['Download the video', 'Scarica il video'],
   'Compartilhar o vídeo': ['Share the video', 'Condividi il video'],

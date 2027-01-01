@@ -1,15 +1,24 @@
+import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
-import { HOW_TO_USE_VIDEO } from '@/constants/how-to-use-video';
+import { LinkRow, RowGroup } from '@/components/ui/link-row';
+import {
+  findVideo,
+  HOW_TO_USE_VIDEOS,
+  type HowToUseVideo,
+  LINK_PREVIEW_URL,
+  PAGE_URL,
+  posterPath,
+  videoPageUrl,
+  videoPath,
+} from '@/constants/how-to-use-videos';
 import { spacing } from '@/constants/spacing';
 import { useLanguage } from '@/contexts/language-context';
 import { logFailure } from '@/utils/error-report';
-
-const { pageUrl, path, poster, previewUrl, fileName } = HOW_TO_USE_VIDEO;
 
 type Status = 'idle' | 'preparing' | 'ready' | 'failed' | 'copied' | 'copyFailed';
 
@@ -30,31 +39,71 @@ const SHARE_LABEL: Partial<Record<Status, string>> = {
 const isNamed = (error: unknown, name: string) => error instanceof Error && error.name === name;
 
 function canShareVideo() {
-  const sample = new File([''], fileName, { type: 'video/mp4' });
+  const sample = new File([''], 'video.mp4', { type: 'video/mp4' });
   return navigator.canShare?.({ files: [sample] }) ?? false;
 }
 
-function download() {
+function download(video: HowToUseVideo) {
   const link = document.createElement('a');
-  link.href = path;
-  link.download = fileName;
+  link.href = videoPath(video);
+  link.download = video.fileName;
   document.body.append(link);
   link.click();
   link.remove();
 }
 
-export function HowToUseVideo() {
+export function HowToUseVideos() {
   const { t } = useLanguage();
+  const { video: wanted } = useLocalSearchParams();
+  const [isMounted, setIsMounted] = useState(false);
+  // The page is built ahead with the first video, and the first render must match it.
+  const video = findVideo(isMounted ? wanted : null);
+  const others = HOW_TO_USE_VIDEOS.filter(({ id }) => id !== video.id);
+
+  useEffect(() => setIsMounted(true), []);
+
+  return (
+    <View style={styles.page}>
+      <Head>
+        <title>Como usar o Santificai-vos</title>
+        <meta property="og:title" content="Como usar o Santificai-vos" />
+        <meta property="og:description" content="Vídeos curtos que mostram o que o app faz." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={PAGE_URL} />
+        <meta property="og:image" content={LINK_PREVIEW_URL} />
+      </Head>
+      <Player key={video.id} video={video} />
+      {others.length > 0 ? (
+        <RowGroup title={t('Mais vídeos')}>
+          {others.map(({ id, title, description }) => (
+            <LinkRow
+              key={id}
+              icon="play.circle.fill"
+              title={t(title)}
+              description={t(description)}
+              href={{ pathname: '/how-to-use', params: { video: id } }}
+            />
+          ))}
+        </RowGroup>
+      ) : null}
+    </View>
+  );
+}
+
+function Player({ video }: { video: HowToUseVideo }) {
+  const { t } = useLanguage();
+  const path = videoPath(video);
+  const pageUrl = videoPageUrl(video);
   const [status, setStatus] = useState<Status>('idle');
   const [canShare, setCanShare] = useState(false);
-  const video = useRef<File | null>(null);
+  const file = useRef<File | null>(null);
 
   // Only the browser knows, and the page is built ahead of it.
   useEffect(() => setCanShare(canShareVideo()), []);
 
   const shareVideo = async () => {
     try {
-      if (!video.current) {
+      if (!file.current) {
         setStatus('preparing');
         const response = await fetch(path);
 
@@ -62,7 +111,7 @@ export function HowToUseVideo() {
           throw new Error(`HTTP ${response.status}`);
         }
 
-        video.current = new File([await response.blob()], fileName, { type: 'video/mp4' });
+        file.current = new File([await response.blob()], video.fileName, { type: 'video/mp4' });
       }
     } catch (error) {
       logFailure('Erro ao preparar o vídeo:', error);
@@ -71,7 +120,7 @@ export function HowToUseVideo() {
     }
 
     try {
-      await navigator.share({ files: [video.current] });
+      await navigator.share({ files: [file.current] });
       setStatus('idle');
     } catch (error) {
       // The browser only shares right after a tap, and the download may take longer than that.
@@ -89,7 +138,7 @@ export function HowToUseVideo() {
   const sendLink = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: t('Como usar o Santificai-vos'), url: pageUrl });
+        await navigator.share({ title: t(video.title), url: pageUrl });
         return;
       } catch (error) {
         if (isNamed(error, 'AbortError')) {
@@ -108,26 +157,23 @@ export function HowToUseVideo() {
 
   return (
     <View style={styles.page}>
-      <Head>
-        <title>Como usar o Santificai-vos</title>
-        <meta property="og:title" content="Como usar o Santificai-vos" />
-        <meta property="og:description" content="Veja em 39 segundos como organizar sua vida de oração." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={previewUrl} />
-      </Head>
-      <ThemedText style={styles.text}>{t('Veja em 39 segundos como organizar sua vida de oração.')}</ThemedText>
+      <View>
+        <ThemedText type="subtitle" accessibilityRole="header" style={styles.title}>
+          {t(video.title)}
+        </ThemedText>
+        <ThemedText style={styles.text}>{t(video.description)}</ThemedText>
+      </View>
       <video
         src={path}
-        poster={poster}
+        poster={posterPath(video)}
         controls
         playsInline
         preload="metadata"
-        aria-label={t('Vídeo que mostra as telas do app')}
+        aria-label={t(video.title)}
         style={VIDEO_STYLE}
       />
       <View style={styles.buttons}>
-        <Button label={t('Baixar o vídeo')} onPress={download} />
+        <Button label={t('Baixar o vídeo')} onPress={() => download(video)} />
         {canShare ? (
           <Button
             variant="outline"
@@ -167,6 +213,7 @@ const VIDEO_STYLE = {
 
 const styles = StyleSheet.create({
   page: { gap: spacing.xl },
+  title: { textAlign: 'center' },
   text: { lineHeight: 24, textAlign: 'center' },
   small: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.md },

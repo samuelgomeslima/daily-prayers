@@ -47,7 +47,7 @@ export default function MeScreen() {
           <LinkRow
             icon="play.circle.fill"
             title={t('Como usar')}
-            description={t('Um vídeo curto para ver, baixar e enviar')}
+            description={t('Vídeos curtos para ver, baixar e enviar')}
             href="/how-to-use"
           />
         ) : null}
