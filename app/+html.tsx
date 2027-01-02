@@ -18,11 +18,20 @@ html.app-ready body::before { display: none; }
 }
 `;
 
+// What a person marks without an account stays under the address of the site, so the address without
+// www goes to the one with it.
+const ONE_ADDRESS = `
+if (location.hostname === 'santificaivos.com.br') {
+  location.replace('https://www.santificaivos.com.br' + location.pathname + location.search + location.hash);
+}
+`;
+
 export default function Root({ children }: PropsWithChildren) {
   return (
     <html lang="pt-BR">
       <head>
         <meta charSet="utf-8" />
+        <script dangerouslySetInnerHTML={{ __html: ONE_ADDRESS }} />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
