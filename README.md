@@ -121,12 +121,6 @@ You can start developing by editing the files inside the **app** directory. This
 - `POST /api/notes-search` recebe só o texto da busca e devolve palavras ligadas ao assunto, escolhidas pelo gpt-oss no Groq. O aparelho procura essas palavras nas anotações ([`utils/notes-search.js`](utils/notes-search.js)). As anotações são íntimas e não devem ser enviadas à IA por essa busca.
 - Cada busca conta como um pedido em `consume_ai_request()`. Sem a IA, a busca usa só as palavras que a pessoa escreveu.
 
-### Teste fechado do Google Play
-
-- O convite aos testadores fica em `/testers`, e os dois links dele, em [`constants/android-test.ts`](constants/android-test.ts). Sem o grupo, a página diz que as inscrições não abriram, e o convite em Meu espaço não aparece. Sem o link do Google Play, ela avisa que o app ainda não pode ser instalado.
-- Os e-mails dos testadores ficam em um Grupo do Google, indicado como lista de testadores no Play Console, e não passam pelo banco do app. Se um dia forem guardados aqui, atualize a política de privacidade e a exclusão de dados.
-- Quando o Google liberar a produção, esvazie os dois links.
-
 ### Vídeos de como usar
 
 - A página `/how-to-use` toca os vídeos, e cada pessoa pode baixá-los, compartilhá-los ou enviar o link de um deles, sem conta. Para acrescentar um, ponha `<id>.mp4` e a capa `<id>.jpg` em [`public/videos`](public/videos) e inclua-o em [`constants/how-to-use-videos.ts`](constants/how-to-use-videos.ts).
@@ -140,8 +134,8 @@ You can start developing by editing the files inside the **app** directory. This
 
 ### Aplicativo Android
 
-- O fluxo **Android** do GitHub Actions gera um APK e abre o app em um emulador quando `app.json` ou as dependências mudam. Ele também pode ser iniciado à mão, em Actions. O APK serve para testar em um celular, não para a loja.
-- O pacote da loja sai do serviço da Expo, na conta `serviamapps`: em Actions, rode o fluxo **Expo build** com o perfil `production`. O perfil `preview` gera um APK, e `status` mostra como estão as últimas gerações. O número da versão sobe sozinho e a chave de assinatura fica guardada na Expo.
+- O fluxo **Android** do GitHub Actions gera um APK e abre o app em um emulador quando `app.json` ou as dependências mudam. Ele também pode ser iniciado à mão, em Actions. O APK dele serve só para testar.
+- O app não vai para o Google Play nem para a App Store: ele se instala direto no celular. O APK sai do serviço da Expo, na conta `serviamapps`: em Actions, rode o fluxo **Expo build** com o perfil `preview`. O perfil `status` mostra como estão as últimas gerações. A chave de assinatura fica guardada na Expo, e cada APK novo se instala por cima do anterior.
 - Esse fluxo precisa do segredo `EXPO_TOKEN` no GitHub, com um token de acesso criado na Expo. Nunca ponha o token no código.
 - O identificador `br.com.santificaivos.app` não pode mudar depois da publicação.
 - O backup automático do Android fica desligado (`allowBackup`), porque levaria o exame de consciência para o Google Drive.

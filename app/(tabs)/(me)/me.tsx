@@ -2,7 +2,6 @@ import { Platform } from 'react-native';
 
 import { Screen } from '@/components/ui/screen';
 import { LinkRow, RowGroup } from '@/components/ui/link-row';
-import { ANDROID_TEST } from '@/constants/android-test';
 import { useAuth } from '@/contexts/auth-context';
 import { useLanguage } from '@/contexts/language-context';
 
@@ -49,14 +48,6 @@ export default function MeScreen() {
             title={t('Como usar')}
             description={t('Vídeos curtos para ver, baixar e enviar')}
             href="/how-to-use"
-          />
-        ) : null}
-        {Platform.OS === 'web' && ANDROID_TEST.groupUrl ? (
-          <LinkRow
-            icon="heart.fill"
-            title={t('Teste o Santificai-vos no Android')}
-            description={t('Ajude o app a chegar ao Google Play')}
-            href="/testers"
           />
         ) : null}
       </RowGroup>
