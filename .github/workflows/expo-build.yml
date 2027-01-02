@@ -1,27 +1,28 @@
 name: Expo build
 
-# Asks Expo to build the Android app. The first run creates the project in the Expo account and, on
-# Expo, the key that signs the app. It needs the EXPO_TOKEN secret (see the README).
+# Asks Expo to build the Android app, or shows how the latest builds are going. Expo keeps the key
+# that signs the app. It needs the EXPO_TOKEN secret (see the README).
 on:
   workflow_dispatch:
     inputs:
       profile:
-        description: preview makes an APK to try on a phone; production makes the file for Google Play
+        description: preview makes an APK to try on a phone; production makes the file for Google Play; status only lists the latest builds
         type: choice
         options:
           - preview
           - production
+          - status
         default: preview
 
 permissions:
   contents: read
 
 concurrency:
-  group: expo-build
+  group: expo-build-${{ inputs.profile }}
 
 jobs:
   build:
-    name: Ask Expo for the build
+    name: Talk to Expo
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -41,12 +42,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Create or link the Expo project
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npx --yes "$EAS_CLI" init --account serviamapps --json --non-interactive
       - name: Start the build
+        if: inputs.profile != 'status'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           PROFILE: ${{ inputs.profile }}
         run: npx --yes "$EAS_CLI" build --platform android --profile "$PROFILE" --non-interactive --no-wait
+      - name: List the latest builds
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes "$EAS_CLI" build:list --platform android --limit 3 --json --non-interactive
