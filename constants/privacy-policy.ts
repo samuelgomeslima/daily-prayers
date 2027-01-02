@@ -2,7 +2,7 @@ type PolicySection = { title: string; paragraphs: string[]; items?: string[] };
 
 // The policy describes what the code does. Whoever changes what the app stores, or sends to
 // another service, must update the text and the date here, and the data forms of the stores.
-export const PRIVACY_UPDATED_ON = '2027-01-02';
+export const PRIVACY_UPDATED_ON = '2027-01-01';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
