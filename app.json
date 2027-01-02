@@ -2,6 +2,7 @@
   "expo": {
     "name": "Santificai-vos",
     "slug": "daily-prayers",
+    "owner": "serviamapps",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

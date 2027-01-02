@@ -141,7 +141,8 @@ You can start developing by editing the files inside the **app** directory. This
 ### Aplicativo Android
 
 - O fluxo **Android** do GitHub Actions gera um APK e abre o app em um emulador quando `app.json` ou as dependências mudam. Ele também pode ser iniciado à mão, em Actions. O APK serve para testar em um celular, não para a loja.
-- O pacote da loja sai do serviço da Expo: `npx eas-cli build --platform android --profile production`. O número da versão sobe sozinho e a chave de assinatura fica guardada na Expo. O perfil `preview` gera um APK.
+- O pacote da loja sai do serviço da Expo, na conta `serviamapps`: em Actions, rode o fluxo **Expo build** com o perfil `production`. O perfil `preview` gera um APK. O número da versão sobe sozinho e a chave de assinatura fica guardada na Expo.
+- Esse fluxo precisa do segredo `EXPO_TOKEN` no GitHub, com um token de acesso criado na Expo. Nunca ponha o token no código.
 - O identificador `br.com.santificaivos.app` não pode mudar depois da publicação.
 - O backup automático do Android fica desligado (`allowBackup`), porque levaria o exame de consciência para o Google Drive.
 
