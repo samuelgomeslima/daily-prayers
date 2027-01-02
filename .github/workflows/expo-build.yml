@@ -1,0 +1,52 @@
+name: Expo build
+
+# Asks Expo to build the Android app. The first run creates the project in the Expo account and, on
+# Expo, the key that signs the app. It needs the EXPO_TOKEN secret (see the README).
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: preview makes an APK to try on a phone; production makes the file for Google Play
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: expo-build
+
+jobs:
+  build:
+    name: Ask Expo for the build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EAS_CLI: eas-cli@28.5.0
+    steps:
+      - name: Check that the token exists
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN secret to this repository first."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Create or link the Expo project
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes "$EAS_CLI" init --account serviamapps --json --non-interactive
+      - name: Start the build
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          PROFILE: ${{ inputs.profile }}
+        run: npx --yes "$EAS_CLI" build --platform android --profile "$PROFILE" --non-interactive --no-wait
