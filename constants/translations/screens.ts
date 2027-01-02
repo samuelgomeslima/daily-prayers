@@ -162,7 +162,6 @@ export const screens: Catalogue = {
   Configurações: ['Settings', 'Impostazioni'],
   'Política de privacidade': ['Privacy policy', 'Informativa sulla privacy'],
   'Excluir a conta': ['Delete the account', 'Eliminare l’account'],
-  'Teste no Android': ['Android test', 'Test su Android'],
   'Não foi possível sair da conta.': [
     'It was not possible to sign out.',
     'Non è stato possibile uscire dall’account.',
@@ -237,14 +236,6 @@ export const screens: Catalogue = {
   'Que dados o app guarda e como apagá-los': [
     'What data the app keeps, and how to delete them',
     'Quali dati conserva l’app e come cancellarli',
-  ],
-  'Teste o Santificai-vos no Android': [
-    'Test Santificai-vos on Android',
-    'Prova Santificai-vos su Android',
-  ],
-  'Ajude o app a chegar ao Google Play': [
-    'Help the app reach Google Play',
-    'Aiuta l’app ad arrivare su Google Play',
   ],
   'Ela recebe só as quantidades e os nomes das orações e dos terços do aplicativo.': [
     'It receives only the quantities and the names of the app’s prayers and chaplets.',
@@ -383,75 +374,7 @@ export const screens: Catalogue = {
     'Su questo dispositivo hai permesso all’app di inviare le tue richieste all’IA di Groq.',
   ],
   'Retirar a permissão': ['Withdraw the permission', 'Revoca il permesso'],
-  'Rezar um terço e acompanhar os mistérios.': [
-    'Pray a rosary and follow the mysteries.',
-    'Recitare un rosario e seguire i misteri.',
-  ],
-  'Montar o plano de vida e marcar o que cumpriu no dia.': [
-    'Make the plan of life and mark what you did in the day.',
-    'Preparare il piano di vita e segnare ciò che hai compiuto nella giornata.',
-  ],
-  'Procurar um horário de missa ou de confissão em Belo Horizonte.': [
-    'Look for a time of Mass or confession in Belo Horizonte.',
-    'Cercare un orario di Messa o di confessione a Belo Horizonte.',
-  ],
-  'Fazer uma pergunta em Doutrina.': [
-    'Ask a question in Doctrine.',
-    'Fare una domanda in Dottrina.',
-  ],
-  'Escrever uma anotação.': ['Write a note.', 'Scrivere una nota.'],
-  'Ajude a levar o Santificai-vos ao Google Play': [
-    'Help bring Santificai-vos to Google Play',
-    'Aiuta a portare Santificai-vos su Google Play',
-  ],
-  'Antes de publicar um aplicativo, o Google pede que pelo menos 12 pessoas o testem por 14 dias seguidos. É de graça, e você só precisa de um celular Android e de uma conta Google.': [
-    'Before an app is published, Google asks that at least 12 people test it for 14 days in a row. It is free, and all you need is an Android phone and a Google account.',
-    'Prima della pubblicazione di un’app, Google chiede che almeno 12 persone la provino per 14 giorni di seguito. È gratis e ti servono solo un telefono Android e un account Google.',
-  ],
-  'As inscrições ainda não abriram. Volte a esta página em alguns dias.': [
-    'Sign-ups are not open yet. Come back to this page in a few days.',
-    'Le iscrizioni non sono ancora aperte. Torna su questa pagina tra qualche giorno.',
-  ],
-  'O que experimentar': ['What to try', 'Che cosa provare'],
-  'Use o app como usaria no dia a dia, um pouco em cada dia. Algumas ideias:': [
-    'Use the app as you would every day, a little each day. Some ideas:',
-    'Usa l’app come faresti ogni giorno, un po’ al giorno. Alcune idee:',
-  ],
-  'Como contar o que achou': ['How to tell us what you thought', 'Come dirci che cosa ne pensi'],
-  'Na página do app no Google Play, escreva um comentário para o desenvolvedor. Durante o teste, ele é privado e não aparece para o público. Diga o que não funcionou, o que ficou confuso e o que fez falta.': [
-    'On the app’s page in Google Play, write a comment to the developer. During the test it is private and the public does not see it. Say what did not work, what was confusing and what was missing.',
-    'Nella pagina dell’app su Google Play, scrivi un commento per lo sviluppatore. Durante il test è privato e il pubblico non lo vede. Racconta che cosa non ha funzionato, che cosa non era chiaro e che cosa mancava.',
-  ],
   'Seu e-mail': ['Your email', 'La tua e-mail'],
-  'O grupo de testadores fica no Google. O responsável pelo app vê o seu e-mail nele e o usa só para o teste. Você pode sair do grupo quando quiser.': [
-    'The group of testers is on Google. The person who runs the app sees your email there and uses it only for the test. You can leave the group whenever you want.',
-    'Il gruppo dei tester è su Google. Chi gestisce l’app vede lì la tua e-mail e la usa solo per il test. Puoi uscire dal gruppo quando vuoi.',
-  ],
-  'Como participar': ['How to take part', 'Come partecipare'],
-  '1. Entre no grupo de testadores': [
-    '1. Join the group of testers',
-    '1. Entra nel gruppo dei tester',
-  ],
-  'Use a mesma conta Google do seu celular Android': [
-    'Use the same Google account as on your Android phone',
-    'Usa lo stesso account Google del tuo telefono Android',
-  ],
-  '2. Aceite o convite e instale o app': [
-    '2. Accept the invitation and install the app',
-    '2. Accetta l’invito e installa l’app',
-  ],
-  'Abra no celular, com a mesma conta, e toque em participar do teste': [
-    'Open it on the phone, with the same account, and tap to join the test',
-    'Aprilo sul telefono, con lo stesso account, e tocca per partecipare al test',
-  ],
-  'Depois, continue no teste por pelo menos 14 dias seguidos. Se você sair do teste antes, a sua contagem recomeça.': [
-    'Then stay in the test for at least 14 days in a row. If you leave the test before that, your count starts again.',
-    'Poi resta nel test per almeno 14 giorni di seguito. Se esci prima, il tuo conteggio ricomincia.',
-  ],
-  'O app ainda não está pronto para instalar. Quem entrar no grupo recebe por ele o aviso, com o link, quando o teste começar.': [
-    'The app is not ready to install yet. Those who join the group are told there, with the link, when the test begins.',
-    'L’app non è ancora pronta da installare. Chi entra nel gruppo riceverà lì l’avviso, con il link, quando il test comincerà.',
-  ],
   Rezar: ['Pray', 'Prega'],
   Orações: ['Prayers', 'Preghiere'],
   'Terço de hoje': ['Today’s rosary', 'Rosario di oggi'],

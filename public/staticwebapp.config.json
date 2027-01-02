@@ -7,6 +7,11 @@
   },
   "routes": [
     {
+      "route": "/testers",
+      "redirect": "/me",
+      "statusCode": 302
+    },
+    {
       "route": "/more",
       "redirect": "/me",
       "statusCode": 301
